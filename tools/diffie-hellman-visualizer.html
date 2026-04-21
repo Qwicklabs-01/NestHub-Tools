@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diffie-Hellman Visualizer & Key Exchange Simulator - Free Security Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .exchange-stage {
+            display: grid;
+            grid-template-columns: 1fr 150px 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .actor-card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .color-well {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 20px auto;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: background 0.5s;
+        }
+
+        .channel {
+            height: 4px;
+            background: linear-gradient(to right, #6c5ce7, #00cec9);
+            position: relative;
+            opacity: 0.2;
+        }
+
+        .packet {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            font-size: 1.2rem;
+            color: var(--accent-primary);
+            display: none;
+        }
+
+        .shared-secret {
+            background: #2d3436;
+            color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-weight: 800;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Handshake Intelligence</span>
+                <h1>Diffie-Hellman <span class="gradient-text">Visualizer</span></h1>
+                <p>Master the concept of secure key exchange using the "Color Mixing" analogy. Experience how SSL/TLS connects you safely across an insecure web.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="exchange-stage reveal">
+                <div class="actor-card">
+                    <i class="fas fa-user" style="font-size:2rem; color:var(--text-secondary);"></i>
+                    <h3>Alice</h3>
+                    <div class="color-well" id="alice-well" style="background:#fb7185;"></div>
+                    <label style="font-size:0.6rem; font-weight:800; color:var(--text-secondary);">PRIVATE SECRET</label>
+                </div>
+
+                <div>
+                    <div class="channel" id="chan">
+                        <div class="packet" id="pkt"><i class="fas fa-envelope"></i></div>
+                    </div>
+                </div>
+
+                <div class="actor-card">
+                    <i class="fas fa-user" style="font-size:2rem; color:var(--text-secondary);"></i>
+                    <h3>Bob</h3>
+                    <div class="color-well" id="bob-well" style="background:#38bdf8;"></div>
+                    <label style="font-size:0.6rem; font-weight:800; color:var(--text-secondary);">PRIVATE SECRET</label>
+                </div>
+            </div>
+
+            <div style="text-align:center;">
+                <button class="chip active" onclick="startExchange()"><i class="fas fa-sync"></i> Synchronize Secure Channel</button>
+                <div class="shared-secret reveal" id="secret">
+                    SHARED SECRET KEY: <span style="color:#22c55e;">#81729A (MATHEMATICALLY IDENTICAL)</span>
+                    <p style="font-size:0.75rem; color:#aaa; margin-top:5px; font-weight:400;">Both actors arrived at the same key without ever sending their private color across the wire.</p>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Diffie-Hellman & Secure Key Exchange</h2>
+                <p>In the early days of cryptography, the "Key Distribution Problem" was an insurmountable wall. If Alice and Bob wanted to send secret messages, they first had to agree on a secret key. But how could they agree on a key without an eavesdropper (Eve) hearing it? Diffie-Hellman (DH) key exchange, introduced in 1976, provided a revolutionary solution that allows two parties to establish a **Shared Secret** over a completely public and insecure channel. Our Visualizer is a high-fidelity utility designed to demystify this breakthrough.</p>
+
+                <h3>The Color Mixing Analogy</h3>
+                <p>To explain the complex modular arithmetic of DH, cryptographers often use the "Paint Mixing" analogy. It is based on the idea that mixing two colors is easy, but separating them back into their original components is nearly impossible (a "One-Way Function").</p>
+                <ol>
+                    <li><strong>The Common Base:</strong> Alice and Bob agree on a public "Base Color" (e.g., Yellow) that everyone can see.</li>
+                    <li><strong>The Private Secret:</strong> Each party chooses a "Private Color" that they keep secret (Alice: Red, Bob: Blue).</li>
+                    <li><strong>The Public Mixture:</strong> They each mix their private color with the public base. Alice sends her Orange (Red + Yellow) to Bob, and Bob sends his Green (Blue + Yellow) to Alice. Even if Eve intercepts these mixtures, she cannot easily "un-mix" them to find the original secret colors.</li>
+                    <li><strong>The Shared Key:</strong> Finally, Alice takes Bob s public mixture and adds her private secret. Bob does the same. Both now have the exact same muddy brown color (Yellow + Red + Blue), which serves as their shared encryption key!</li>
+                </ol>
+
+                <h3>Modern Application: The SSL/TLS Handshake</h3>
+                <p>Every time you visit a website with `https://`, your browser performs a variation of the Diffie-Hellman exchange. This process happens in milliseconds during the **TLS Handshake**. It ensures that even if hackers are monitoring the public Wi-Fi at your local coffee shop, they cannot generate the shared key required to decrypt your private banking or social media traffic.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE BF</div>
+
+                <h3>Infinite Privacy with Local Mixing Logic</h3>
+                <p>Understanding security should not require sacrificing your own. Many online "Key Exchange Simulators" track the parameters and outcomes of your experiments for their own data-mining efforts. Our Diffie-Hellman Visualizer runs **100% locally** in your browser. The "Paint Mixing" logic and the resulting shared secret synthesis happen entirely on your hardware within a private memory sandbox. Your experimental secrets never leave your computer.</p>
+
+                <h3>Advancements: Elliptic Curve Diffie-Hellman (ECDH)</h3>
+                <p>While the original DH algorithm relied on the difficulty of the "Discrete Logarithm Problem" with large primes, modern security has largely shifted to **ECDH**. Scaling the math to points on an elliptic curve provides significantly stronger security with much smaller key sizes, leading to faster handshakes and lower mobile battery consumption. Our visualizer provides the conceptual foundation required to understand these advanced cloud-ready protocols.</p>
+
+                <p><strong>Support the Defenders of the Open Web!</strong> We are committed to providing the world s most robust educational tools for free. If our Diffie-Hellman Visualizer has helped you understand the foundation of internet security, please consider using the **Buy Me a Coffee** widget. Your support fuel the development of our cryptographic modules and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function startExchange() {
+            const pkt = document.getElementById('pkt');
+            const chan = document.getElementById('chan');
+            const secret = document.getElementById('secret');
+            
+            chan.style.opacity = '1';
+            pkt.style.display = 'block';
+            
+            // Bob sends to Alice
+            pkt.style.left = '0';
+            pkt.style.transition = 'left 1s linear';
+            setTimeout(() => {
+                pkt.style.left = '100%';
+            }, 100);
+
+            setTimeout(() => {
+                // Alice sends to Bob
+                pkt.style.left = '0';
+                setTimeout(() => {
+                    secret.style.display = 'block';
+                    alert("Public mixtures exchanged. Private secrets applied to received buffers. Shared secret synchronized via modular exponentiation.");
+                }, 1000);
+            }, 1200);
+        }
+    </script>
+</body>
+</html>

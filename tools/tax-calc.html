@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Sales Tax Calculator - Add or Remove Tax from Price | NestHub</title>
+    <meta name="description" content="Free online sales tax calculator. easily add or remove sales tax, VAT, or GST from any price. Get detailed breakdowns of subtotal and tax amounts.">
+    <meta name="keywords" content="sales tax calculator, vat calculator, gst calculator online, tax inclusive calculator, reverse tax calculator, e-commerce tax tool, free financial tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/tax-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .tax-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .mode-toggle {
+            display: flex;
+            background: var(--bg-secondary);
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .mode-btn {
+            flex: 1; padding: 12px; border: none; background: none; border-radius: 8px;
+            color: var(--text-secondary); font-weight: 700; cursor: pointer; transition: all 0.3s;
+        }
+        .mode-btn.active { background: var(--bg-card); color: var(--accent-primary); box-shadow: var(--shadow-soft); }
+
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+        @media (max-width: 600px) { .input-row { grid-template-columns: 1fr; } }
+        
+        .input-box {
+            background: var(--bg-secondary); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);
+        }
+        .input-box label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; }
+        .input-field i { color: var(--text-secondary); }
+        .input-field input {
+            flex: 1; background: transparent; border: none; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); outline: none;
+        }
+
+        .breakdown-card {
+            background: var(--bg-secondary); border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color);
+        }
+        .breakdown-line { display: flex; justify-content: space-between; padding: 15px 25px; border-bottom: 1px solid var(--border-color); }
+        .breakdown-line:last-child { background: var(--accent-primary); color: white; border: none; }
+        .lbl { font-weight: 600; opacity: 0.8; font-size: 0.9rem; }
+        .val { font-weight: 800; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Sales Tax & VAT Calculator</h1>
+            <p>Determine your true costs instantly. Calculate tax-inclusive or tax-exclusive prices with customizable rates for global commerce compliance.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="tax-container">
+                <div class="mode-toggle">
+                    <button class="mode-btn active" data-mode="add">Add Tax (Inclusive)</button>
+                    <button class="mode-btn" data-mode="remove">Remove Tax (Exclusive)</button>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-box">
+                        <label id="price-label">Net Price (Amount)</label>
+                        <div class="input-field">
+                            <i class="fas fa-dollar-sign"></i>
+                            <input type="number" id="amount" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <label>Tax Rate (%)</label>
+                        <div class="input-field">
+                            <i class="fas fa-percent"></i>
+                            <input type="number" id="tax-rate" placeholder="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="breakdown-card">
+                    <div class="breakdown-line">
+                        <span class="lbl" id="subtotal-lbl">Subtotal (Net)</span>
+                        <span class="val" id="res-subtotal">$0.00</span>
+                    </div>
+                    <div class="breakdown-line">
+                        <span class="lbl">Tax Amount</span>
+                        <span class="val" id="res-tax">$0.00</span>
+                    </div>
+                    <div class="breakdown-line" style="font-size:1.3rem;">
+                        <span class="lbl" id="total-lbl">Total (Gross)</span>
+                        <span class="val" id="res-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Mathematics of Sales Tax and VAT</h2>
+            <p>In the global retail and e-commerce landscape, "Tax Compliance" is a fundamental operational requirement. Whether you are dealing with Sales Tax (Common in the USA), Value Added Tax (VAT - Common in Europe and the UK), or Goods and Services Tax (GST - Common in Australia and India), the math remains consistent. Businesses and consumers often need to move between two figures: the "Net Price" (before tax) and the "Gross Price" (after tax). Calculating these manually can be prone to "Rounding Errors," which can lead to significant discrepancies in accounting and invoicing over time.</p>
+            
+            <p>The NestHub Sales Tax Calculator is a professional-grade financial utility designed for entrepreneurs, freelancers, and global shoppers. It provides a dual-mode interface that allows you to either "Add Tax" to a price or perform a "Reverse Tax Calculation" (removing the tax from a gross total). Because our tool operates **entirely in your local browser**, your private pricing strategies and financial figures are never transmitted to an external server, providing you with 100% data sovereignty.</p>
+
+            <h2>Inclusive vs. Exclusive Pricing Explained</h2>
+            <p>To use this tool effectively for business operations, it is important to understand the two core modes of taxation:</p>
+            
+            <ul>
+                <li><strong>Add Tax (Exclusive):</strong> This is common in B2B transactions and the US retail market. You start with a base price (Net) and add the tax on top to reach the final customer price (Gross).</li>
+                <li><strong>Remove Tax (Inclusive):</strong> This is common in B2C retail in the UK, EU, and Australia. The price shown on the tag already includes the tax. This tool allows you to "Extract" the tax to see the actual revenue kept by the business before government obligations.</li>
+                <li><strong>Tax Rate Volatility:</strong> Tax rates vary significantly by jurisdiction—from 0% in some states to over 20% in many European countries. Our tool supports decimals to ensure accuracy for even the most specific regional rates.</li>
+            </ul>
+
+            <h2>How to Audit Your Invoices</h2>
+            <p>Ensuring your totals are correct is a seamless process. First, select your **Calculation Mode**. Use "Add Tax" if you want to know what to charge a customer, or "Remove Tax" if you want to know your net profit from a sale. Second, enter the **Amount**. For inclusive mode, enter the final price. Third, enter the **Tax Rate** applicable to your region. Finally, observe the **Breakdown Card**. Our engine provides a three-tiered view: the base price, the exact tax amount, and the final grand total.</p>
+            
+            <p>Because NestHub is a "Zero-Knowledge" platform, your sensitive financial calculations and product margins remain confidential. It is the perfect tool for generating "Quick Quotes" or double-checking your accounting software's automated results. professionalize your pricing today with NestHub.</p>
+
+            <h2>Financial Precision for Global Commerce</h2>
+            <p>NestHub provides this utility as part of its "E-commerce Utilities" suite to help the community of digital sellers and savvy buyers maintain financial clarity. We believe that professional financial tools should be fast, visual, and highly secure. It is a premium, free utility that transforms the complexity of tax math into a simple, three-second calculation. Master your money today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is the formula for removing tax?</strong><br>
+                A: To remove tax, you divide the Gross Price by (1 + Tax Rate). For example, at 20% VAT: `120 / 1.20 = 100` subtotal.</p>
+                
+                <p><strong>Q: Does this tool include historical tax rates?</strong><br>
+                A: Tax rates change frequently. For maximum accuracy and privacy, we let the user input the current rate manually rather than relying on an external database that might be outdated.</p>
+                
+                <p><strong>Q: Can I use this for GST in India or Australia?</strong><br>
+                A: Yes. The math for GST is the same as VAT and Sales Tax. Simply enter the relevant GST percentage in the tax rate field.</p>
+                
+                <p><strong>Q: What happens with rounding?</strong><br>
+                A: Our tool uses standard financial rounding to two decimal places (cents), consistent with global banking and retail standards.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/tax-calc.js"></script>
+</body>
+</html>

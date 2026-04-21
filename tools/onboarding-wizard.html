@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Onboarding Wizard - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .phase-section {
+            margin-bottom: 40px;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .phase-header h3 { font-size: 1.4rem; color: var(--text-primary); }
+        .phase-badge {
+            padding: 4px 12px;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 15px 20px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .task-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(5px);
+        }
+
+        .task-item.completed {
+            opacity: 0.6;
+            background: var(--bg-secondary);
+        }
+
+        .task-item.completed span {
+            text-decoration: line-through;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent-primary);
+            border-radius: 4px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-item.completed .checkbox {
+            background: var(--accent-primary);
+        }
+
+        .task-item.completed .checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Employee Success</span>
+                <h1>Onboarding <span class="gradient-text">Wizard</span></h1>
+                <p>Ensure a smooth start with an interactive, professional onboarding transition guide.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="progress-bar reveal">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div id="onboarding-phases">
+                <!-- Phases injected here -->
+            </div>
+
+            <div style="margin-top:40px; text-align:center;" class="reveal">
+                <button class="chip" onclick="resetProgress()"><i class="fas fa-undo"></i> Reset Checklist</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const phases = [
+            {
+                name: "Day 1: Foundations",
+                tasks: ["Sign employment contract", "Setup workstation", "Company orientation", "Meet the team lunch"]
+            },
+            {
+                name: "Week 1: Integration",
+                tasks: ["Software/Tool access setup", "Initial project briefing", "Review benefits & policies", "Shadow a team member"]
+            },
+            {
+                name: "Month 1: Performance",
+                tasks: ["Complete initial training", "First performance 1:1", "Primary goals defined", "Social mixer participation"]
+            }
+        ];
+
+        let completedTasks = JSON.parse(localStorage.getItem('onboarding_completed') || '[]');
+
+        function render() {
+            const container = document.getElementById('onboarding-phases');
+            container.innerHTML = '';
+            
+            let totalTasks = 0;
+            let finishedTasks = 0;
+
+            phases.forEach((phase, pIdx) => {
+                const section = document.createElement('div');
+                section.className = 'phase-section reveal';
+                section.innerHTML = `
+                    <div class="phase-header">
+                        <span class="phase-badge">Phase ${pIdx + 1}</span>
+                        <h3>${phase.name}</h3>
+                    </div>
+                    <div class="task-list">
+                        ${phase.tasks.map(task => {
+                            totalTasks++;
+                            const isDone = completedTasks.includes(task);
+                            if (isDone) finishedTasks++;
+                            return `
+                                <div class="task-item ${isDone ? 'completed' : ''}" onclick="toggleTask('${task}')">
+                                    <div class="checkbox"></div>
+                                    <span>${task}</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                container.appendChild(section);
+            });
+
+            const percent = totalTasks > 0 ? (finishedTasks / totalTasks) * 100 : 0;
+            document.getElementById('progress-fill').style.width = percent + '%';
+        }
+
+        window.toggleTask = (task) => {
+            const idx = completedTasks.indexOf(task);
+            if (idx === -1) completedTasks.push(task);
+            else completedTasks.splice(idx, 1);
+            
+            localStorage.setItem('onboarding_completed', JSON.stringify(completedTasks));
+            render();
+        };
+
+        window.resetProgress = () => {
+            if (confirm("Clear all onboarding progress?")) {
+                completedTasks = [];
+                localStorage.removeItem('onboarding_completed');
+                render();
+            }
+        };
+
+        render();
+    </script>
+</body>
+</html>

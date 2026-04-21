@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Archive Converter - Free Online ZIP Extractor & Creator | NestHub</title>
+    <meta name="description" content="Use our free online Archive Converter to extract files from ZIP archives or create new ones in your browser. Private, secure, and no software installation required.">
+    <meta name="keywords" content="archive converter, online zip extractor, create zip online, unzip files browser, free archive tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/archive-converter.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .archive-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+            box-shadow: var(--shadow-soft);
+        }
+        .archive-toolbar {
+            padding: 15px 20px;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .file-list-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: var(--bg-primary);
+        }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        .file-item:hover { border-color: var(--accent-primary); }
+        .file-info { display: flex; align-items: center; gap: 15px; }
+        .file-icon { color: var(--accent-primary); font-size: 1.2rem; }
+        .file-name { font-weight: 500; font-size: 0.95rem; }
+        .file-size { color: var(--text-secondary); font-size: 0.85rem; }
+        .remove-file { color: var(--accent-secondary); cursor: pointer; opacity: 0.7; }
+        .remove-file:hover { opacity: 1; }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-secondary);
+        }
+        .empty-state i { font-size: 3rem; opacity: 0.2; margin-bottom: 15px; display: block; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Archive Converter</h1>
+            <p>Extract, create, and manage compressed archives directly in your browser. Safe and private.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="archive-section reveal">
+            <div class="archive-container">
+                <div class="archive-toolbar">
+                    <label for="zip-upload" style="cursor:pointer; background: var(--bg-card); border: 1px solid var(--border-color); padding: 8px 15px; border-radius:4px;">
+                        <i class="fas fa-file-archive"></i> Open ZIP/Archive
+                    </label>
+                    <input type="file" id="zip-upload" accept=".zip" style="display:none;">
+                    
+                    <label for="file-add" style="cursor:pointer; background: var(--bg-card); border: 1px solid var(--border-color); padding: 8px 15px; border-radius:4px;">
+                        <i class="fas fa-plus"></i> Add Files
+                    </label>
+                    <input type="file" id="file-add" multiple style="display:none;">
+
+                    <div style="flex: 1;"></div>
+                    
+                    <button id="download-zip" style="background: var(--accent-primary); color: white; border: none; padding: 8px 15px; border-radius:4px; font-weight: bold; display: none;">
+                        <i class="fas fa-download"></i> Save as ZIP
+                    </button>
+                    <button id="clear-all" style="color: var(--accent-secondary); background: none; border: none; cursor: pointer;">Clear</button>
+                </div>
+
+                <div class="file-list-area" id="file-list">
+                    <div class="empty-state" id="empty-msg">
+                        <i class="fas fa-folder-open"></i>
+                        <p>No files loaded. Open an existing archive or add files to create a new one.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online Archive Converter?</h2>
+            <p>Our online Archive Converter is a powerful, browser-based utility designed to handle compressed file formats like ZIP with ease and precision. In a world where data portability is essential, being able to quickly compress multiple files or extract information from an archive is a daily necessity for professionals, students, and casual users alike.</p>
+            
+            <p>Most traditional archive software requires local installation and can sometimes include hidden bloatware or security vulnerabilities. The NestHub Archive Converter operates on a <strong>privacy-first, client-side model</strong>. This means your files are processed locally in your browser's temporary memory and are never transmitted to our servers. Your sensitive data remains entirely under your control.</p>
+
+            <h2>Key Features of the Archive Tool</h2>
+            <p>We've optimized our tool to provide the fastest possible interaction speed, leveraging the latest web standards to ensure high-fidelity compression and extraction.</p>
+            
+            <ul>
+                <li><strong>Instant Extraction:</strong> Upload any standard ZIP file and see a full list of its contents immediately. Download individual files or all at once.</li>
+                <li><strong>Fast Compression:</strong> Select multiple files from your computer and bundle them into a single, optimized ZIP archive in seconds.</li>
+                <li><strong>No File Uploads:</strong> Since processing is local, there are no wait times for uploading large files to a remote server.</li>
+                <li><strong>Universal Support:</strong> Works across all modern browsers and operating systems without any plugins or downloads.</li>
+                <li><strong>Clean Interface:</strong> A professional, distraction-free UI that focuses on your files.</li>
+            </ul>
+
+            <h2>How to Use the Archive Converter</h2>
+            <p>The tool supports two primary workflows: **Extraction** and **Creation**.</p>
+            
+            <p><strong>To extract files:</strong> Click the "Open ZIP/Archive" button and select your compressed file. The tool will parse the archive and display a list of all files inside. You can then click the download icon next to any file to extract it to your computer.</p>
+            
+            <p><strong>To create a new archive:</strong> Click the "Add Files" button and select one or more files from your device. You can add files incrementally. Once your list is complete, a "Save as ZIP" button will appear. Clicking this will compile your files into a new archive and prompt you to save it.</p>
+
+            <h2>Why Privacy Matters in File Compression</h2>
+            <p>Files contained in archives are often sensitive—legal documents, personal photos, or proprietary code. Most "online converters" act as middle-men, receiving your data on their servers before sending back a result. NestHub eliminates this middle-man. By using the <strong>JSZip</strong> library directly in your browser, we ensure that your data is never "in the cloud" during the conversion process.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does this tool support password-protected ZIP files?</strong><br>
+                A: The current lightweight version supports standard, non-encrypted archives. Support for password-protected files is planned for a future update.</p>
+                
+                <p><strong>Q: Is there a maximum file size for creating archives?</strong><br>
+                A: There is no hard limit set by the tool, but your browser's available memory (RAM) will determine how large an archive can be processed. Most systems can comfortably handle archives up to 500MB.</p>
+                
+                <p><strong>Q: Can I use this on my phone?</strong><br>
+                A: Yes! The tool is fully responsive and works efficiently on mobile browsers, making it a great way to unzip files on the go.</p>
+                
+                <p><strong>Q: What happens if I close the tab?</strong><br>
+                A: Since we don't store data on servers, closing the tab will clear the current file list from your browser's memory. Always save your work before exiting.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JSZip Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/archive-converter.js"></script>
+</body>
+</html>

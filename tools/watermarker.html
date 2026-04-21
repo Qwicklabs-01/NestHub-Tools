@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Image Watermarker - Free Online Text & Logo Watermark Tool | NestHub</title>
+    <meta name="description" content="Add text or logo watermarks to your photos for free online. Protect your digital content with our professional watermarker with custom opacity, positioning, and high-quality export.">
+    <meta name="keywords" content="image watermarker, add watermark to photo online, logo watermark tool, protect images free, photo branding tool, text on image">
+    <link rel="canonical" href="https://multitool.example.com/tools/watermarker.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .watermarker-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 30px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .preview-area {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px dashed var(--border-color);
+            position: relative;
+        }
+        #watermark-canvas { max-width: 100%; max-height: 500px; }
+        
+        .upload-placeholder { cursor: pointer; text-align: center; }
+        .upload-placeholder i { font-size: 3rem; color: var(--accent-primary); opacity: 0.5; margin-bottom: 20px; display: block; }
+        
+        .sidebar-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .control-group {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        .control-group h4 { font-size: 0.9rem; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        
+        .input-item { margin-bottom: 12px; }
+        .input-item label { display: block; font-size: 0.75rem; font-weight: bold; margin-bottom: 5px; text-transform: uppercase; }
+        .input-item input, .input-item select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        
+        .btn-download {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Image Watermarker</h1>
+            <p>Protect your visual content with custom text or logo watermarks. Instant, professional, and secure.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="watermarker-card">
+                <div class="main-layout">
+                    <div class="preview-area" id="drop-zone">
+                        <input type="file" id="main-image-input" accept="image/*" style="display:none;">
+                        <div class="upload-placeholder" id="placeholder-text">
+                            <i class="fas fa-upload"></i>
+                            <h3>Upload Base Image</h3>
+                            <p>JPG, PNG, or WEBP supported</p>
+                        </div>
+                        <canvas id="watermark-canvas" style="display:none;"></canvas>
+                    </div>
+
+                    <div class="sidebar-controls">
+                        <div class="control-group">
+                            <h4><i class="fas fa-text-height"></i> Text Watermark</h4>
+                            <div class="input-item">
+                                <label>Watermark Text</label>
+                                <input type="text" id="wm-text" placeholder="@YourBrand">
+                            </div>
+                            <div class="input-item">
+                                <label>Opacity</label>
+                                <input type="range" id="wm-text-opacity" min="0" max="1" step="0.1" value="0.5">
+                            </div>
+                            <div class="input-item">
+                                <label>Color</label>
+                                <input type="color" id="wm-text-color" value="#ffffff">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <h4><i class="fas fa-image"></i> Logo Watermark</h4>
+                            <div class="input-item">
+                                <label>Select Logo</label>
+                                <input type="file" id="logo-input" accept="image/*">
+                            </div>
+                            <div class="input-item">
+                                <label>Logo Scale (%)</label>
+                                <input type="range" id="wm-logo-scale" min="5" max="50" value="15">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <h4><i class="fas fa-th"></i> Positioning</h4>
+                            <div class="input-item">
+                                <label>Position</label>
+                                <select id="wm-position">
+                                    <option value="bottom-right">Bottom Right</option>
+                                    <option value="bottom-left">Bottom Left</option>
+                                    <option value="top-right">Top Right</option>
+                                    <option value="top-left">Top Left</option>
+                                    <option value="center">Center</option>
+                                    <option value="tiled">Tiled (Coming Soon)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="btn-download" class="btn-download" style="display:none;">Download Watermarked Image</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is an Image Watermarker Tool?</h2>
+            <p>An Image Watermarker is a digital protection utility that embeds a visible layer of branding—either text or a logo—onto an original photograph or graphic. In the era of social media and rapid content distribution, protecting your intellectual property is more important than ever. Whether you're a professional photographer, a digital artist, or a business owner, a watermark serves as a "digital signature" that identifies you as the creator and discourages unauthorized use of your work.</p>
+            
+            <p>The NestHub Image Watermarker provides a professional-grade environment to apply these protections for free. Unlike software that requires expensive monthly subscriptions, our tool runs **directly in your web browser**. Your high-resolution photos and proprietary logos are processed locally, ensuring that your raw data never touches a remote server. This privacy-first approach makes it the ideal choice for sensitive client work and high-value branding assets.</p>
+
+            <h2>Key Features of Our Watermarking Hub</h2>
+            <p>We've focused on giving you granular control over the aesthetic impact of your watermark, ensuring that your branding is visible without distracting from the beauty of your content.</p>
+            
+            <ul>
+                <li><strong>Dual Watermark Modes:</strong> Choose between a simple text-based watermark (perfect for Instagram handles) or upload your professional company logo.</li>
+                <li><strong>Dynamic Opacity Controls:</strong> Use our real-time sliders to adjust the transparency of your watermark. Make it a subtle ghostly imprint or a bold, solid statement.</li>
+                <li><strong>Smart Positioning Presets:</strong> Instantly snap your watermark to any of the four corners or perfectly center it on the canvas.</li>
+                <li><strong>High-Resolution Scaling:</strong> Our engine maintains the resolution of your original photo, ensuring that the watermarked export is ready for professional printing or high-def viewing.</li>
+                <li><strong>Real-time Preview:</strong> See your changes instantly on a high-fidelity canvas. Experiment with colors and scales until you find the perfect balance.</li>
+                <li><strong>Universal File Support:</strong> Works seamlessly with JPG, PNG, and WEBP formats, preserving your original file's quality and color profile.</li>
+            </ul>
+
+            <h2>How to Protect Your Photos Online</h2>
+            <p>Adding protection to your images takes less than a minute. First, drag your primary photo into the preview area or click to upload. Once your image appears, use the sidebar to decide your watermark type. If using **Text**, simply type your handle or brand name and adjust the color and opacity. For **Logo** watermarks, upload a transparent PNG of your logo and use the "Logo Scale" slider to find the right size.</p>
+            
+            <p>Next, use the **Positioning** dropdown to place your watermark. The "Bottom Right" corner is the industry standard for subtle branding. Finally, once you are satisfied with the look, click "Download Watermarked Image." The tool will perform a high-quality merge and save the new asset to your device. For best results, we recommend using a base image of at least 1500px so that the final export remains crisp on all platforms.</p>
+
+            <h2>Privacy and Content Rights</h2>
+            <p>NestHub is committed to the "Privacy-First" web. By using local browser technology (HTML5 Canvas), we eliminate the risk associated with server-side photo processing. Many other "free" watermarkers store your photos to train AI models or for marketing analysis. We do not. Your creative content belongs to you, and our tool is simply the professional bridge that helps you maintain those rights across the open internet.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Should I use a text or logo watermark?</strong><br>
+                A: Logos are great for established brands, while text is perfect for individual creators on platforms like TikTok or Instagram. Both offer excellent protection.</p>
+                
+                <p><strong>Q: Does watermarking effect SEO?</strong><br>
+                A: No. Watermarking is purely visual. However, it can help with "Image SEO" by ensuring your brand name is associated with the image if it appears in Google Image Search results.</p>
+                
+                <p><strong>Q: Can someone remove a watermark?</strong><br>
+                A: While no watermark is 100% unremovable by advanced software, a well-placed watermark discourages 99% of casual content theft and ensures you get credit for your work.</p>
+                
+                <p><strong>Q: Is there a limit to how many images I can watermark?</strong><br>
+                A: No. You can use this tool as many times as you like. We are building a "Bulk Watermarker" in Batch 18 for even faster team workflows.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/watermarker.js"></script>
+</body>
+</html>

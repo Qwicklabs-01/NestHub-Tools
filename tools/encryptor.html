@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>AES Text Encryptor - Free Secure Client-Side Message Encryption | NestHub</title>
+    <meta name="description" content="Encrypt and decrypt your text messages for free online using military-grade AES-256-GCM encryption. All processing happens in your browser for total privacy and security.">
+    <meta name="keywords" content="aes encryptor, text encryption online, secure message encryptor, military grade encryption free, client side encryption tool, aes-256-gcm">
+    <link rel="canonical" href="https://multitool.example.com/tools/encryptor.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .encrypt-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header-controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+        .password-input-group {
+            flex: 1;
+            position: relative;
+        }
+        .password-input-group input {
+            width: 100%;
+            padding: 15px;
+            padding-left: 45px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+        .password-input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-primary);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .tab-btn.active { color: var(--accent-primary); border-bottom: 2px solid var(--accent-primary); }
+
+        .editor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 768px) { .editor-grid { grid-template-columns: 1fr; } }
+        
+        .pane-label { font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; text-transform: uppercase; color: var(--text-secondary); }
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            resize: none;
+            font-family: inherit;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+        .action-bar {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+        }
+        .btn-large {
+            padding: 15px 40px;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-large:hover { transform: translateY(-2px); opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>AES Text Encryptor</h1>
+            <p>Secure your messages with industry-standard AES-256-GCM. Purely client-side, zero-knowledge privacy.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="encrypt-container">
+                <div class="header-controls">
+                    <div class="password-input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="master-password" placeholder="Enter your Master Password/Key...">
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" id="tab-encrypt">Encrypt Message</button>
+                    <button class="tab-btn" id="tab-decrypt">Decrypt Message</button>
+                </div>
+
+                <div class="editor-grid">
+                    <div class="input-pane">
+                        <div class="pane-label" id="label-input">Plain Text Message</div>
+                        <textarea id="text-input" placeholder="Enter the secret text here..."></textarea>
+                    </div>
+                    <div class="output-pane">
+                        <div class="pane-label" id="label-output">Secure Encrypted Output</div>
+                        <textarea id="text-output" readonly placeholder="Result will appear here..."></textarea>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button id="btn-process" class="btn-large">Encrypt Now</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is an AES Text Encryptor?</h2>
+            <p>An AES (Advanced Encryption Standard) Text Encryptor is a cryptographic tool that transforms readable plain text into a scrambled string of data known as "Ciphertext." This information can only be reversed back into its original form by someone who possesses the correct corresponding "Master Password" or "Secret Key." AES is the global standard for data protection, used by governments, financial institutions, and security agencies around the world to protect sensitive electronic data.</p>
+            
+            <p>The NestHub AES Encryptor implements the **AES-256-GCM** (Galois/Counter Mode) authenticated encryption algorithm. This specific variant not only keeps your content private but also provides "Authentication," meaning the tool can detect if the encrypted message has been tampered with or modified by an unauthorized third party. All cryptographic operations are performed **100% locally in your browser**, ensuring that your plain-text secrets never leave your device.</p>
+
+            <h2>Key Features of Our Encryption Tool</h2>
+            <p>We've focused on the technical requirements of professional privacy while maintaining a user-friendly interface that anyone can use for secure communication.</p>
+            
+            <ul>
+                <li><strong>Military-Grade Standards:</strong> leverages AES-256, the highest level of the Advanced Encryption Standard available for civilian and commercial use.</li>
+                <li><strong>Privacy centric:</strong> Your Master Password is used to derive a local key; it is never sent to our servers. We adhere to a "Zero-Knowledge" policy.</li>
+                <li><strong>Authenticated Encryption:</strong> Uses GCM mode to prevent "bit-flipping" attacks, ensuring the integrity of your message.</li>
+                <li><strong>Salted Key Derivation:</strong> Every encryption session uses a unique, random "Salt" and "Initialization Vector" (IV), ensuring that encrypting the same word twice results in different ciphertext.</li>
+                <li><strong>Cross-Platform Compatibility:</strong> Works on all modern browsers (Chrome, Firefox, Safari, Edge) that support the Web Crypto API.</li>
+                <li><strong>Clean Interaction:</strong> Switch between encryption and decryption modes with a single click in a professional dual-pane dashboard.</li>
+            </ul>
+
+            <h2>How to Encrypt and Decrypt Messages</h2>
+            <p>The workflow is designed for maximum security. To **Encrypt**, enter a strong Master Password in the top field. In the left pane, type your secret message. Click "Encrypt Now," and the tool will generate a Base64-encoded secure string in the right pane. This string contains the Salt, IV, and Ciphertext needed for future decryption.</p>
+            
+            <p>To **Decrypt**, switch to the "Decrypt Message" tab. Paste the secure string you received into the left pane and enter the correct Master Password. Click "Decrypt Now," and the original plain text will be recovered in the right pane. If the password is incorrect or the data has been corrupted, the tool will trigger a security warning, protecting you from invalid or malicious data.</p>
+
+            <h2>Why Client-Side Encryption is Crucial</h2>
+            <p>Most online "secret sharing" sites store your encrypted data on their databases. If their servers are breached, your data is at risk. NestHub provides a **purer form of security**. We don't store anything. You generate the encrypted block and you decide where to send it—email, chat, or even printed on paper. Since we have no database, there is nothing for a hacker to steal from our side. It is the most professional and secure way to share confidential information on the internet today.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What happens if I forget my Master Password?</strong><br>
+                A: Because we don't store your keys or data, there is no "password recovery." If you lose the Master Password, the data remains encrypted forever. Always use a password you can remember or store it safely.</p>
+                
+                <p><strong>Q: Is this tool safe from the NSA/FBI?</strong><br>
+                A: AES-256 is globally recognized as "Quantum Resistant" and currently unbreakable by any known technology when a strong password is used.</p>
+                
+                <p><strong>Q: Why is the output so long?</strong><br>
+                A: The output includes the random Salt and IV (Initialization Vector) needed to ensure security. These are mandatory components for modern, secure encryption.</p>
+                
+                <p><strong>Q: Can I encrypt large files here?</strong><br>
+                A: This specific tool is optimized for **text messages and notes**. For large binary files, we recommend our "Archive Vault" coming in Batch 12.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/encryptor.js"></script>
+</body>
+</html>

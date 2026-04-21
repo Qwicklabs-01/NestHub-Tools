@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Prompt Engine - 145+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+        }
+
+        .builder-section {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .prompt-output {
+            background: #111;
+            color: #4ade80;
+            padding: 30px;
+            border-radius: 12px;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 1.1rem;
+            min-height: 200px;
+            margin-top: 30px;
+            white-space: pre-wrap;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .input-stack { display: flex; flex-direction: column; gap: 20px; }
+        .input-box label { font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: var(--accent-primary); margin-bottom: 8px; display: block; }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .template-sidebar {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            height: fit-content;
+        }
+
+        .template-card {
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .template-card:hover { border-color: var(--accent-primary); }
+        .template-card h4 { font-size: 0.9rem; margin-bottom: 5px; }
+        .template-card p { font-size: 0.7rem; color: var(--text-secondary); margin: 0; }
+
+        @media (max-width: 1000px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">AI Prompt Lab</span>
+                <h1>Prompt <span class="gradient-text">Engine</span></h1>
+                <p>Construct high-fidelity prompts for ChatGPT, Claude, and Midjourney using professional frameworks.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="builder-section reveal">
+                <div class="input-stack">
+                    <div class="input-box">
+                        <label>Target AI</label>
+                        <select id="target-ai">
+                            <option value="gpt">ChatGPT / LLM</option>
+                            <option value="claude">Claude (Long Context)</option>
+                            <option value="mj">Midjourney (Image)</option>
+                        </select>
+                    </div>
+                    <div class="input-box">
+                        <label>Act as (Role)</label>
+                        <input type="text" id="role" placeholder="e.g. Expert SEO Strategist, Senior Python Developer..." oninput="build()">
+                    </div>
+                    <div class="input-box">
+                        <label>Context / Background</label>
+                        <textarea id="context" placeholder="What should the AI know before starting?..." oninput="build()"></textarea>
+                    </div>
+                    <div class="input-box">
+                        <label>The Task (Goal)</label>
+                        <textarea id="goal" placeholder="What exactly do you want the AI to do?..." oninput="build()"></textarea>
+                    </div>
+                </div>
+
+                <div class="prompt-output" id="output">Constructing your mega-prompt...</div>
+                
+                <div style="display:flex; gap:15px; margin-top:20px;">
+                    <button class="chip active" onclick="copy()"><i class="fas fa-copy"></i> Copy Mega-Prompt</button>
+                    <button class="chip" onclick="clearAll()">Clear</button>
+                </div>
+            </div>
+
+            <aside class="template-sidebar reveal">
+                <h3>Expert Templates</h3>
+                <div class="template-card" onclick="loadTemplate('seo')">
+                    <h4>SEO Content Master</h4>
+                    <p>Optimized for search ranking and readability.</p>
+                </div>
+                <div class="template-card" onclick="loadTemplate('code')">
+                    <h4>Code Optimizer</h4>
+                    <p>Debug and refactor with clean-code principles.</p>
+                </div>
+                <div class="template-card" onclick="loadTemplate('story')">
+                    <h4>Story Architect</h4>
+                    <p>Develop plots, characters, and world-building.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function build() {
+            const ai = document.getElementById('target-ai').value;
+            const role = document.getElementById('role').value;
+            const ctx = document.getElementById('context').value;
+            const goal = document.getElementById('goal').value;
+
+            let prompt = "";
+
+            if (ai === 'mj') {
+                prompt = `/imagine prompt: ${role}, ${ctx}, ${goal} --ar 16:9 --v 6 --stylize 250`;
+            } else {
+                prompt = `[ROLE]\nAct as a ${role || 'Expert Assistant'}.\n\n`;
+                if (ctx) prompt += `[CONTEXT]\n${ctx}\n\n`;
+                if (goal) prompt += `[TASK]\n${goal}\n\n`;
+                prompt += `[CONSTRAINTS]\n- Output in professional markdown.\n- Avoid generic filler text.\n- Be concise and actionable.`;
+            }
+
+            document.getElementById('output').textContent = prompt;
+        }
+
+        function loadTemplate(type) {
+            if (type === 'seo') {
+                document.getElementById('role').value = "Expert SEO Content Strategist";
+                document.getElementById('context').value = "I am writing a blog post about sustainable energy solutions for homeowners.";
+                document.getElementById('goal').value = "Create a detailed outline with LSI keywords and a meta-description optimized for CTR.";
+            } else if (type === 'code') {
+                document.getElementById('role').value = "Senior Software Architect";
+                document.getElementById('context').value = "I have a legacy Node.js function that handles data migrations but it's slow.";
+                document.getElementById('goal').value = "Refactor this code for performance, readability, and add comprehensive unit tests.";
+            }
+            build();
+        }
+
+        function copy() {
+            const text = document.getElementById('output').textContent;
+            navigator.clipboard.writeText(text);
+            alert("Mega-Prompt copied!");
+        }
+
+        function clearAll() {
+            document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+            build();
+        }
+
+        build();
+    </script>
+</body>
+</html>

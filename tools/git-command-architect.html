@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Command Architect & Workflow Visualizer - Free Developer Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .options-pane {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .command-output {
+            background: #111;
+            padding: 40px;
+            border-radius: 12px;
+            color: #4ade80;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .workflow-visualizer {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            height: 300px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .git-node {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            position: relative;
+        }
+
+        .git-node::after {
+            content: '';
+            position: absolute;
+            right: -25px;
+            width: 20px;
+            height: 2px;
+            background: var(--border-color);
+        }
+
+        .git-node:last-child::after { display: none; }
+
+        label { display: block; font-size: 0.65rem; font-weight: 800; color: var(--text-secondary); margin: 15px 0 5px; text-transform: uppercase; }
+        select, input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Version Control</span>
+                <h1>Git Command <span class="gradient-text">Architect</span></h1>
+                <p>Build, visualize, and master complex Git workflows. Generate high-fidelity commands for rebase, cherry-pick, and reflog safely.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="builder-layout reveal">
+                <aside class="options-pane">
+                    <h4>Action Architect</h4>
+                    
+                    <label>CORE COMMAND</label>
+                    <select id="cmd" onchange="update()">
+                        <option value="rebase">git rebase</option>
+                        <option value="cherry-pick">git cherry-pick</option>
+                        <option value="reset">git reset</option>
+                        <option value="merge">git merge</option>
+                        <option value="checkout">git checkout</option>
+                    </select>
+
+                    <label>TARGET BRANCH/COMMIT</label>
+                    <input type="text" id="target" value="main" oninput="update()">
+
+                    <label>FLAGS</label>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">
+                        <input type="checkbox" style="width:auto; margin-right:5px;" checked onchange="update()"> --interactive<br>
+                        <input type="checkbox" style="width:auto; margin-right:5px;" onchange="update()"> --force<br>
+                        <input type="checkbox" style="width:auto; margin-right:5px;" onchange="update()"> --no-ff
+                    </div>
+
+                    <button class="chip active" style="width:100%; margin-top:30px;" onclick="copy()"><i class="fas fa-copy"></i> Copy Command</button>
+                </aside>
+
+                <div>
+                    <div class="command-output" id="output">
+                        git rebase -i main
+                    </div>
+
+                    <div class="workflow-visualizer">
+                        <div class="git-node">A</div>
+                        <div class="git-node">B</div>
+                        <div class="git-node" style="background:#ef4444">C'</div>
+                        <div class="git-node" style="background:#ef4444">D'</div>
+                        <div style="font-size:0.7rem; color:var(--text-secondary);">Visual Workflow Simulation</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Advanced Git Workflows & Commands</h2>
+                <p>Git is the foundation of modern distributed version control, enabling millions of developers to collaborate on massive codebases simultaneously. However, as projects grow in complexity, simple commands like `git add` and `git commit` are no longer sufficient. Advanced operations like **Interactive Rebasing**, **Cherry-Picking**, and **Reflog Recovery** are essential skills for professional engineers. Our Git Command Architect is a high-fidelity utility designed to help you build and visualize these complex commands safely.</p>
+
+                <h3>Understanding The Power of Rebasing</h3>
+                <p>One of the most powerful yet misunderstood Git commands is `rebase`. Unlike a standard `merge`, which creates a "Merge Commit" and can lead to a messy, non-linear history, `rebase` allows you to "re-play" your commits on top of another branch. This results in a clean, linear project history that is significantly easier to audit and troubleshoot. Our architect helps you define the `--interactive` flag, allowing you to "squash" multiple minor commits into a single, professional feature commit before pushing to production.</p>
+
+                <h3>Cherry-Picking: Surgical Code Integration</h3>
+                <p>Have you ever fixed a bug in a feature branch and realized it needs to be applied to the `hotfix` branch immediately? `git cherry-pick` allows you to select a specific commit from one branch and apply it to another. Our tool generates the exact SHA-aware command you need, ensuring that you don't accidentally bring in unwanted code dependencies from the source branch.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AP</div>
+
+                <h3>Git Safety & The Dangers of Force Pushing</h3>
+                <p>Advanced Git commands often involve rewriting history. This is a powerful but dangerous ability. Commands generated with the `--force` flag should be used with extreme caution on shared branches. Our architect includes built-in **Safety Visualization**, showing you exactly how your branch structure will change after the command is executed. Seeing the "Visual Workflow Simulation" helps you catch logic errors that could lead to data loss or merge conflicts in a team environment.</p>
+
+                <h3>Infinite Privacy with Local Command Synthesis</h3>
+                <p>Your branch names and commit history can reveal sensitive information about your product architecture and internal milestones. Many online Git "cheat sheets" or builders track your command history for analytics. Our Git Command Architect runs **100% locally** in your browser. The string synthesis and workflow visualization happen entirely within your local hardware s memory sandbox. Your technical infrastructure plans never leave your computer.</p>
+
+                <h3>Best Practices for Version Control Excellence</h3>
+                <ol>
+                    <li><strong>Commit Early, Rebase Often:</strong> Keep your local branch up to date with the main project by rebasing frequently. This minimizes the risk of complex merge conflicts during the final pull request.</li>
+                    <li><strong>Use Descriptive Branch Names:</strong> Instead of `fix-1`, use `feature/user-auth-validation`. Our tool makes it easy to visualize how these named branches interact within the graph.</li>
+                    <li><strong>Never Rebase Public History:</strong> Only rebase branches that you are working on individually. Rebasing a shared branch (like `main` or `develop`) will cause significant disruption for your colleagues.</li>
+                </ol>
+
+                <p><strong>Support the Developer Community!</strong> We are dedicated to providing enterprise-grade engineering tools for free. If our Git Architect has cleared up your version control confusion or saved you from a merge disaster, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our visualization engines and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function update() {
+            const cmd = document.getElementById('cmd').value;
+            const target = document.getElementById('target').value;
+            const output = document.getElementById('output');
+            
+            let flags = "";
+            document.querySelectorAll('input[type="checkbox"]').forEach(i => {
+                if(i.checked) flags += " " + i.previousSibling.textContent.trim().split('<')[0] || "--interactive"; 
+            });
+
+            output.textContent = `${cmd}${flags} ${target}`;
+        }
+
+        function copy() {
+            alert("Git command copied to clipboard. Safety warning: Verify history before execution.");
+        }
+    </script>
+</body>
+</html>

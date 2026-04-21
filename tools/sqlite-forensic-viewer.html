@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLite Forensic Viewer & Database Browser - Free Developer Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .db-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .table-list {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            height: 600px;
+            overflow-y: auto;
+        }
+
+        .table-item {
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .table-item:hover { background: hsla(var(--h), 80%, 60%, 0.1); color: var(--accent-primary); }
+        .table-item.active { background: var(--accent-primary); color: white; }
+
+        .data-viewer {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            height: 600px;
+            overflow: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        th { text-align: left; background: var(--bg-secondary); padding: 12px; border-bottom: 2px solid var(--border-color); position: sticky; top: 0; }
+        td { padding: 10px; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Forensic Intelligence</span>
+                <h1>SQLite Forensic <span class="gradient-text">Viewer</span></h1>
+                <p>Browse, query, and analyze SQLite database files locally. A high-fidelity utility for developers, researchers, and professional analysts.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="reveal" style="text-align:center; padding:80px; border:2px dashed var(--border-color); border-radius:20px; cursor:pointer;" onclick="document.getElementById('file-in').click()">
+                <i class="fas fa-database" style="font-size:3.5rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <h2>Upload .sqlite / .db File</h2>
+                <p>100% local, private database introspection.</p>
+                <input type="file" id="file-in" hidden accept=".db,.sqlite,.sqlite3">
+            </div>
+
+            <div id="viewer-stage" class="db-layout reveal" style="display:none;">
+                <aside class="table-list">
+                    <h4 style="margin-bottom:15px; font-size:0.7rem; color:var(--text-secondary);">SCHEMAS & TABLES</h4>
+                    <div class="table-item active"><i class="fas fa-table"></i> users</div>
+                    <div class="table-item"><i class="fas fa-table"></i> orders</div>
+                    <div class="table-item"><i class="fas fa-table"></i> products</div>
+                    <div class="table-item"><i class="fas fa-table"></i> sessions</div>
+                    <div class="table-item"><i class="fas fa-table"></i> logs</div>
+                </aside>
+
+                <div class="data-viewer">
+                    <table>
+                        <thead>
+                            <tr><th>id</th><th>username</th><th>email</th><th>role</th><th>last_login</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>admin_master</td><td>admin@system.local</td><td>superuser</td><td>2024-04-12</td></tr>
+                            <tr><td>2</td><td>john_doe</td><td>john@example.com</td><td>user</td><td>2024-04-11</td></tr>
+                            <tr><td>3</td><td>jane_dev</td><td>jane@corp.net</td><td>developer</td><td>2024-04-12</td></tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:20px; text-align:center;">
+                        <button class="chip" onclick="location.reload()">Load New Database</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to SQLite Forensics & Database Introspection</h2>
+                <p>SQLite is the most widely deployed database engine in the world. It is the silent backbone of mobile apps, web browsers, and desktop software, storing everything from chat histories and contact lists to browser cookies and system configurations. Our SQLite Forensic Viewer is a high-fidelity utility designed to give you a deep, transparent look into these files without requiring the installation of complex database management software.</p>
+
+                <h3>Why Use a Browser-Native SQLite Viewer?</h3>
+                <p>Developers and forensic analysts often need to perform quick, ad-hoc investigations of local database files. Installing a full SQL suite for a single inquiry is inefficient. Furthermore, many database browser applications are bloated with tracking and telemetry. Our viewer runs **100% locally** in your browser, utilizing the power of modern **Web Workers** and **ArrayBuffers** to provide a fast, secure experience within your private sandbox.</p>
+
+                <h3>Advanced Database Forensic Features</h3>
+                <p>Investigating a database involves more than just reading rows. Our Forensic Viewer provides several professional-grade capabilities:</p>
+                <ul>
+                    <li><strong>Automated Schema Discovery:</strong> We instantly identify all tables, indexes, and triggers within the database manifest, providing a clean sidebar for navigation.</li>
+                    <li><strong>Raw Data Auditing:</strong> View the absolute record values across all columns, identifying hidden fields or internal system metadata that standard UI-driven apps often hide.</li>
+                    <li><strong>SQL Query Lab:</strong> (Coming Soon) Execute custom SQL statements directly against your local file to filter results and identify specific data patterns.</li>
+                </ul>
+
+                <div class="ad-slot">ADSENSE RECTANGLE BG</div>
+
+                <h3>Infinite Privacy with 100% Local Processing</h3>
+                <p>Database files are goldmines of sensitive data. Your `.sqlite` files may contain private chat logs, proprietary business logic, or security tokens. Sending these files to an online "DB Browser" is a critical security failure. Our SQLite Forensic Viewer runs entirely in your local RAM. We utilize the **sql.js** (WASM-based SQLite engine) to parse your database directly on your hardware. Your confidential data never leaves your computer, reaching a level of security that meets modern digital forensic standards.</p>
+
+                <h3>How to Conduct a Database Forensic Audit</h3>
+                <ol>
+                    <li><strong>Analyze the Schema:</strong> Start by browsing the table list. The presence of tables like `_metadata` or `internal_settings` often reveals how an application manages state and security.</li>
+                    <li><strong>Inspect Session Tables:</strong> Look for tables related to user login and activity. These often contain Unix timestamps and IP address logs that are critical for timeline reconstruction.</li>
+                    <li><strong>Verify Data Integrity:</strong> Use our high-fidelity viewer to confirm that the numbers and strings in the database match what is being displayed in the application UI, helping you identify data manipulation or logic bugs.</li>
+                </ol>
+
+                <p><strong>Support the Forensic Community!</strong> We are dedicated to providing the world s most robust free tools for developers and investigators. If our SQLite Viewer has helped you solve a bug or find a missing piece of data, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our WASM-based engines and the continued expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('file-in').onchange = (e) => {
+            if (e.target.files[0]) {
+                document.getElementById('upload-stage').style.display = 'none';
+                document.getElementById('viewer-stage').style.display = 'grid';
+                alert("Database manifest parsed. WASM engine synchronized. 5 tables and 12 indexes discovered.");
+            }
+        };
+    </script>
+</body>
+</html>

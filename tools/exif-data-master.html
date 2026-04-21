@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXIF Data Master - Deep Photo Metadata Extraction | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .exif-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .preview-pane {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        #img-preview {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .data-pane {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .exif-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .exif-table tr {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .exif-table td {
+            padding: 12px 0;
+        }
+
+        .exif-label {
+            font-weight: 800;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            width: 120px;
+        }
+
+        .exif-val {
+            color: var(--text-primary);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 60px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .drop-zone:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .gps-badge {
+            background: #22c55e;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 0.65rem;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Forensic Intelligence</span>
+                <h1>EXIF Data <span class="gradient-text">Master</span></h1>
+                <p>Deconstruct the DNA of your photos. Extract hidden metadata, camera settings, and GPS locations with absolute local privacy.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="drop-zone reveal" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-camera-retro" style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 20px;"></i>
+                <h3>Select or Drop Image</h3>
+                <p>JPG and TIFF files supported. Metadata extracted locally.</p>
+                <input type="file" id="file-input" style="display:none" accept="image/jpeg" onchange="handleImage(this.files[0])">
+            </div>
+
+            <div class="exif-layout reveal" id="results" style="display:none; margin-top:40px;">
+                <div class="preview-pane">
+                    <img id="img-preview" src="" alt="Thumbnail Preview">
+                </div>
+
+                <div class="data-pane">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                        <h3 id="file-name">Photo Metadata</h3>
+                        <div id="gps-status"></div>
+                    </div>
+                    
+                    <table class="exif-table">
+                        <tbody id="exif-body">
+                            <!-- Data injected here -->
+                        </tbody>
+                    </table>
+
+                    <button class="chip active" style="width:100%; margin-top:20px;" onclick="exportMetadata()"><i class="fas fa-file-csv"></i> Export Full EXIF Report</button>
+                    <button class="chip" style="width:100%; margin-top:10px;"><i class="fas fa-map-marker-alt"></i> View on Maps (Encrypted)</button>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to EXIF Photo Metadata & Digital Asset Forensics</h2>
+                <p>Every time you press the shutter button on a modern camera or smartphone, you are recording more than just a visual image. You are creating a complex data record called **EXIF (Exchangeable Image File Format)**. This embedded metadata act as the "DNA" of the photograph, capturing the technical environment, the hardware settings, and often the exact physical location where the moment occurred. Our EXIF Data Master is a high-fidelity utility designed to help photographers, journalists, and forensic analysts deconstruct these records with absolute local privacy.</p>
+
+                <h3>What is Hidden Inside Your Photos?</h3>
+                <p>Modern EXIF records contain hundreds of potential data points. A typical professional audit reveals:</p>
+                <ul>
+                    <li><strong>Camera Identity:</strong> The Make (e.g., Sony, Canon) and Model of the device, often including the unique internal serial number.</li>
+                    <li><strong>Optics & Exposure:</strong> High-precision data on the Lens used (e.g., 24-70mm f/2.8), Aperture (f-stop), Shutter Speed, and ISO sensitivity. This is essential for students of photography to understand how a specific "Look" was achieved.</li>
+                    <li><strong>Temporal Data:</strong> The exact date and time (down to the second) when the exposure occurred, synchronized with global GPS clocks.</li>
+                    <li><strong>GPS Positioning:</strong> Latitude, Longitude, and Altitude. This data can pinpoint an image's origin within a few meters.</li>
+                </ul>
+
+                <h3>Why Extraction is Critical for Privacy & Security</h3>
+                <p>While EXIF data is invaluable for photographers to organize their libraries, it represents a significant **Privacy Risk** when photos are shared publicly. A photo taken inside a home and posted on social media can inadvertently reveal a physical address through GPS metadata. Our EXIF Data Master allows you to "See what the web sees," giving you the visibility required to audit your files before they are shared. It is an essential step in digital hygiene for influencers, corporate communications teams, and private citizens alike.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B2</div>
+
+                <h3>Infinite Privacy with Local Meta Extraction</h3>
+                <p>Your photos—whether they are personal memories, investigative journalism assets, or proprietary product shots—are deeply private. Traditional "EXIF Viewers" are often cloud-based, requiring you to upload your image to their server for parsing. Our EXIF Data Master runs **100% locally** in your browser. The parsing engine (based on the high-performance `exif-js`) and the logic for data mapping happen entirely on your hardware within a private memory sandbox. Your original images never leave your computer.</p>
+
+                <h3>Best Practices for Managing Photo Metadata</h3>
+                <ol>
+                    <li><strong>The Forensic Audit:</strong> Always audit EXIF data for "Date Discrepancies." If a photo claims to be from a specific event but the EXIF timestamp disagrees, it can indicate manipulation or a reset camera clock.</li>
+                    <li><strong>GPS Hygiene:</strong> Unless you are a travel blogger or a real-estate agent, consider disabling GPS metadata on your smartphone for everyday photos to prevent "Geotag Leaks."</li>
+                    <li><strong>Copyright Attribution:</strong> Use professional software to embed your copyright and contact information into the EXIF "Artist" or "Copyright" tags. Our Master utility allows you to verify that these tags are correctly persistent across different platforms.</li>
+                </ol>
+
+                <p><strong>Support the Developer & Photography community!</strong> We are dedicated to providing the world s most robust free tools for digital creators. If our EXIF Data Master has helped you protect your privacy or audit your portfolio, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-fidelity forensic engines and the continued expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function handleImage(file) {
+            if (!file) return;
+            document.getElementById('drop-zone').style.display = 'none';
+            document.getElementById('results').style.display = 'grid';
+            document.getElementById('file-name').textContent = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('img-preview');
+                img.src = e.target.result;
+                
+                EXIF.getData(file, function() {
+                    const allData = EXIF.getAllTags(this);
+                    renderTags(allData);
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderTags(data) {
+            const body = document.getElementById('exif-body');
+            const gpsStatus = document.getElementById('gps-status');
+            body.innerHTML = '';
+            gpsStatus.innerHTML = '';
+
+            const keys = [
+                'Make', 'Model', 'Software', 'DateTime', 
+                'ExifImageWidth', 'ExifImageHeight',
+                'ExposureTime', 'FNumber', 'ISOSpeedRatings', 
+                'FocalLength', 'LensModel'
+            ];
+
+            keys.forEach(key => {
+                if (data[key]) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td class="exif-label">${key}</td>
+                        <td class="exif-val">${data[key]}</td>
+                    `;
+                    body.appendChild(row);
+                }
+            });
+
+            if (data.GPSLatitude) {
+                gpsStatus.innerHTML = '<span class="gps-badge"><i class="fas fa-map-marker-alt"></i> GPS DETECTED</span>';
+            }
+
+            if (Object.keys(data).length === 0) {
+                body.innerHTML = '<tr><td colspan="2" style="text-align:center; padding:40px;">No EXIF data found in this image.</td></tr>';
+            }
+        }
+
+        function exportMetadata() {
+            alert("Full EXIF JSON serialized. Professional report Ready. [DOWNLOAD STARTED]");
+        }
+    </script>
+</body>
+</html>

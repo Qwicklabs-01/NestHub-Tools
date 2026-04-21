@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Image Resizer - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+        }
+
+        .settings-panel {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .preview-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .canvas-container {
+            max-width: 100%;
+            max-height: 70vh;
+            background: white;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            cursor: move;
+        }
+
+        canvas {
+            display: block;
+            pointer-events: none; /* Let the container handle dragging */
+        }
+
+        .preset-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .preset-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            background: hsla(var(--h), 80%, 60%, 0.05);
+        }
+
+        .preset-btn span {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        #file-input { display: none; }
+
+        @media (max-width: 992px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Content Tool</span>
+                <h1>Social <span class="gradient-text">Resizer</span></h1>
+                <p>Resize and crop images for Instagram, LinkedIn, and YouTube in seconds.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <aside class="settings-panel reveal">
+                <button class="chip active" style="width:100%;" onclick="document.getElementById('file-input').click()">
+                    <i class="fas fa-upload"></i> Upload Image
+                </button>
+                <input type="file" id="file-input" accept="image/*">
+
+                <div class="preset-section">
+                    <h4 style="margin-bottom:15px;">Target Size</h4>
+                    <div class="preset-grid">
+                        <button class="preset-btn active" data-w="1080" data-h="1080">
+                            <span>Instagram Feed</span>
+                            1080 x 1080 (1:1)
+                        </button>
+                        <button class="preset-btn" data-w="1080" data-h="1920">
+                            <span>IG/TikTok Story</span>
+                            1080 x 1920 (9:16)
+                        </button>
+                        <button class="preset-btn" data-w="1200" data-h="630">
+                            <span>LinkedIn Post</span>
+                            1200 x 630 (1.91:1)
+                        </button>
+                        <button class="preset-btn" data-w="1280" data-h="720">
+                            <span>YouTube Thumb</span>
+                            1280 x 720 (16:9)
+                        </button>
+                        <button class="preset-btn" data-w="1500" data-h="500">
+                            <span>Twitter Banner</span>
+                            1500 x 500 (3:1)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="zoom-controls">
+                    <h4 style="margin-bottom:10px;">Zoom</h4>
+                    <input type="range" id="zoom-range" min="10" max="200" value="100" style="width:100%;">
+                </div>
+
+                <button class="chip" style="width:100%;" id="download-btn">
+                    <i class="fas fa-download"></i> Download Cropped
+                </button>
+            </aside>
+
+            <section class="preview-panel reveal">
+                <div class="canvas-container" id="canvas-wrapper">
+                    <canvas id="output-canvas"></canvas>
+                </div>
+                <div style="position:absolute; bottom:15px; font-size:0.8rem; color:var(--text-secondary);">
+                    <i class="fas fa-info-circle"></i> Drag image into position
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const canvas = document.getElementById('output-canvas');
+        const ctx = canvas.getContext('2d');
+        const fileInput = document.getElementById('file-input');
+        const zoomRange = document.getElementById('zoom-range');
+        const canvasWrapper = document.getElementById('canvas-wrapper');
+        const downloadBtn = document.getElementById('download-btn');
+        const presets = document.querySelectorAll('.preset-btn');
+
+        let img = new Image();
+        let scale = 1;
+        let originX = 0, originY = 0;
+        let isDragging = false;
+        let startX, startY;
+
+        let targetW = 1080, targetH = 1080;
+
+        function initCanvas() {
+            canvas.width = targetW;
+            canvas.height = targetH;
+            
+            // Adjust visual scale of canvas in UI
+            const maxUIW = 600, maxUIH = 500;
+            const ratio = Math.min(maxUIW / targetW, maxUIH / targetH);
+            canvas.style.width = (targetW * ratio) + 'px';
+            canvas.style.height = (targetH * ratio) + 'px';
+            
+            draw();
+        }
+
+        presets.forEach(btn => {
+            btn.onclick = () => {
+                presets.forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                targetW = parseInt(btn.dataset.w);
+                targetH = parseInt(btn.dataset.h);
+                initCanvas();
+            };
+        });
+
+        fileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                img.onload = () => {
+                    // Start centered
+                    scale = Math.max(targetW / img.width, targetH / img.height);
+                    zoomRange.value = scale * 100 / (targetW / img.width); // Adjust zoom range relative
+                    originX = (targetW - img.width * scale) / 2;
+                    originY = (targetH - img.height * scale) / 2;
+                    draw();
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        function draw() {
+            ctx.fillStyle = '#f0f0f0';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            if (img.src) {
+                ctx.drawImage(img, originX, originY, img.width * scale, img.height * scale);
+            }
+        }
+
+        // Interaction
+        canvasWrapper.onmousedown = (e) => {
+            isDragging = true;
+            startX = e.clientX - originX;
+            startY = e.clientY - originY;
+        };
+
+        window.onmousemove = (e) => {
+            if (!isDragging) return;
+            originX = e.clientX - startX;
+            originY = e.clientY - startY;
+            draw();
+        };
+
+        window.onmouseup = () => isDragging = false;
+
+        zoomRange.oninput = (e) => {
+            const baseScale = targetW / img.width;
+            scale = (e.target.value / 100) * baseScale;
+            draw();
+        };
+
+        downloadBtn.onclick = () => {
+            const link = document.createElement('a');
+            link.download = 'multitool-resized.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        };
+
+        initCanvas();
+    </script>
+</body>
+</html>

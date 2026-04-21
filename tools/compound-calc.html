@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Compound Interest Calculator - Future Value of Investments | NestHub</title>
+    <meta name="description" content="Calculate the growth of your investments with our professional compound interest calculator. Visualizes contributions vs. interest earned over time with interactive charts.">
+    <meta name="keywords" content="compound interest calculator, investment growth tool, future value calculator, savings estimator, retirement planning tool, free finance tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/compound-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        .calc-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 40px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-secondary); }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrapper span {
+            position: absolute;
+            left: 15px;
+            color: var(--text-secondary);
+            font-weight: 700;
+        }
+        .input-wrapper input, .input-wrapper select {
+            width: 100%;
+            padding: 12px 15px 12px 35px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .results-pane {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 600px) { .summary-grid { grid-template-columns: 1fr; } }
+        
+        .summary-item {
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .summary-item .val { font-size: 1.5rem; font-weight: 800; color: var(--accent-primary); display: block; }
+        .summary-item .lbl { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; margin-top: 5px; }
+
+        .chart-container {
+            width: 100%;
+            height: 400px;
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Compound Interest Estimator</h1>
+            <p>See the power of compounding in action. Visualize your long-term wealth growth with professional investment modeling.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="calc-container">
+                <div class="main-layout">
+                    <div class="inputs">
+                        <div class="input-group">
+                            <label>Initial Investment</label>
+                            <div class="input-wrapper">
+                                <span>$</span>
+                                <input type="number" id="initial-inv" value="5000">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Monthly Contribution</label>
+                            <div class="input-wrapper">
+                                <span>$</span>
+                                <input type="number" id="monthly-cont" value="500">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Annual Interest Rate (%)</label>
+                            <div class="input-wrapper" style="padding-left:0;">
+                                <input type="number" id="interest-rate" value="8" step="0.1" style="padding-left:15px;">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Time Horizon (Years)</label>
+                            <div class="input-wrapper" style="padding-left:0;">
+                                <input type="number" id="years" value="20" style="padding-left:15px;">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Compounding Frequency</label>
+                            <div class="input-wrapper" style="padding-left:0;">
+                                <select id="compounding" style="padding-left:15px;">
+                                    <option value="12">Monthly</option>
+                                    <option value="4">Quarterly</option>
+                                    <option value="1">Yearly</option>
+                                    <option value="365">Daily</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-pane">
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="val" id="res-fv">$0</span>
+                                <span class="lbl">Future Value</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="val" id="res-cont">$0</span>
+                                <span class="lbl">Total Contributions</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="val" id="res-int" style="color:#2ecc71;">$0</span>
+                                <span class="lbl">Interest Earned</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Magic of Compound Interest</h2>
+            <p>Albert Einstein is famously quoted as calling compound interest the "eighth wonder of the world." Unlike simple interest, which is calculated only on the initial amount of money (the principal), compound interest is calculated on the principal *plus* the accumulated interest from previous periods. This creates a "snowball effect" where your wealth begins to grow exponentially over time. For long-term investors, the difference between starting your retirement planning today versus ten years from now can result in hundreds of thousands of dollars in lost potential earnings.</p>
+            
+            <p>The NestHub Compound Interest Calculator is a professional-grade modeling tool designed to help you visualize this exponential path. By accounting for initial balances, recurring monthly contributions, and various compounding frequencies, our calculator provides a realistic projection of your financial future. Because all logic is performed **locally in your browser**, your private financial goals and investment strategies are never transmitted to a server, ensuring total digital sovereignty and privacy.</p>
+
+            <h2>Key Factors in Wealth Accumulation</h2>
+            <p>Understanding the primary levers of financial growth allows you to build a more effective investment strategy:</p>
+            
+            <ul>
+                <li><strong>Initial Investment:</strong> This is your "seed money." The larger the starting balance, the more significant the interest earnings in the early years of the projection.</li>
+                <li><strong>Monthly Contributions:</strong> Regular installments are the fuel for your investment engine. They provide new principal for the compounding logic to act upon every month.</li>
+                <li><strong>Time Horizon:</strong> Time is the most critical variable. In the early years, growth feels slow, but in the final decade of a 30-year projection, the "Compound Curve" often provides more annual growth than your total yearly contributions.</li>
+                <li><strong>Interest Rate:</strong> Your annual rate of return. While historical stock market averages are around 7-10%, our tool allows you to model conservative, moderate, and aggressive scenarios.</li>
+                <li><strong>Compounding Frequency:</strong> The more often interest is added back to the principal, the faster the balance grows. Daily compounding is mathematically superior to yearly compounding, though the difference is most noticeable on very large balances.</li>
+            </ul>
+
+            <h2>How to Use the Growth Estimator</h2>
+            <p>Modeling your future is an intuitive process. First, enter your **Initial Investment** and the amount you plan to save every month. Second, input your expected **Annual Interest Rate**. Third, set your **Time Horizon**—for example, 25 years until retirement. Once these values are entered, our interactive **Growth Chart** will visually demonstrate the "Gap" between your total contributions and the interest earned.</p>
+            
+            <p>Pay close attention to where the lines begin to diverge sharply. This is the "Compounding Inflection Point," where your earned interest begins to do more work than your actual labor (contributions). Finally, review the **Future Value** summary to understand the total purchasing power you will have at the end of the term. This tool is an essential part of any professional financial audit and helps you stay motivated on your path to financial independence.</p>
+
+            <h2>Professional Financial Modeling for Everyone</h2>
+            <p>NestHub provides this utility to democratize access to high-fidelity financial data. We believe that everyone should have the tools to plan their future without the need for expensive software or data-mining services. Our calculator is a secure, premium, and free environment for anyone from retail investors to financial educators. Start planning your legacy today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is the difference between simple and compound interest?</strong><br>
+                A: Simple interest only calculates earnings on the initial principal. Compound interest earns interest on your interest, leading to much faster growth over long periods.</p>
+                
+                <p><strong>Q: Should I adjust for inflation?</strong><br>
+                A: While this tool shows "Nominal" growth, you can estimate "Real" growth by subtracting the average inflation rate (approx. 2-3%) from your expected interest rate.</p>
+                
+                <p><strong>Q: How accurate is the compound interest formula?</strong><br>
+                A: Our tool uses the standard formula `A = P(1 + r/n)^(nt)` combined with an annuity formula for monthly contributions. It is the same math used by major banks and financial institutions.</p>
+                
+                <p><strong>Q: Can I use this for debt calculation?</strong><br>
+                A: Yes. If you have a credit card with a 20% interest rate and you aren't paying it off, this tool will show you just how quickly that debt will "compound" against you.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/compound-calc.js"></script>
+</body>
+</html>

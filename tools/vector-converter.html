@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Vector Converter - Free Online SVG to PNG & PDF Converter | NestHub</title>
+    <meta name="description" content="Convert SVG vector files to PNG, JPG, and PDF for free online. Use our professional vector converter with high-resolution scaling and instant browser-based processing.">
+    <meta name="keywords" content="vector converter, svg to png, svg to pdf, convert vector to image, high res svg export, free design tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/vector-converter.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .converter-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .upload-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 768px) { .upload-row { grid-template-columns: 1fr; } }
+        
+        .upload-box {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .upload-box:hover { border-color: var(--accent-primary); background: rgba(108, 99, 255, 0.05); }
+        .upload-box i { font-size: 2.5rem; color: var(--accent-primary); opacity: 0.5; margin-bottom: 15px; display: block; }
+        
+        .editor-area textarea {
+            width: 100%;
+            height: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            resize: none;
+        }
+        
+        .preview-area {
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 30px;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            border: 1px solid var(--border-color);
+            background-image: linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee), linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+        #svg-preview-wrap { max-width: 100%; }
+        #svg-preview-wrap svg { max-width: 100%; height: auto; }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        @media (max-width: 768px) { .controls-grid { grid-template-columns: 1fr; } }
+        
+        .control-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; }
+        .control-group select { width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); }
+        
+        .convert-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Vector Converter</h1>
+            <p>Convert SVG graphics to high-resolution images or documents. Professional, fast, and free.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="converter-card">
+                <div class="upload-row">
+                    <div class="upload-box" id="drop-zone">
+                        <input type="file" id="svg-file" accept=".svg" style="display:none;">
+                        <i class="fas fa-file-invoice"></i>
+                        <h4>Upload SVG File</h4>
+                        <p style="font-size:0.8rem; opacity:0.6;">Select from computer</p>
+                    </div>
+                    <div class="editor-area">
+                        <textarea id="svg-raw" placeholder="Or paste SVG code here..."></textarea>
+                    </div>
+                </div>
+
+                <div class="preview-area">
+                    <div id="svg-preview-wrap">
+                        <i class="fas fa-image fa-3x" style="opacity:0.1;"></i>
+                    </div>
+                </div>
+
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label>Export Format</label>
+                        <select id="export-format">
+                            <option value="png">PNG (Transparent)</option>
+                            <option value="jpg">JPG (Compressed)</option>
+                            <option value="pdf">PDF Document</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Scale / Resolution</label>
+                        <select id="export-scale">
+                            <option value="1">Standard (1x)</option>
+                            <option value="2">Medium (2x)</option>
+                            <option value="4">High-Res (4x)</option>
+                            <option value="8">Ultra-HD (8x)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Background</label>
+                        <select id="export-bg">
+                            <option value="transparent">Transparent</option>
+                            <option value="white">Solid White</option>
+                            <option value="black">Solid Black</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="btn-convert" class="convert-btn">Convert and Download</button>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online Vector Converter?</h2>
+            <p>The NestHub Vector Converter is a professional-grade design utility that bridges the gap between vector graphics and raster formats. SVG (Scalable Vector Graphics) are mathematically defined shapes that look perfect at any size, but many platforms—like social media, presentations, and email clients—require static image formats like PNG or JPG. Our tool allows you to transform your vector assets into these high-fidelity raster formats while maintaining absolute precision.</p>
+            
+            <p>Unlike basic converters that often pixelate your designs during the transfer, the NestHub Vector Converter uses a <strong>super-sampling engine</strong>. This allows you to scale your vectors by up to 8x their original size before capturing them as images, ensuring that even the smallest details remain razor-sharp for print or large-format digital displays. All processing is **100% client-side**, ensuring your proprietary designs never leave your browser.</p>
+
+            <h2>Key Features of Our Vector Suite</h2>
+            <p>We've implemented a suite of advanced features that go beyond simple "save as" functionality found in standard browsers.</p>
+            
+            <ul>
+                <li><strong>Multiple Export Options:</strong> Convert SVG to transparent PNG, compressed JPG, or multi-page PDF documents.</li>
+                <li><strong>Ultra-High Resolution Scaling:</strong> Choose between standard and Ultra-HD (8x) scales to create massive, high-detail assets from small vector files.</li>
+                <li><strong>Dual Input Methods:</strong> Upload an `.svg` file directly or paste your SVG markup code into our built-in editor.</li>
+                <li><strong>Transparency Control:</strong> Choose whether to preserve the original transparent background or replace it with solid white or black for specific use cases.</li>
+                <li><strong>Instant Preview:</strong> See your vector exactly as it will appear before you commit to the conversion.</li>
+                <li><strong>Privacy centric:</strong> No server-side rendering. Your browser's GPU does the work, and your data stays on your machine.</li>
+            </ul>
+
+            <h2>How to Convert SVG to PNG or PDF</h2>
+            <p>Starting your conversion is simple. You can either drag your SVG file into the upload box or paste the code directly into the editor on the right. Once the vector is detected, it will appear in the preview window below. From here, you can use the **Controls Grid** to customize your output.</p>
+            
+            <p>If you are creating an icon for a website, we recommend the "PNG (Transparent)" format at 1x or 2x scale. For high-quality prints or design mockups, choose the "Ultra-HD (8x)" scale. Once your settings are locked in, click "Convert and Download." Our tool will render your vector to a high-resolution canvas and prompt you to save the resulting file to your computer instantly.</p>
+
+            <h2>Why Vector-to-Raster Conversion Matters</h2>
+            <p>While SVG is the future of web design, compatibility remains a challenge across various software ecosystems. Photoshop, Microsoft Word, and many mobile apps still handle PNG and JPG files more reliably than raw vector code. By using NestHub to create high-resolution versions of your vectors, you're ensuring that your design intent is preserved across every medium, from a tiny favicon to a giant billboard. Our converter is the professional bridge that makes your vector assets more versatile.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Will my converted PNG be blurry?</strong><br>
+                A: No! Use our "Ultra-HD (8x)" scale option. This renders the SVG at 8 times its original size before saving, providing a crystal-clear result that surpasses standard screenshot tools.</p>
+                
+                <p><strong>Q: Do you support SVG animations for conversion?</strong><br>
+                A: This tool captures a high-fidelity "snapshot" of the vector. For video conversion of animated SVGs, check our "Motion Hub" tools coming in later batches.</p>
+                
+                <p><strong>Q: Can I convert multiple SVGs at once?</strong><br>
+                A: This version is optimized for high-precision individual exports. Bulk conversion for icon sets is a planned update for our developer suite.</p>
+                
+                <p><strong>Q: What is the benefit of SVG to PDF conversion?</strong><br>
+                A: Converting to PDF allows you to include your vector graphics in professional documents while maintaining their vector nature (searchable text and infinite scaling) for the recipient.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Conversion Libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/vector-converter.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Backlink Analyzer - Free Online Link & Anchor Text Extraction Tool | NestHub</title>
+    <meta name="description" content="Extract and analyze backlink data from any HTML code for free online. Audit your internal and external links, check anchor text, and detect nofollow attributes instantly.">
+    <meta name="keywords" content="backlink analyzer, link extractor online, check anchor text free, website backlink tool, detect nofollow links, seo link audit tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/backlink-checker.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .analyzer-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 30px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+        textarea {
+            width: 100%;
+            height: 350px;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: inherit;
+            resize: none;
+            margin-bottom: 20px;
+        }
+        
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .stat-val { font-size: 1.5rem; font-weight: 700; color: var(--accent-primary); }
+        .stat-label { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        .results-table th, .results-table td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .results-table th { background: var(--bg-secondary); position: sticky; top: 0; }
+        .badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .badge-follow { background: #2ecc71; color: white; }
+        .badge-nofollow { background: #e67e22; color: white; }
+        
+        .anchor-text { color: var(--text-primary); font-weight: 600; }
+        .url-text { color: var(--text-secondary); font-size: 0.75rem; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Backlink Analyzer</h1>
+            <p>Audit your links. Extract URLs, anchor text, and relationship attributes from any HTML code snippet instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="analyzer-container">
+                <div class="main-layout">
+                    <div class="editor-pane">
+                        <textarea id="html-input" placeholder="Paste your HTML code snippet or article source code here..."></textarea>
+                        <button id="btn-analyze" class="btn-large" style="width:100%; background:var(--accent-primary); color:white; border:none; padding:15px; border-radius:8px; font-weight:700; cursor:pointer;">Extract & Analyze Links</button>
+                        
+                        <div id="results-area" style="display:none; margin-top:40px;">
+                            <div class="stats-strip">
+                                <div class="stat-card">
+                                    <div class="stat-val" id="stat-total">0</div>
+                                    <div class="stat-label">Total Links</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-val" id="stat-external">0</div>
+                                    <div class="stat-label">External</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-val" id="stat-nofollow">0</div>
+                                    <div class="stat-label">Nofollow</div>
+                                </div>
+                            </div>
+
+                            <div style="max-height:600px; overflow-y:auto; border:1px solid var(--border-color); border-radius:8px;">
+                                <table class="results-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Anchor / URL</th>
+                                            <th>Type</th>
+                                            <th>Relation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="results-body">
+                                        <!-- Results injected here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar">
+                        <div style="background:var(--bg-secondary); padding:20px; border-radius:8px; border:1px solid var(--border-color);">
+                            <h4>Quick Tips</h4>
+                            <ul style="font-size:0.8rem; margin-top:10px; color:var(--text-secondary); padding-left:20px;">
+                                <li style="margin-bottom:10px;">Paste the internal HTML of an article to check for "Internal Link" density.</li>
+                                <li style="margin-bottom:10px;">Use this to verify that your "Paid" or "Sponsored" links have the correct **nofollow** tags.</li>
+                                <li style="margin-bottom:10px;">Check for empty and broken anchor text to improve accessibility.</li>
+                            </ul>
+                        </div>
+                        <div class="ad-slot" style="margin-top:20px; height:300px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; border:1px solid #eee; font-size:0.7rem; color:#999;">
+                            SIDEBAR AD (300x250)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Backlink Analyzer?</h2>
+            <p>A Backlink Analyzer is a specialized SEO utility designed to audit the various properties of hyperlinks within a piece of digital content. In the SEO world, links are the "currency" of authority. Whether they are internal links pointing to other pages on your own domain or external backlinks pointing to outside resources, each link carries specific metadata—such as **Anchor Text** and the **rel attribute**—that significantly influences how search engines like Google perceive your page's hierarchy and trustworthiness.</p>
+            
+            <p>The NestHub Backlink Analyzer provides a high-fidelity environment to extract and inspect these links for free online. Instead of manually searching through source code for `<a>` tags, our tool parses your provided HTML snippet instantly, providing a clear table of all destinations, their associated text, and whether they are passing authority (dofollow) or not (nofollow). This is an essential step for any professional SEO audit or content hygiene check-up.</p>
+
+            <h2>Key Features of Our Link Audit Tool</h2>
+            <p>We've focused on the technical requirements of modern link building and content optimization to ensure your site's link profile remains healthy and professional.</p>
+            
+            <ul>
+                <li><strong>Anchor Text Extraction:</strong> Automatically identifies the clickable text associated with each link. This is a critical signal for search engines to understand the context of the destination page.</li>
+                <li><strong>Dofollow vs. Nofollow Detection:</strong> Instantly check for the presence of the `rel="nofollow"` attribute. This is vital for managing your crawl budget and complying with search engine guidelines regarding paid links.</li>
+                <li><strong>Internal vs. External Logic:</strong> Our tool helps you distinguish between links that stay on your domain and those that lead elsewhere, helping you visualize your "Link Equity" distribution.</li>
+                <li><strong>Bulk Extraction:</strong> Process huge blocks of HTML or entire article bodies in milliseconds, saving hours of manual inspection.</li>
+                <li><strong>Privacy centric:</strong> Unlike some "Link SEO" tools that scrap your data, NestHub processes your HTML code locally in your browser. Your proprietary content drafts or competitor code snippets are never sent to our servers.</li>
+                <li><strong>Link Statistics Dashboard:</strong> Get a birds-eye view of your content's linking profile, including total count and specific relation ratios.</li>
+            </ul>
+
+            <h2>How to Analyze Your Content's Linking Profile</h2>
+            <p>Auditing your links is a simple three-step process. First, copy the HTML or the source code of your article and paste it into the large input area. Second, click "Extract & Analyze Links." Third, review the **Statistics Strip** at the top of the results area. A healthy article should have a balanced mix of internal and high-quality external resources.</p>
+            
+            <p>In the **Results Table**, look specifically at the "Relation" column. If you see a lot of "Nofollow" tags on your own internal links, you may be accidentally blocking authority from flowing through your site. Conversely, ensure that any links to untrusted low-quality sites are correctly marked. Finally, check the "Anchor / URL" column for generic text like "click here"; replacing these with descriptive keywords is an easy way to boost the topical relevance of your target pages.</p>
+
+            <h2>Link Audits and Modern SEO</h2>
+            <p>Search engines prioritize sites that provide a "natural" and high-value linking experience. By using NestHub to professionally audit your outbound links, you're not just making your code cleaner—you're optimizing your site for the world's most powerful crawl algorithms. It is a premium, free, and secure utility that empowers developers and marketers to maintain digital excellence across their entire content pipeline. Audit your links today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is a "Nofollow" link?</strong><br>
+                A: It's a technical instruction (`rel="nofollow"`) that tells search engines not to pass authority (link juice) to the destination. It's commonly used for advertisements or user-generated content.</p>
+                
+                <p><strong>Q: Why does my link show "Internal"?</strong><br>
+                A: Our tool detects internal links by checking if the URL starts with a `/` or if the domain matches the one you provided in your settings (coming in Batch 9).</p>
+                
+                <p><strong>Q: Can I check live URLs with this tool?</strong><br>
+                A: This tool is for **Source Code Analysis**. To check a live URL, use our "Web Scraper" (Batch 4) to get the code, then paste it here for a deep-dive audit.</p>
+                
+                <p><strong>Q: Is there a limit to how much HTML I can paste?</strong><br>
+                A: The limit is your browser's memory. Most articles, even long-form 10,000-word guides, will process in under a second.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/backlink-checker.js"></script>
+</body>
+</html>

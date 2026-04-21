@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>JSON Formatter - Free Online JSON Prettifier & Validator | NestHub</title>
+    <meta name="description" content="Format, prettify, and validate JSON data for free online. Use our professional JSON formatter with indentation, minification, and real-time validation.">
+    <meta name="keywords" content="json formatter, json prettifier, validate json online, minify json, json beautifier, free developer tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/json-formatter.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .formatter-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+            box-shadow: var(--shadow-soft);
+        }
+        .toolbar {
+            padding: 10px 20px;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .toolbar button {
+            padding: 8px 15px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .toolbar button:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+        
+        .editor-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            flex: 1;
+            background-color: var(--bg-primary);
+        }
+        @media (max-width: 768px) {
+            .editor-area { grid-template-columns: 1fr; }
+        }
+        .input-pane, .output-pane {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color);
+        }
+        .pane-label {
+            padding: 8px 15px;
+            background: var(--bg-secondary);
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+        }
+        textarea {
+            flex: 1;
+            width: 100%;
+            padding: 20px;
+            border: none;
+            outline: none;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.95rem;
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            resize: none;
+        }
+        .error-overlay {
+            padding: 10px 20px;
+            background-color: rgba(255, 101, 132, 0.1);
+            color: var(--accent-secondary);
+            font-size: 0.85rem;
+            display: none;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>JSON Formatter</h1>
+            <p>Clean, validate, and prettify your JSON data instantly. A professional tool for modern developers.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="formatter-container">
+                <div class="toolbar">
+                    <button id="btn-format"><i class="fas fa-align-left"></i> Prettify (2 Indents)</button>
+                    <button id="btn-minify"><i class="fas fa-compress"></i> Minify</button>
+                    <button id="btn-copy"><i class="fas fa-copy"></i> Copy Output</button>
+                    <div style="flex: 1;"></div>
+                    <button id="btn-clear" style="color: var(--accent-secondary);"><i class="fas fa-trash"></i> Clear</button>
+                </div>
+                
+                <div class="editor-area">
+                    <div class="input-pane">
+                        <div class="pane-label">Input JSON</div>
+                        <textarea id="json-input" placeholder='Paste your raw JSON here... e.g. {"key": "value"}'></textarea>
+                    </div>
+                    <div class="output-pane">
+                        <div class="pane-label">Formatted Result</div>
+                        <textarea id="json-output" readonly placeholder="Result will appear here..."></textarea>
+                        <div class="error-overlay" id="error-display">
+                            <i class="fas fa-exclamation-circle"></i> <span id="error-msg">Invalid JSON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the JSON Formatter Tool?</h2>
+            <p>The JSON Formatter at NestHub is a high-performance developer utility designed to transform messy, unreadable JSON (JavaScript Object Notation) strings into clean, well-indented, and human-readable code. JSON is the primary data exchange format for modern web APIs and configuration files. Because JSON is often minified for transmission to save bandwidth, it can become nearly impossible for a human to debug without a proper formatting tool.</p>
+            
+            <p>Our tool goes beyond simple formatting. It includes a built-in **JSON Validator** that checks your data for syntax errors (like missing commas or unclosed brackets) in real-time. Like all tools in the NestHub suite, the JSON Formatter is **100% private and client-side**. Your data is never sent to a server, making it safe to use for sensitive configuration data or internal API responses.</p>
+
+            <h2>Key Features of Our JSON Tool</h2>
+            <p>We've focused on the core features that professional developers need for their daily debugging and data analysis workflows.</p>
+            
+            <ul>
+                <li><strong>Instant Prettification:</strong> Automatically indent your JSON with standard 2-space or 4-space formatting for maximum readability.</li>
+                <li><strong>JSON Minification:</strong> Remove all whitespace and newlines to create the most compact version of your data—perfect for production deployment.</li>
+                <li><strong>Real-time Validation:</strong> See exactly where your JSON structure is broken with descriptive error messages.</li>
+                <li><strong>One-Click Copy:</strong> Instantly copy your formatted result to your clipboard with a single click.</li>
+                <li><strong>Safe and Secure:</strong> No server data storage. No logs. Your code belongs to you.</li>
+                <li><strong>Professional UI:</strong> A clean, dual-pane editor that looks and feels like a modern IDE.</li>
+            </ul>
+
+            <h2>How to Use the JSON Formatter</h2>
+            <p>Using the tool is straightforward. Paste your JSON data into the "Input JSON" pane on the left. You can also type directly into the area. As soon as you provide valid JSON, the tool will automatically format it in the "Formatted Result" pane on the right.</p>
+            
+            <p>If your JSON is invalid, a red error bar will appear at the bottom of the output pane, telling you exactly what the issue is. You can then use the buttons in the toolbar to switch between **Prettified** (readable) and **Minified** (compact) views. Once you're satisfied with the result, click the "Copy Output" button to use the data in your project.</p>
+
+            <h2>Why Privacy is Crucial for Developers</h2>
+            <p>Many online formatters collect the data you paste into them to train AI models or for marketing analysis. For professional developers handling proprietary database schemas or secure configurations, this is a major security risk. NestHub eliminates this risk by using your browser's native <strong>JSON.parse()</strong> and <strong>JSON.stringify()</strong> methods. Your code never leaves your local environment, ensuring that your organization's data remains private and secure.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Can I format very large JSON files?</strong><br>
+                A: Yes. The tool is limited only by your browser's memory. Most modern browsers can handle several megabytes of JSON data without any significant lag.</p>
+                
+                <p><strong>Q: Does it support JSON5 or YAML?</strong><br>
+                A: This specific tool is optimized for standard JSON. For YAML conversion, please use our dedicated "Software Converter" tool (coming in Batch 6).</p>
+                
+                <p><strong>Q: Is the formatting customizable?</strong><br>
+                A: We follow the industry standard 2-space indentation, which provides the best balance between readability and screen space for nested objects.</p>
+                
+                <p><strong>Q: Can I use this for XML?</strong><br>
+                A: While this tool is for JSON, we have a similar XML Prettifier in our advanced converter suite for developers work with legacy systems.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/json-formatter.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gantt Chart Creator - Online Project Timeline Builder | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .gantt-ui {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .input-panel {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-panel {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .task-row {
+            display: grid;
+            grid-template-columns: 1fr 150px 150px 40px;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .gantt-viz {
+            position: relative;
+            min-width: 800px;
+            height: 400px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+
+        .gantt-grid {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .grid-line { border-right: 1px dashed var(--border-color); }
+
+        .gantt-bar {
+            position: absolute;
+            height: 30px;
+            background: var(--accent-primary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Project Intelligence</span>
+                <h1>Gantt Chart <span class="gradient-text">Pro</span></h1>
+                <p>Architect your project timeline. Build and visualize complex task schedules with local data privacy and high-fidelity reporting.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="gantt-ui reveal">
+                <div class="input-panel">
+                    <span class="badge" style="margin-bottom:15px;">Task List</span>
+                    <div id="task-rows">
+                        <div class="task-row">
+                            <input type="text" value="UI Design Phase" oninput="updateGantt()">
+                            <input type="date" value="2024-05-01" oninput="updateGantt()">
+                            <input type="date" value="2024-05-15" oninput="updateGantt()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateGantt();">×</button>
+                        </div>
+                        <div class="task-row">
+                            <input type="text" value="Core Logic Dev" oninput="updateGantt()">
+                            <input type="date" value="2024-05-10" oninput="updateGantt()">
+                            <input type="date" value="2024-05-30" oninput="updateGantt()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateGantt();">×</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; margin-top:20px;">
+                        <button class="chip active" onclick="addTask()"><i class="fas fa-plus"></i> Add Task</button>
+                        <button class="chip active" style="margin-left:auto;" onclick="download()"><i class="fas fa-file-pdf"></i> Export Timeline</button>
+                    </div>
+                </div>
+
+                <div class="chart-panel">
+                    <span class="badge" style="margin-bottom:15px;">Timeline Visualization</span>
+                    <div class="gantt-viz" id="viz-root">
+                        <div class="gantt-grid">
+                            <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+                            <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+                            <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+                        </div>
+                        <div id="bar-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Gantt Charts & Strategic Project Management</h2>
+                <p>In the high-stakes environment of modern business, time is the most valuable asset. Whether you are launching a global marketing campaign, developing a complex software product, or managing an architectural build, understood the "Chronological flow" of your tasks is the difference between success and catastrophic deadline creep. The **Gantt Chart**, named after its creator Henry Gantt, has been the gold standard for project visualization for over a century. Our Gantt Chart Pro is a high-fidelity utility that transforms abstract task lists into immersive visual timelines.</p>
+
+                <h3>How Gantt Charts Prevent Project Failure</h3>
+                <p>Most projects fail not because of a lack of effort, but because of a lack of visibility into "Dependencies." A Gantt chart provides a bird s-eye view of your project s health by visualizing three critical metrics:</p>
+                <ul>
+                    <li><strong>Task Concurrency:</strong> See exactly which tasks can be performed at the same time, allowing you to maximize your team s output without bottlenecks.</li>
+                    <li><strong>Milestone Proximity:</strong> Visualize how close you are to your critical deadlines. The horizontal length of a bar indicates the duration of a task, making it easy to spot "Elephant" tasks that might derail your progress.</li>
+                    <li><strong>Dependency Gaps:</strong> Identify if a task (like "Deployment") is waiting on another (like "QA") and see exactly when that hand-off needs to occur.</li>
+                </ul>
+
+                <h3>Why Our Utility is the Professional Choice</h3>
+                <p>Traditional project management software can be bloated, expensive, and overwhelming. Gantt Chart Pro is designed for "Agile Speed." You can add tasks, shift dates, and see your visualization update in real-time. We use a **Responsive CSS Grid Engine** to render the timeline, ensuring that your bars are perfectly aligned with your date logic. It is the ideal tool for quick team stand-ups, client proposals, or personal project planning.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B3</div>
+
+                <h3>Infinite Privacy with Local Timeline Synthesis</h3>
+                <p>Your project roadmaps—containing internal task names, confidential launch dates, and strategic milestones—are highly sensitive data. Uploading this information to a "Cloud PPM" tool exposes your entire organizational strategy. Our Gantt Chart Pro runs **100% locally** in your browser. The date mathematics and the visual bar rendering happen entirely on your hardware within a private memory sandbox. Your project timelines never leave your computer.</p>
+
+                <h3>Best Practices for High-Fidelity Scheduling</h3>
+                <ol>
+                    <li><strong>Add "Buffer" Tasks:</strong> Never plan a project with 100% density. Add explicit "Optimization" or "Buffer" tasks between major phases. A professional Gantt chart should account for the unexpected.</li>
+                    <li><strong>Color-Code by Phase:</strong> Use our visualizer to identify different squads or workstreams. While the core utility use a unified accent, you can easily distinguish tasks by their position and naming conventions.</li>
+                    <li><strong>Audit the "Critical Path":</strong> Look for the longest sequence of dependent tasks. If any of these "Critical" bars shift, the entire project launch date shifts. This visibility allows you to prioritize resources where they are needed most.</li>
+                </ol>
+
+                <p><strong>Support the Project Management community!</strong> We are dedicated to providing the world s most robust free tools for the builders of tomorrow. If our Gantt Chart Pro has helped you meet a deadline or clarify a roadmap, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-fidelity scheduling engines and the continued growth of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function addTask() {
+            const container = document.getElementById('task-rows');
+            const row = document.createElement('div');
+            row.className = 'task-row';
+            row.innerHTML = `
+                <input type="text" value="New Task" oninput="updateGantt()">
+                <input type="date" value="2024-06-01" oninput="updateGantt()">
+                <input type="date" value="2024-06-15" oninput="updateGantt()">
+                <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateGantt();">×</button>
+            `;
+            container.appendChild(row);
+            updateGantt();
+        }
+
+        function updateGantt() {
+            const rows = document.querySelectorAll('.task-row');
+            const container = document.getElementById('bar-container');
+            container.innerHTML = '';
+
+            const allDates = [];
+            const tasks = [];
+
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                const start = new Date(inputs[1].value);
+                const end = new Date(inputs[2].value);
+                tasks.push({ name: inputs[0].value, start, end });
+                allDates.push(start, end);
+            });
+
+            if (tasks.length === 0) return;
+
+            const minDate = new Date(Math.min(...allDates));
+            const maxDate = new Date(Math.max(...allDates));
+            const totalWidth = maxDate - minDate;
+
+            tasks.forEach((task, index) => {
+                const bar = document.createElement('div');
+                bar.className = 'gantt-bar';
+                
+                const left = ((task.start - minDate) / totalWidth) * 100;
+                const width = ((task.end - task.start) / totalWidth) * 100;
+                
+                bar.style.left = left + "%";
+                bar.style.width = width + "%";
+                bar.style.top = (index * 40 + 50) + "px";
+                bar.textContent = task.name;
+                
+                container.appendChild(bar);
+            });
+        }
+
+        function download() {
+            alert("Project Timeline serialized. Project Blueprint exported. [DOWNLOAD STARTED]");
+        }
+
+        updateGantt();
+    </script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Overtime Calculator - Calculate Hourly Pay and OT Compensation | NestHub</title>
+    <meta name="description" content="Calculate your total earnings including overtime pay (1.5x) and double time (2x). Free online tool for hourly workers to estimate weekly and monthly paychecks.">
+    <meta name="keywords" content="overtime calculator online, hourly pay calculator, ot pay tool, double time calculator, paycheck estimator, work hours calculator, free financial tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/overtime-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .ot-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 700px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .input-box {
+            background: var(--bg-secondary); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 20px;
+        }
+        .input-box label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; }
+        .input-field i { color: var(--text-secondary); }
+        .input-field input {
+            flex: 1; background: transparent; border: none; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); outline: none;
+        }
+
+        .result-panel {
+            background: var(--bg-secondary); border-radius: 15px; border: 1px solid var(--border-color); overflow: hidden;
+        }
+        .res-header { background: var(--accent-primary); color: white; padding: 20px; text-align: center; }
+        .res-body { padding: 25px; }
+
+        .res-line { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+        .res-line:last-child { border-bottom: none; font-weight: 800; font-size: 1.2rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Overtime Pay Calculator</h1>
+            <p>Know your worth. Calculate your total earnings including time-and-a-half (1.5x) and double-time (2x) multipliers to ensure your paycheck is accurate.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="ot-container">
+                <div class="main-grid">
+                    <div class="input-panel">
+                        <div class="input-box">
+                            <label>Hourly Rate ($)</label>
+                            <div class="input-field">
+                                <i class="fas fa-dollar-sign"></i>
+                                <input type="number" id="rate" value="25">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <label>Regular Hours (Base)</label>
+                            <div class="input-field">
+                                <i class="fas fa-clock"></i>
+                                <input type="number" id="reg-hours" value="40">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <label>Overtime Hours (1.5x)</label>
+                            <div class="input-field">
+                                <i class="fas fa-bolt"></i>
+                                <input type="number" id="ot-hours" value="5">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <label>Double Time (2x)</label>
+                            <div class="input-field">
+                                <i class="fas fa-fire"></i>
+                                <input type="number" id="dt-hours" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-panel">
+                        <div class="res-header">
+                            <div style="font-size:0.7rem; font-weight:800; opacity:0.8; margin-bottom:5px;">WEEKLY GROSS EARNINGS</div>
+                            <div style="font-size:2.5rem; font-weight:800;" id="res-total">$0.00</div>
+                        </div>
+                        <div class="res-body">
+                            <div class="res-line">
+                                <span>Regular Pay</span>
+                                <span id="res-reg-pay">$0.00</span>
+                            </div>
+                            <div class="res-line">
+                                <span>Overtime (1.5x)</span>
+                                <span id="res-ot-pay">$0.00</span>
+                            </div>
+                            <div class="res-line">
+                                <span>Double Time (2x)</span>
+                                <span id="res-dt-pay">$0.00</span>
+                            </div>
+                            <div class="res-line" style="color:var(--accent-primary);">
+                                <span>Total Weekly</span>
+                                <span id="res-grand">$0.00</span>
+                            </div>
+                            <div style="margin-top:20px; text-align:center;">
+                                <div style="font-size:0.7rem; opacity:0.6; text-transform:uppercase;">Monthly Estimate (4.33 weeks)</div>
+                                <div style="font-size:1.4rem; font-weight:800; color:var(--text-primary);" id="res-monthly">$0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>Understanding Overtime Laws and Pay</h2>
+            <p>In the modern workforce, particularly for hourly professionals in manufacturing, healthcare, logistics, and retail, "Overtime" is a critical component of total compensation. Overtime is defined as hours worked beyond a standard threshold—typically 40 hours per week in the United States (as mandated by the Fair Labor Standards Act or FLSA) or similar thresholds in other regions. To compensate workers for the extra and often stressful time spent on the job, employers are required by law to pay a premium rate, usually "Time-and-a-Half" (1.5 times the base hourly rate).</p>
+            
+            <p>The NestHub Overtime Calculator is a professional-grade financial utility designed for the hourly workforce. It allows you to audit your timecards with surgical precision. Whether you are working occasional extra shifts or consistent long hours, our tool ensures your expectations match your actual bank deposit. Because our tool runs **entirely in your local browser**, your private work hours and hourly rates remain 100% confidential and secure. No data is ever transmitted to a server, providing a private sanctuary for your financial tracking.</p>
+
+            <h2>The Mathematics of Premium Pay Multipliers</h2>
+            <p>To use this calculator like a professional labor manager, you must understand the different tiers of compensation:</p>
+            
+            <ul>
+                <li><strong>Base Pay:</strong> Your standard hourly rate multiplied by your standard hours (up to 40). This is the foundation of your paycheck.</li>
+                <li><strong>Overtime (1.5x):</strong> Hours worked over 40 (in most jurisdictions) are paid at 150% of your rate. For example, a $20 rate becomes $30 for these extra hours.</li>
+                <li><strong>Double Time (2x):</strong> Some states (like California) or union contracts mandate 200% pay for hours worked over a certain threshold (like 12 hours in a single day) or for working on holidays. This is the most lucrative tier for hourly professionals.</li>
+                <li><strong>The 4.33 Rule:</strong> When estimating monthly income from weekly pay, professionals use 4.33 weeks per month (52 weeks / 12 months) to account for the "Extra Days" in most months. Our tool automatically applies this logic for its monthly forecast.</li>
+            </ul>
+
+            <h2>How to Verify Your Timecard Accuracy</h2>
+            <p>Auditing your earnings is a seamless process. First, enter your **Hourly Rate**. Ensure you use your base rate before any premiums. Second, enter your **Regular Hours** (usually 40). Third, enter your **Overtime Hours** and **Double Time** hours separately based on your timecard. Finally, observe the **Result Panel**. Our engine instantly breaks down your pay into tiers, showing exactly how much each multiplier contributed to your total weekly gross.</p>
+            
+            <p>Use the **Monthly Estimate** to plan your household budget. If your overtime is consistent, this figure provides a realistic look at your disposable income. Because NestHub is a "Zero-Knowledge" platform, your hours and earnings are never tracked or sold to third parties. It is a premium, free utility that transforms the complexity of labor math into a clear, actionable total. Gain control of your compensation today with NestHub.</p>
+
+            <h2>Operational Precision for the Hourly Workforce</h2>
+            <p>NestHub provides this utility as part of its "HR & Management Utilities" suite to empower workers with financial literacy. We believe that professional-grade compensation tools should be fast, visual, and highly secure. It is a premium, free utility that simplifies the calculation of complex labor hours. Audit your overtime today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does this include taxes?</strong><br>
+                A: This tool calculates **Gross Earnings** (before taxes). To see your actual take-home pay after taxes and deductions, use our "Paycheck Calculator" using the weekly totals found here.</p>
+                
+                <p><strong>Q: What if I am "Salaried Non-Exempt"?</strong><br>
+                A: Some salaried workers are still eligible for overtime. Divide your annual salary by 2080 to find your hourly rate, then use this tool to calculate your extra pay.</p>
+                
+                <p><strong>Q: Is there a "Daily" overtime rule?</strong><br>
+                A: Some regions (like California) define overtime after 8 hours in a *day* rather than 40 in a *week*. Our tool handles total hours; you simply sum up your daily OT hours and enter them in the OT field.</p>
+                
+                <p><strong>Q: Can I use this for holiday pay?</strong><br>
+                A: Yes. If your company pays "Time-and-a-Half" for holidays, enter those holiday hours into the **Overtime** field.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/overtime-calc.js"></script>
+</body>
+</html>

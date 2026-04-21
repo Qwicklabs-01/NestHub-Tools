@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Agenda Builder - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+
+        .builder-panel {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .agenda-item {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+        }
+
+        .agenda-item input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 6px;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .timer-input { width: 80px; text-align: center; }
+
+        .sidebar-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .timer-display {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .timer-val { font-size: 3rem; font-weight: 800; font-family: monospace; margin: 10px 0; }
+
+        .action-items {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: var(--radius-xl);
+        }
+
+        .action-list { margin-top: 15px; }
+
+        @media (max-width: 900px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Team Productivity</span>
+                <h1>Meeting <span class="gradient-text">Agenda Builder</span></h1>
+                <p>Structure your sessions, manage time, and track outcomes with precision.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="builder-panel reveal">
+                <h3 style="margin-bottom:20px;">Meeting Flow</h3>
+                <div id="agenda-container">
+                    <!-- Items injected here -->
+                </div>
+                <button class="chip" onclick="addItem()"><i class="fas fa-plus"></i> Add Agenda Item</button>
+            </div>
+
+            <div class="sidebar-panel reveal">
+                <div class="timer-display">
+                    <p style="font-size:0.8rem; font-weight:700; text-transform:uppercase; opacity:0.7;">Active Segment</p>
+                    <div class="timer-val" id="clock">05:00</div>
+                    <div style="display:flex; justify-content:center; gap:10px;">
+                        <button class="chip active" id="start-btn" onclick="toggleClock()">Start</button>
+                        <button class="chip" onclick="resetClock()">Reset</button>
+                    </div>
+                </div>
+
+                <div class="action-items">
+                    <h4><i class="fas fa-check-circle"></i> Action Items</h4>
+                    <div class="action-list" id="action-container">
+                        <textarea id="action-input" placeholder="Note down key takeaways and responsibilities..." style="width:100%; height:150px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:8px; padding:10px; color:var(--text-primary); resize:none;"></textarea>
+                    </div>
+                    <button class="chip active" style="width:100%; margin-top:15px;" onclick="exportAgenda()">Download Agenda PDF</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let items = [
+            { title: 'Intro & Housekeeping', time: 5 },
+            { title: 'Project Updates', time: 15 },
+            { title: 'Open Discussion', time: 10 }
+        ];
+
+        let clockRunning = false;
+        let timeLeft = 0;
+        let timer = null;
+
+        function render() {
+            const container = document.getElementById('agenda-container');
+            container.innerHTML = '';
+
+            items.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'agenda-item';
+                div.innerHTML = `
+                    <div style="font-weight:800; color:var(--accent-primary);">${idx + 1}</div>
+                    <input type="text" value="${item.title}" oninput="updateItem(${idx}, 'title', this.value)">
+                    <input type="number" class="timer-input" value="${item.time}" oninput="updateItem(${idx}, 'time', parseInt(this.value))">
+                    <span style="font-size:0.7rem; font-weight:700; opacity:0.6;">min</span>
+                    <i class="fas fa-play-circle" style="color:var(--accent-primary); cursor:pointer;" onclick="setClock(${item.time})"></i>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addItem() {
+            items.push({ title: 'New Topic', time: 10 });
+            render();
+        }
+
+        function updateItem(idx, field, val) {
+            items[idx][field] = val;
+        }
+
+        function setClock(min) {
+            timeLeft = min * 60;
+            updateClockDisplay();
+        }
+
+        function updateClockDisplay() {
+            const m = Math.floor(timeLeft / 60);
+            const s = timeLeft % 60;
+            document.getElementById('clock').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function toggleClock() {
+            const btn = document.getElementById('start-btn');
+            if (clockRunning) {
+                clearInterval(timer);
+                btn.textContent = 'Start';
+            } else {
+                if (timeLeft <= 0) return;
+                timer = setInterval(() => {
+                    timeLeft--;
+                    updateClockDisplay();
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        alert("Segment complete!");
+                        btn.textContent = 'Start';
+                        clockRunning = false;
+                    }
+                }, 1000);
+                btn.textContent = 'Pause';
+            }
+            clockRunning = !clockRunning;
+        }
+
+        function resetClock() {
+            clearInterval(timer);
+            clockRunning = false;
+            timeLeft = 0;
+            updateClockDisplay();
+            document.getElementById('start-btn').textContent = 'Start';
+        }
+
+        function exportAgenda() {
+            window.print();
+        }
+
+        render();
+        setClock(items[0].time);
+    </script>
+</body>
+</html>

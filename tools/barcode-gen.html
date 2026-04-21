@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Barcode Generator - Create EAN-13 and Code 39 Barcodes | NestHub</title>
+    <meta name="description" content="Free online barcode generator. Create high-fidelity EAN-13 and Code 39 barcodes for your product labels and inventory. Scaleable SVG format for professional printing.">
+    <meta name="keywords" content="barcode generator online, create ean-13 barcode, code 39 generator, free barcode maker, retail label tool, inventory barcode builder, printable barcode svg">
+    <link rel="canonical" href="https://multitool.example.com/tools/barcode-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .barcode-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .input-area {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .input-group input, .input-group select {
+            width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); outline: none;
+        }
+
+        .barcode-render-box {
+            background: #fff; /* Static white for barcode contrast */
+            padding: 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #barcode-svg { max-width: 100%; height: auto; }
+        .barcode-text { font-family: monospace; font-size: 1.2rem; font-weight: bold; margin-top: 15px; color: #000; }
+
+        .error-msg { color: #e74c3c; font-size: 0.8rem; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional Barcode Generator</h1>
+            <p>Ready for retail. Generate high-fidelity Code 39 and EAN-13 barcodes in SVG format for your product packaging, warehouse labels, and inventory systems.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="barcode-container">
+                <div class="input-area">
+                    <div class="input-group">
+                        <label>Barcode Type</label>
+                        <select id="barcode-type">
+                            <option value="code39">Code 39 (Alphanumeric)</option>
+                            <option value="ean13">EAN-13 (Numeric, 12 digits)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Code Value</label>
+                        <input type="text" id="barcode-val" placeholder="ENTER CODE" value="12345678">
+                        <div class="error-msg" id="error-msg">Invalid format for selected type.</div>
+                    </div>
+                </div>
+
+                <div class="barcode-render-box" id="render-box">
+                    <svg id="barcode-svg" width="400" height="150" viewBox="0 0 400 150">
+                        <!-- Bars injected here -->
+                    </svg>
+                    <div class="barcode-text" id="barcode-text-display">12345678</div>
+                </div>
+
+                <div style="display:flex; justify-content:center; gap:15px;">
+                    <button class="btn-wiz primary" id="btn-download-svg" style="padding:12px 30px; background:var(--accent-primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:800;"><i class="fas fa-download"></i> Download SVG</button>
+                    <button class="btn-wiz" onclick="window.print()" style="padding:12px 20px; background:none; border:1px solid var(--border-color); color:var(--text-secondary); border-radius:6px; cursor:pointer; font-weight:700;"><i class="fas fa-print"></i> Print Label</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Role of Barcodes in Modern Commerce</h2>
+            <p>A barcode is a method of representing data in a visual, machine-readable form. Initially, barcodes represented data by varying the widths and spacings of parallel lines (linear or one-dimensional barcodes). These lines are scanned by dedicated optical scanners or modern smartphones to instantly retrieve product information, prices, and inventory status. In the context of e-commerce and retail, barcodes are the "Common Language" of the global supply chain, allowing products to be tracked from the factory floor to the customer's doorstep with 100% accuracy.</p>
+            
+            <p>The NestHub Professional Barcode Generator is a high-precision labeling utility designed for builders and sellers. It provides a real-time environment to create standards-compliant Code 39 and EAN-13 barcodes. Because our tool generates these in **Scalable Vector Graphics (SVG)** format, you can enlarge your barcodes to any size without losing crispness or scanning reliability. All processing happens **locally in your browser**, ensuring your proprietary SKU numbers and internal IDs remain completely private and secure.</p>
+
+            <h2>Understanding Common Barcode Standards</h2>
+            <p>To use this generator like a professional logistics manager, you must choose the right standard for your needs:</p>
+            
+            <ul>
+                <li><strong>Code 39:</strong> An alphanumeric barcode that can encode uppercase letters, numbers, and some special characters. It is widely used in non-retail industries such as logistics, government, and healthcare for internal inventory tracking and asset management.</li>
+                <li><strong>EAN-13:</strong> The international standard for retail products sold in stores. It consists of 13 numeric digits (12 data digits plus 1 checksum digit). If you are preparing products for a physical store shelf or an external marketplace like Amazon, this is likely the format you require.</li>
+                <li><strong>Data Integrity:</strong> Our generator includes automated checksum calculation for EAN-13, ensuring that the barcodes you print are mathematically valid and scannable by any standard retail scanner.</li>
+            </ul>
+
+            <h2>How to Generate Print-Ready Labels</h2>
+            <p>Creating your product labels is a seamless process. First, select your **Barcode Type**. Choose Code 39 for internal warehouse IDs or EAN-13 for commercial products. Second, enter your **Code Value**. As you type, the **Barcode SVG** will update dynamically. If you enter an invalid character (like a letter in a numeric-only EAN code), the tool will provide immediate error feedback. Third, observe the **Render Box**. We keep the background solid white to ensure maximum contrast—a critical requirement for barcode scannability.</p>
+            
+            <p>Fourth, click **Download SVG** to save a high-resolution file for your graphic designer or for direct use in labeling software. Fifth, use the **Print Label** button to send the barcode directly to your thermal label printer. For best results, ensure your printer is set to its highest quality mode; fuzzy or "Bleeding" ink can make a barcode unscannable. Because NestHub is a "Zero-Knowledge" platform, your label configurations are never stored on our servers. Master your fulfillment today with NestHub.</p>
+
+            <h2>Operational Precision for Global Sellers</h2>
+            <p>NestHub provides this utility as part of its "E-commerce Utilities" suite to help entrepreneurs professionalize their operations. We believe that professional-grade identification tools should be fast, visual, and highly secure. It is a premium, free utility that transforms the complexity of identification standards into a simple, three-second generation task. Label your future today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: can I use these barcodes on Amazon?</strong><br>
+                A: Most external marketplaces require a legitimate GS1-purchased EAN or UPC number. While our tool can *generate* the visual barcode for any number, you must ensure you have the legal right to use that number in the retail market.</p>
+                
+                <p><strong>Q: What is the difference between EAN-13 and UPC?</strong><br>
+                A: EAN-13 is the 13-digit international standard, while UPC (Universal Product Code) is a 12-digit standard common in the USA. An EAN-13 code with a leading zero is essentially a UPC code.</p>
+                
+                <p><strong>Q: Why does my scanner struggle with the code?</strong><br>
+                A: Ensure you have enough "Quiet Zone" (white space) around the barcode, and that the lines are printed with high contrast (solid black on solid white).</p>
+                
+                <p><strong>Q: Can I encode website URLs in a barcode?</strong><br>
+                A: While Code 39 can encode text, it becomes very long for URLs. For web links, we strongly suggest using our "QR Generator" tool instead.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/barcode-gen.js"></script>
+</body>
+</html>

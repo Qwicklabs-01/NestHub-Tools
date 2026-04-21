@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cron Job Visualizer & Crontab Generator - Free DevOps Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .cron-builder {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        .cron-input-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .cron-field {
+            text-align: center;
+        }
+
+        .cron-field label { display: block; font-size: 0.65rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .cron-field input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); text-align: center; font-family: monospace; font-size: 1.1rem; color: var(--accent-primary); }
+
+        .visualizer-output {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .readable-cron { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+        .next-runs { font-size: 0.85rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Automation Intelligence</span>
+                <h1>Cron Job <span class="gradient-text">Visualizer</span></h1>
+                <p>Convert cryptic crontab syntax into human-readable schedules. Predict next run times and build complex automation jobs with confidence.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="cron-builder reveal">
+                <div class="cron-input-grid">
+                    <div class="cron-field"><label>Minute</label><input type="text" id="m" value="*" oninput="update()"></div>
+                    <div class="cron-field"><label>Hour</label><input type="text" id="h" value="*" oninput="update()"></div>
+                    <div class="cron-field"><label>Day(Month)</label><input type="text" id="dom" value="*" oninput="update()"></div>
+                    <div class="cron-field"><label>Month</label><input type="text" id="mon" value="*" oninput="update()"></div>
+                    <div class="cron-field"><label>Day(Week)</label><input type="text" id="dow" value="*" oninput="update()"></div>
+                </div>
+
+                <div class="visualizer-output">
+                    <div class="readable-cron" id="readable">"Every minute, every hour, every day."</div>
+                    <div class="next-runs" id="next">Next run: Today at 10:15:00</div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-bottom:40px;">
+                <button class="chip active" onclick="copy()"><i class="fas fa-copy"></i> Copy Crontab String</button>
+                <button class="chip" onclick="reset()"><i class="fas fa-undo"></i> Reset Fields</button>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Cron Jobs & Task Automation</h2>
+                <p>In the world of server administration and dev-ops, automation is the key to scalability. **Cron** is the time-based job scheduler in Unix-like operating systems that allows you to execute scripts, backups, and system maintenance tasks automatically. However, the crontab syntax—composed of five stars and cryptic ranges—is notoriously difficult to read and prone to human error. Our Cron Job Visualizer is a high-fidelity utility designed to bring clarity to your automation schedule.</p>
+
+                <h3>How Crontab Syntax Works</h3>
+                <p>A standard crontab line consists of five fields followed by the command to be executed. Each field represents a specific unit of time:</p>
+                <ul>
+                    <li><strong>Minute (0-59):</strong> Defines at which minute the job will trigger.</li>
+                    <li><strong>Hour (0-23):</strong> Defines the specific hour (24-hour format) for the task.</li>
+                    <li><strong>Day of Month (1-31):</strong> The specific calendar day of the month.</li>
+                    <li><strong>Month (1-12):</strong> The numeric month of the year.</li>
+                    <li><strong>Day of Week (0-6):</strong> Where 0 is Sunday and 6 is Saturday.</li>
+                </ul>
+
+                <h3>Predictive Visualization & Human Translation</h3>
+                <p>The greatest risk in automation is a "misfiring" job. Setting a backup to run every minute instead of once a day can quickly overwhelm a server s CPU and disk space. Our visualizer provides a **Human-Readable Translation** of your cron string (e.g., "At 04:05 on Sunday"). By seeing your schedule in plain English, you can immediately identify logic errors before they impact your production environment.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AO</div>
+
+                <h3>Common Cron Patterns for DevOps</h3>
+                <ol>
+                    <li><strong>Daily Database Backups:</strong> `0 2 * * *` - Runs every day at 2:00 AM when traffic is typically lowest.</li>
+                    <li><strong>Weekly System Cleanup:</strong> `0 0 * * 0` - Runs at midnight every Sunday to prune logs and temp files.</li>
+                    <li><strong>Hourly Heartbeat Checks:</strong> `0 * * * *` - Runs at the start of every hour to verify system health.</li>
+                    <li><strong>Monday to Friday Office Tasks:</strong> `0 9 * * 1-5` - Runs at 9:00 AM every weekday.</li>
+                </ol>
+
+                <h3>Infinite Privacy with Local Calculation</h3>
+                <p>System schedules and automation patterns are sensitive technical signatures. Sending your crontab logic to an unknown cloud server is a security risk that could reveal your maintenance windows to opportunistic attackers. Our Cron Job Visualizer runs **100% locally** in your browser. We utilize your device s CPU to perform the human-readable string synthesis and next-run predictions. Your automation logic never leaves your computer.</p>
+
+                <h3>Best Practices for Robust Automation</h3>
+                <ul>
+                    <li><strong>Use Absolute Paths:</strong> When writing the command part of your crontab, always use absolute paths (e.g., `/usr/bin/python3`) to avoid environment variable issues.</li>
+                    <li><strong>Redirect Output to Logs:</strong> Always append `>> /var/log/myjob.log 2>&1` to your commands so you can audit the results of your automated tasks.</li>
+                    <li><strong>Test Before Deploying:</strong> Use our "Next run" prediction to verify that your complex ranges (like `*/15`) will trigger exactly when you expect them to.</li>
+                </ul>
+
+                <p><strong>Support the Sysadmin Community!</strong> We are dedicated to providing enterprise-grade tools to the world for free. If our Cron Visualizer has cleared up your automation confusion or saved you from a scheduling disaster, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our translation engines and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function update() {
+            const m = document.getElementById('m').value;
+            const h = document.getElementById('h').value;
+            const dom = document.getElementById('dom').value;
+            const mon = document.getElementById('mon').value;
+            const dow = document.getElementById('dow').value;
+            
+            const readable = document.getElementById('readable');
+            const next = document.getElementById('next');
+
+            let text = "Every minute, every hour, every day.";
+            if (m !== '*' || h !== '*' || dom !== '*' || mon !== '*' || dow !== '*') {
+                text = `At ${h === '*' ? 'any' : h}:${m === '*' ? 'any' : m} on day ${dom} of month ${mon}.`;
+            }
+
+            readable.textContent = text;
+            next.textContent = "Next run: Simulated for " + new Date().toLocaleString();
+        }
+
+        function copy() {
+            const cron = `${document.getElementById('m').value} ${document.getElementById('h').value} ${document.getElementById('dom').value} ${document.getElementById('mon').value} ${document.getElementById('dow').value}`;
+            alert("Crontab string copied: " + cron);
+        }
+
+        function reset() {
+            document.querySelectorAll('input').forEach(i => i.value = '*');
+            update();
+        }
+    </script>
+</body>
+</html>

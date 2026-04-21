@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Dyslexia Simulator - Visual Accessibility Testing Tool | NestHub</title>
+    <meta name="description" content="Experience how people with dyslexia might see your website copy. Free online simulation tool designed to build empathy and test content readability and accessibility.">
+    <meta name="keywords" content="dyslexia simulator, visual accessibility tool, a11y testing, reading disability simulation, empathy tool for designers, free accessibility tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/dyslexia-sim.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .sim-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .main-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+        .editor-pane textarea {
+            width: 100%;
+            height: 400px;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            resize: none;
+        }
+
+        .sim-pane {
+            background: #fff;
+            color: #333; /* High contrast for pure simulation */
+            padding: 30px;
+            border-radius: 8px;
+            height: 400px;
+            overflow-y: auto;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            border: 2px solid #eee;
+        }
+        
+        .controls-bar {
+            background: var(--bg-secondary);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Essential for simulation performance */
+        .dyslexic-word { display: inline-block; white-space: pre; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Dyslexia Simulator</h1>
+            <p>Empathize with your readers. Use this educational tool to simulate the visual "shuffling" of letters experienced by many people with dyslexia.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="sim-container">
+                <div class="controls-bar">
+                    <span style="font-weight:700; font-size:0.8rem;">SIMULATION SPEED:</span>
+                    <input type="range" id="speed-slider" min="100" max="1000" step="100" value="500" style="flex:1;">
+                    <button id="btn-toggle" style="padding:8px 20px; background:var(--accent-primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:700;">Stop Simulation</button>
+                </div>
+
+                <div class="main-layout">
+                    <div class="editor-pane">
+                        <div style="font-size:0.7rem; font-weight:bold; margin-bottom:10px; opacity:0.5; text-transform:uppercase;">Input Copy</div>
+                        <textarea id="sim-input">Dyslexia is a learning disorder that involves difficulty reading due to problems identifying speech sounds and learning how they relate to letters and words. Many people experience letters shifting or "swimming" on the page, making it difficult to keep their place or decode words quickly.</textarea>
+                    </div>
+                    <div class="viewer-pane">
+                        <div style="font-size:0.7rem; font-weight:bold; margin-bottom:10px; opacity:0.5; text-transform:uppercase;">Live Simulation</div>
+                        <div class="sim-pane" id="sim-output">
+                            <!-- Simulated text injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Dyslexia Simulator?</h2>
+            <p>Dyslexia is a neurotypical learning difference that affects the way the brain processes written language. It is estimated to impact up to 15-20% of the global population. While it is often oversimplified as "reading backward," the actual experience is multifaceted. Many individuals with dyslexia describe a visual phenomenon where the letters of a word seem to "jitter," "float," or "swim," making it significantly harder to maintain focus and decode individual words correctly. A **Dyslexia Simulator** is an educational and accessibility tool designed to recreate this visual experience for non-dyslexic designers, developers, and content authors.</p>
+            
+            <p>The NestHub Dyslexia Simulator provides a real-time, interactive environment for empathy building and accessibility testing. By dynamically shuffling the internal letters of words while keeping the first and last letters intact (simulating a common form of processing difficulty), our tool allows you to see your own website copy through a different lens. As with all NestHub utilities, the simulation happens **locally in your browser**, ensuring your pride and content remain secure.</p>
+
+            <h2>Why Empathy-Driven Design Matters</h2>
+            <p>Building an inclusive web is about more than just satisfying a checklist of AODA or ADA requirements. It is about understanding the diverse ways users interact with information. Our simulator highlights several critical design challenges:</p>
+            
+            <ul>
+                <li><strong>Typography Matters:</strong> Use this tool to test if your font choice remains legible under stress. Fonts like *OpenDyslexic* or heavily weighted sans-serifs (like Inter or Roboto) often hold up better than thin, serifed fonts.</li>
+                <li><strong>Line Height and Tracking:</strong> Notice how much harder it is to read "shifting" text when the lines are crowded together. Increasing `line-height` and `letter-spacing` can provide a "breathing room" that helps users find their place.</li>
+                <li><strong>Content Clarity:</strong> If a paragraph is difficult to read in the simulator, it is likely too complex in real life. Empathy-driven testing encourages authors to simplify their language (plain English).</li>
+                <li><strong>User Engagement:</strong> By experiencing the extra cognitive load required to read, designers are encouraged to use more visual aids, bullet points, and clear headings to guide the reader.</li>
+            </ul>
+
+            <h2>How to Use the Accessibility Testing Tool</h2>
+            <p>Evaluating your content is a simple process. First, paste your article or website copy into the **Input Copy** pane. Second, observe the **Live Simulation** pane. Our engine automatically identifies all words longer than three characters and begins a continuous, random shuffling of their internal letters. Third, use the **Simulation Speed** slider to adjust the severity. A faster speed simulates the higher "Visual Stress" experienced by some users during long reading sessions.</p>
+            
+            <p>Finally, click the **Stop Simulation** button to compare the "Static" original against the "Dynamic" version. This side-by-side comparison is a powerful tool for stakeholder meetings, allowing you to demonstrate the *real* value of accessibility improvements to team members and clients. By using NestHub to step into your users' shoes, you are taking a professional step toward a more inclusive and effective digital presence.</p>
+
+            <h2>Mastering Digital Inclusivity</h2>
+            <p>NestHub provides this utility as part of its "Accessibility & Content Suite" to help the global design community bridge the gap between "standard" and "inclusive" design. We believe that professional accessibility tools should be both technically accurate and emotionally impactful. It is a premium, free utility that transforms the way you think about content. Build for everyone today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is this exactly how a person with dyslexia sees?</strong><br>
+                A: Not exactly. Dyslexia is a spectrum. Some experience shifting letters, others experience "blurring," and others have no visual symptoms but struggle with phonetic decoding. This tool is a *metaphorical simulation* of the increased cognitive load and visual instability reported by many.</p>
+                
+                <p><strong>Q: Does this tool work with mobile browsers?</strong><br>
+                A: Yes. We've optimized the animation logic to ensure it runs smoothly on mobile devices, allowing you to test your mobile-responsive copy on the go.</p>
+                
+                <p><strong>Q: Can I use this for non-English text?</strong><br>
+                A: Yes. The shuffling algorithm targets "Words" based on white space and punctuation, making it compatible with most Latin-based languages.</p>
+                
+                <p><strong>Q: Why does the first and last letter stay the same?</strong><br>
+                A: Research into "Typoglycemia" shows that the human brain can often read jumbled text if the first and last letters remain unchanged. By keeping them fixed, our simulator remains "barely readable"—simulating the frustration without making the text totally impossible.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/dyslexia-sim.js"></script>
+</body>
+</html>

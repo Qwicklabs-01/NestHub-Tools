@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>PDF Editor - Free Online PDF Builder & Annotator | NestHub</title>
+    <meta name="description" content="Use our free online PDF Editor to annotate, highlight, and edit PDF files without expensive software. 100% private and secure processing in your browser.">
+    <meta name="keywords" content="pdf editor, edit pdf online, annotator, free pdf tool, modify pdf online, browser pdf editor">
+    <link rel="canonical" href="https://multitool.example.com/tools/pdf-editor.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .pdf-tool-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 800px;
+            box-shadow: var(--shadow-soft);
+        }
+        .toolbar {
+            padding: 10px;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+        .toolbar button, .toolbar label {
+            padding: 8px 12px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .toolbar button:hover, .toolbar label:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+        .pdf-viewer-area {
+            flex: 1;
+            background-color: #525659;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #pdf-canvas {
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            max-width: 100%;
+            background-color: white;
+            cursor: crosshair;
+        }
+        .upload-placeholder {
+            color: white;
+            text-align: center;
+            margin-top: 100px;
+        }
+        .upload-placeholder i { font-size: 4rem; opacity: 0.5; margin-bottom: 20px; display: block; }
+        
+        /* Annotation Overlays */
+        .annotation-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        .text-annotation {
+            position: absolute;
+            background: white;
+            border: 1px solid blue;
+            min-width: 100px;
+            min-height: 20px;
+            pointer-events: all;
+            cursor: move;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional PDF Editor</h1>
+            <p>Annotate, highlight, and modify PDF files with ease. Private, serverless, and fast.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="pdf-editor-section reveal">
+            <div class="pdf-tool-container">
+                <div class="toolbar">
+                    <label for="pdf-upload"><i class="fas fa-file-upload"></i> Open PDF</label>
+                    <input type="file" id="pdf-upload" accept="application/pdf" style="display:none;">
+                    
+                    <div style="width: 1px; background: var(--border-color); height: 25px; margin: 0 5px;"></div>
+                    
+                    <button id="add-text" title="Add Text"><i class="fas fa-font"></i> Text</button>
+                    <button id="prev-page"><i class="fas fa-chevron-left"></i></button>
+                    <span id="page-num-display">Page: 0 / 0</span>
+                    <button id="next-page"><i class="fas fa-chevron-right"></i></button>
+                    
+                    <div style="flex: 1;"></div>
+                    
+                    <button id="download-pdf" class="active" style="background-color: var(--accent-primary); color: white;"><i class="fas fa-file-download"></i> Save PDF</button>
+                </div>
+
+                <div class="pdf-viewer-area" id="drop-zone">
+                    <div id="placeholder" class="upload-placeholder">
+                        <i class="fas fa-file-pdf"></i>
+                        <h3>Drop your PDF here or click "Open PDF"</h3>
+                        <p>No file is uploaded to our servers.</p>
+                    </div>
+                    <div id="canvas-container" style="position: relative; display: none;">
+                        <canvas id="pdf-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online PDF Editor?</h2>
+            <p>Our online PDF Editor is a robust, privacy-first web application that allows you to view and annotate PDF documents directly in your browser. Traditionally, editing a PDF required expensive software subscriptions or downloading bulky applications. The NestHub PDF Editor changes this by providing a high-performance editing experience that is completely free and accessible from any device.</p>
+            
+            <p>At the core of our tool is a commitment to security. Traditional online PDF editors often require you to upload your files to their cloud servers, where they are processed and stored. This presents a significant privacy risk, especially for legal, financial, or confidential documents. Our tool uses <strong>pdf.js</strong> and <strong>pdf-lib</strong> to perform all operations locally. Your data never leaves your computer.</p>
+
+            <h2>Key Features of the NestHub PDF Editor</h2>
+            <p>We've focused on the features that matter most for daily productivity. Whether you need to sign a form, highlight text for research, or add notes to a presentation, our tool provides a seamless experience.</p>
+            
+            <ul>
+                <li><strong>Privacy-First Processing:</strong> No server uploads. All editing happens on the client side.</li>
+                <li><strong>High-Fidelity Rendering:</strong> Powered by the industry-standard pdf.js library for accurate document display.</li>
+                <li><strong>Annotation Tools:</strong> Add text boxes anywhere on the document to fill out forms or provide feedback.</li>
+                <li><strong>Page Navigation:</strong> Easily flip through multi-page documents with intuitive controls.</li>
+                <li><strong>Universal Accessibility:</strong> Works on Windows, Mac, Linux, and mobile browsers without any plugins.</li>
+                <li><strong>Vector-Perfect Saving:</strong> Export your modified PDF while maintaining its original quality and searchable text.</li>
+            </ul>
+
+            <h2>How to Use the PDF Editor</h2>
+            <p>Using the tool is straightforward. Begin by clicking the "Open PDF" button to select a file from your device, or simply drag and drop your file into the viewer area. Once loaded, you can navigate through the pages using the arrow buttons in the toolbar.</p>
+            
+            <p>To add notes, click the "Text" button. This will allow you to place a text box on the current page. You can move the text box by dragging it and customize the content by clicking inside it. When you are satisfied with your changes, click the "Save PDF" button. The tool will then compile your annotations into the original file and prompt you to download the new version.</p>
+
+            <h2>Why Choose an In-Browser PDF Tool?</h2>
+            <p>The main advantage of an in-browser tool is speed and convenience. There is no need to wait for a heavy application to boot up or to manage licenses. Additionally, because the tool is web-based, it is always updated to the latest version automatically. By combining accessibility with enterprise-grade privacy, the NestHub PDF Editor is the ideal solution for modern digital workflows.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Can I edit existing text in the PDF?</strong><br>
+                A: Our current tool focuses on annotation (adding new text, highlights, and marks) rather than modifying existing text within the PDF's internal structure. This ensures compatibility and prevents formatting errors.</p>
+                
+                <p><strong>Q: Is there a file size limit?</strong><br>
+                A: We recommend files up to 50MB for the best performance. Larger files can be opened, but the rendering speed will depend on your computer's processing power.</p>
+                
+                <p><strong>Q: Can I merge multiple PDFs?</strong><br>
+                A: This specific tool is an editor for individual files. For merging, please use our separate "PDF Merger" tool (coming in Batch 3).</p>
+                
+                <p><strong>Q: Will my PDF lose quality during editing?</strong><br>
+                A: No. We use high-precision vector libraries to ensure that your annotations are added as an overlay layer, maintaining the crispness of the original document content.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- PDF Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/pdf-editor.js"></script>
+</body>
+</html>

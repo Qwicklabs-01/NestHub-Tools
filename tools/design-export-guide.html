@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Export Pro Guide - 150+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .matrix-container { margin-top: 30px; overflow-x: auto; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th { text-align: left; padding: 15px; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); font-size: 0.8rem; text-transform: uppercase; }
+        td { padding: 15px; border-bottom: 1px solid var(--border-color); font-weight: 600; }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .tag-high { background: #48bb78; color: white; }
+        .tag-mid { background: #ed8936; color: white; }
+        .tag-low { background: #f56565; color: white; }
+
+        .guide-box {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent-primary);
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Design Ops</span>
+                <h1>Export <span class="gradient-text">Pro Guide</span></h1>
+                <p>Learn how to move design files Between Figma, Sketch, XD, and Photoshop using professional standards.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="guide-box reveal">
+                <h3><i class="fas fa-lightbulb"></i> Pro Tip: Universal Vectors</h3>
+                <p>The industry standard for moving data between tools is <strong>SVG</strong> for vectors and <strong>PDF</strong> for documents. Most pro tools can "Interpret" these files into native layers upon import.</p>
+            </div>
+
+            <div class="matrix-container reveal">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Standard Format</th>
+                            <th>Compatibility</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Figma</td>
+                            <td>Sketch</td>
+                            <td>SVG / .fig (Native)</td>
+                            <td><span class="tag tag-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>Adobe XD</td>
+                            <td>Figma</td>
+                            <td>SVG / Copy-Paste</td>
+                            <td><span class="tag tag-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>Photoshop</td>
+                            <td>Figma</td>
+                            <td>SVG (Export As)</td>
+                            <td><span class="tag tag-mid">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td>Illustrator</td>
+                            <td>XD/Figma</td>
+                            <td>SVG / PDF</td>
+                            <td><span class="tag tag-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sketch</td>
+                            <td>Adobe XD</td>
+                            <td>.sketch (Direct)</td>
+                            <td><span class="tag tag-high">High</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Spreadsheet Tool - Free Online Excel & CSV Editor | NestHub</title>
+    <meta name="description" content="Use our free online Spreadsheet tool to manage data, use formulas, and export CSV/Excel files seamlessly in your browser. No signup required.">
+    <meta name="keywords" content="spreadsheet tool, online excel editor, free csv editor, online spreadsheet, manage data online">
+    <link rel="canonical" href="https://multitool.example.com/tools/spreadsheet-tool.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .spreadsheet-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-soft);
+            height: 600px;
+        }
+        .toolbar {
+            padding: 10px;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .toolbar button, .toolbar label {
+            padding: 8px 12px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .toolbar button:hover, .toolbar label:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+        #spreadsheet-grid {
+            flex: 1;
+            overflow: auto;
+            position: relative;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+            color: #333;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            min-width: 100px;
+            height: 30px;
+            padding: 5px;
+            font-size: 0.9rem;
+            text-align: left;
+            position: relative;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+        th:first-child {
+            width: 50px;
+            min-width: 50px;
+            left: 0;
+            z-index: 6;
+        }
+        td:first-child {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            text-align: center;
+            position: sticky;
+            left: 0;
+            z-index: 4;
+        }
+        td[contenteditable="true"]:focus {
+            outline: 2px solid var(--accent-primary);
+            background-color: #fff;
+            z-index: 10;
+        }
+        .formula-bar {
+            padding: 10px 15px;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #cell-address {
+            font-weight: bold;
+            color: var(--accent-primary);
+            min-width: 50px;
+        }
+        #formula-input {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Spreadsheet Tool</h1>
+            <p>A professional grid interface for data management, analysis, and Excel/CSV editing.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="spreadsheet-section reveal">
+            <div class="spreadsheet-container">
+                <div class="toolbar">
+                    <label for="import-excel"><i class="fas fa-upload"></i> Import Excel/CSV</label>
+                    <input type="file" id="import-excel" accept=".xlsx, .xls, .csv" style="display:none;">
+                    
+                    <button id="export-excel"><i class="fas fa-file-excel"></i> Export XLSX</button>
+                    <button id="export-csv"><i class="fas fa-file-csv"></i> Export CSV</button>
+                    
+                    <div style="width: 1px; background: var(--border-color); height: 25px; margin: 0 5px;"></div>
+                    
+                    <button id="add-row"><i class="fas fa-plus"></i> Row</button>
+                    <button id="add-col"><i class="fas fa-plus"></i> Column</button>
+                    <button id="clear-grid" style="color: var(--accent-secondary);"><i class="fas fa-trash"></i> Clear</button>
+                </div>
+                
+                <div class="formula-bar">
+                    <span id="cell-address">A1</span>
+                    <i class="fas fa-fx" style="color: var(--text-secondary);">f(x)</i>
+                    <input type="text" id="formula-input" placeholder="Enter value or formula (e.g. =SUM(A1:A5))">
+                </div>
+
+                <div id="spreadsheet-grid">
+                    <!-- Table will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online Spreadsheet Tool?</h2>
+            <p>Our online Spreadsheet tool is a versatile, browser-based data management application designed for individuals and businesses who need the power of a grid interface without the need for locally installed software like Microsoft Excel or Google Sheets. Whether you're tracking expenses, managing inventory, or performing quick data analysis, this tool offers a professional environment that respects your privacy.</p>
+            
+            <p>Unlike many cloud spreadsheets that require constant internet connectivity and account synchronization, the NestHub Spreadsheet tool runs entirely on the client side. This means your data stays in your browser's local memory and is never uploaded to our servers, making it the ideal choice for handling sensitive financial or personal data.</p>
+
+            <h2>Key Features of Our Spreadsheet Tool</h2>
+            <p>Designed to be both lightweight and powerful, our tool provides the essential features expected by modern professionals. From basic data entry to complex formula calculations, the Spreadsheet tool is built to handle it all.</p>
+            
+            <ul>
+                <li><strong>Browser-Native Power:</strong> No installation required. Works on any modern browser across Windows, Mac, Linux, and mobile devices.</li>
+                <li><strong>Excel & CSV Compatibility:</strong> Seamlessly import your existing .xlsx or .csv files and continue working where you left off.</li>
+                <li><strong>Formula Support:</strong> Perform calculations using standard spreadsheet syntax, including SUM, AVERAGE, and more.</li>
+                <li><strong>Dynamic Grid:</strong> Easily add or remove rows and columns to fit your data needs.</li>
+                <li><strong>Privacy Guaranteed:</strong> Your data never leaves your computer. We do not store, see, or track your spreadsheet content.</li>
+            </ul>
+
+            <h2>How to Use the Spreadsheet Tool</h2>
+            <p>Getting started is easy. You can begin typing data directly into the grid, or use the "Import" button to load an existing file from your computer. The spreadsheet supports standard navigation—use the arrow keys to move between cells and the Enter key to move down.</p>
+            
+            <p>To perform calculations, use the formula bar at the top or start a cell entry with an equals sign (=). For example, typing <code>=SUM(A1:A10)</code> will calculate the total of the first ten values in the first column. Highlighting cells, copying, and pasting work just as you would expect in a traditional desktop application.</p>
+
+            <h2>Excel and CSV Export Options</h2>
+            <p>A spreadsheet is only as good as its portability. Our tool allows you to save your work in the world's most popular data formats. The "Export XLSX" option produces a professional Excel-compatible file that preserves your data and structure. The "Export CSV" option creates a lightweight, comma-separated values file that is perfect for importing into other databases or programming environments.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does this tool support all Excel formulas?</strong><br>
+                A: We support the most common arithmetic and statistical formulas. Advanced engineering or financial formulas may have limited support in this lightweight version.</p>
+                
+                <p><strong>Q: Can I open very large data sets?</strong><br>
+                A: Because the tool runs in your browser's memory, extremely large files (with hundreds of thousands of rows) might performance issues depending on your device's RAM. We recommend files up to 10,000 rows for the best experience.</p>
+                
+                <p><strong>Q: Is my data saved if I refresh the page?</strong><br>
+                A: No. Since we prioritize privacy and don't use a backend database, refreshing the page will clear the grid. Always use the "Export" feature to save your progress locally.</p>
+                
+                <p><strong>Q: Can I collaborate with others in real-time?</strong><br>
+                A: Not directly. Because of our privacy-first, client-side architecture, we do not support concurrent multi-user editing. You can, however, export your file and share it via your preferred communication method.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SheetJS for Excel handling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/spreadsheet.js"></script>
+</body>
+</html>

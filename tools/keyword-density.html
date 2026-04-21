@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Keyword Density Checker - Free Online Content Analysis Tool | NestHub</title>
+    <meta name="description" content="Check your content's keyword density for free online. Analyze word frequency, identify top keywords, and optimize your SEO content with our professional density analyzer.">
+    <meta name="keywords" content="keyword density checker, content analyzer online, word frequency counter, seo keyword tool, check keyword percentage, free copywriting tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/keyword-density.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .density-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 30px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+        textarea {
+            width: 100%;
+            height: 400px;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: inherit;
+            resize: none;
+            margin-bottom: 20px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .btn-action {
+            padding: 12px 25px;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        .results-table th, .results-table td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .results-table th { background: var(--bg-secondary); font-weight: 700; }
+        .percentage-bar {
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        .percentage-fill { height: 100%; background: var(--accent-primary); }
+
+        .settings-pane {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .settings-pane h4 { margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        .setting-item { margin-bottom: 15px; }
+        .setting-item label { display: block; font-size: 0.8rem; margin-bottom: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Keyword Density Checker</h1>
+            <p>Analyze your article for SEO performance. Discover word frequency, density, and phrase patterns instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="density-container">
+                <div class="main-layout">
+                    <div class="editor-pane">
+                        <textarea id="text-input" placeholder="Paste your article or content here to analyze..."></textarea>
+                        <div class="controls">
+                            <button id="btn-analyze" class="btn-action">Analyze Content</button>
+                            <button id="btn-clear" style="background:none; border:1px solid var(--border-color); cursor:pointer; border-radius:6px; padding:0 20px;">Clear</button>
+                        </div>
+                        
+                        <div id="results-area" style="display:none;">
+                            <table class="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Keyword</th>
+                                        <th>Count</th>
+                                        <th>Density %</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="results-body">
+                                    <!-- Results injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="sidebar">
+                        <div class="settings-pane">
+                            <h4>Analysis Settings</h4>
+                            <div class="setting-item">
+                                <label>Mode</label>
+                                <select id="analysis-mode" class="input-full" style="width:100%; padding:8px;">
+                                    <option value="1">1 Word Phrases</option>
+                                    <option value="2">2 Word Phrases (Bigrams)</option>
+                                    <option value="3">3 Word Phrases (Trigrams)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Stop Words</label>
+                                <label style="font-weight:normal; cursor:pointer;">
+                                    <input type="checkbox" id="filter-stop-words" checked> Filter common words (the, is, at...)
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>Min Keyword Length</label>
+                                <input type="number" id="min-length" value="3" min="1" max="10" style="width:100%; padding:8px; border:1px solid var(--border-color); border-radius:4px;">
+                            </div>
+                        </div>
+
+                        <div class="ad-slot" style="margin-top:20px; height:250px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; border:1px solid #eee; font-size:0.7rem; color:#999;">
+                            SIDEBAR AD (300x250)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Keyword Density Checker?</h2>
+            <p>A Keyword Density Checker is an essential SEO utility used by copywriters, content marketers, and digital strategists to measure the frequency of specific words and phrases within a piece of written content. Expressed as a percentage of the total word count, keyword density helps you understand how "templated" or "focused" your article is on a particular topic. While search engine algorithms have evolved significantly, identifying the primary and secondary keywords of a page remains a core part of technical and on-page SEO.</p>
+            
+            <p>The NestHub Keyword Density Checker provides a professional-grade, high-performance analysis environment. It goes beyond simple word counting by offering **n-gram analysis** (identifying 2-word and 3-word phrases) and "Stop Word" filtering. This allows you to cut through the noise of common linguistic fillers and identify the actual semantic core of your writing—all within your browser, ensuring your proprietary drafts are never uploaded to a server.</p>
+
+            <h2>Why Keyword Density Still Matters for SEO</h2>
+            <p>Although "Keyword Stuffing" is a penalized practice in modern search engines like Google, maintaining a healthy distribution of keywords is vital for several reasons:</p>
+            
+            <ul>
+                <li><strong>Relevance Signals:</strong> Search engines use word frequency to help determine the primary topic of a page. If your target keyword appears 0 times, you are unlikely to rank for it.</li>
+                <li><strong>Topical Authority:</strong> By analyzing 2-word and 3-word phrases, our tool helps you see if you are covering related sub-topics (LSI keywords) that signal deep knowledge to search crawlers.</li>
+                <li><strong>Readability Control:</strong> Extremely high density (usually above 3-4%) can make content feel repetitive and robotic. Our tool acts as a "sanity check" to keep your prose natural.</li>
+                <li><strong>Competitive Benchmarking:</strong> Analyze the density of top-ranking competitor pages to see how often they mention their core topics.</li>
+            </ul>
+
+            <h2>How to Analyze Your Content</h2>
+            <p>Optimizing your content is a three-click process. First, paste your article or blog post into the main text area. Second, choose your **Analysis Mode**. "1 Word Phrases" is great for identifying the general topic, while "Trigrams" (3 words) often reveals your actual specific long-tail keywords. Third, click "Analyze Content."</p>
+            
+            <p>Our tool will instantly generate a table showing every keyword, its raw count, and its percentage density. We also provide a **Visual Density Bar** for quick scanning. If you see common words like "the" or "and" cluttering your results, ensure the "Filter Stop Words" setting is enabled. For best results, aim for a primary keyword density of 1% to 2%, with several related 2-word variations appearing at slightly lower frequencies.</p>
+
+            <h2>Privacy and Professional Integrity</h2>
+            <p>NestHub prioritizes the privacy of the world's content creators. Unlike cloud-based analysis tools that might store your drafts to train AI models or sell data, our Keyword Density Checker is **100% Client-Side**. All string parsing and mathematical calculations occur in your browser's local memory. When you clear the text or close the tab, your draft is gone. It's the most secure way to optimize sensitive internal documents, press releases, or pre-launch content pieces.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is the "ideal" keyword density?</strong><br>
+                A: Most SEO experts recommend staying between 1% and 2.5%. Anything higher risks being flagged as "keyword stuffing," while anything lower might not provide enough context to search engines.</p>
+                
+                <p><strong>Q: What are Stop Words?</strong><br>
+                A: Stop words are common terms (is, a, at, with, the) that provide grammatical structure but little topical meaning. Filtering them helps you find the "heavy" keywords in your text.</p>
+                
+                <p><strong>Q: Does this tool work with multiple languages?</strong><br>
+                A: It works with any space-separated language (English, Spanish, French, etc.). Our default stop-word filter is currently optimized for English, but we have more dictionaries coming in Batch 11.</p>
+                
+                <p><strong>Q: Can I analyze a URL directly?</strong><br>
+                A: This version requires you to paste text. For URL-based analysis, we recommend using our "Web Scraper" (Batch 4) to extract the text first, then pasting it here.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/keyword-density.js"></script>
+</body>
+</html>

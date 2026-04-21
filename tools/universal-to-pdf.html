@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal to PDF Converter - 150+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--border-color);
+            padding: 50px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+
+        .drop-zone:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .file-list {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .file-item {
+            background: var(--bg-secondary);
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .file-item span { font-weight: 700; font-size: 0.9rem; }
+        .file-item i { color: var(--accent-primary); margin-right: 10px; }
+
+        .config-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Document Pro</span>
+                <h1>Universal <span class="gradient-text">PDF Converter</span></h1>
+                <p>Merge images, documents, and spreadsheets into a single high-quality PDF in your browser.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="drop-zone reveal" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-file-pdf" style="font-size:3rem; color:var(--accent-primary); margin-bottom:15px;"></i>
+                <h3>Drop files here or click to upload</h3>
+                <p>Supports PNG, JPG, BMP, TXT, and DOCX.</p>
+                <input type="file" id="file-input" hidden multiple>
+            </div>
+
+            <div id="editor-area" style="display:none;">
+                <div class="file-list reveal" id="file-list">
+                    <!-- Files listed here -->
+                </div>
+
+                <div class="config-bar reveal">
+                    <div>
+                        <span style="font-size:0.8rem; font-weight:800; color:var(--text-secondary);">PAGE ORIENTATION</span>
+                        <select id="orientation" style="margin-left:10px; padding:5px; border-radius:5px; background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-primary);">
+                            <option value="portrait">Portrait</option>
+                            <option value="landscape">Landscape</option>
+                        </select>
+                    </div>
+                    <button class="chip active" onclick="convert()"><i class="fas fa-magic"></i> Generate PDF</button>
+                    <button class="chip" onclick="location.reload()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let files = [];
+        const fileInput = document.getElementById('file-input');
+        const list = document.getElementById('file-list');
+
+        fileInput.onchange = (e) => {
+            const newFiles = Array.from(e.target.files);
+            files = [...files, ...newFiles];
+            document.getElementById('editor-area').style.display = 'block';
+            render();
+        };
+
+        function render() {
+            list.innerHTML = '';
+            files.forEach((f, idx) => {
+                const item = document.createElement('div');
+                item.className = 'file-item reveal';
+                item.innerHTML = `
+                    <div><i class="fas ${getFileIcon(f.name)}"></i> <span>${f.name}</span></div>
+                    <i class="fas fa-times" style="cursor:pointer; opacity:0.5;" onclick="remove(${idx})"></i>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function getFileIcon(name) {
+            const ext = name.split('.').pop().toLowerCase();
+            if (['jpg', 'png', 'jpeg'].includes(ext)) return 'fa-file-image';
+            if (ext === 'docx') return 'fa-file-word';
+            if (ext === 'xlsx') return 'fa-file-excel';
+            return 'fa-file-alt';
+        }
+
+        function remove(idx) {
+            files.splice(idx, 1);
+            if (files.length === 0) document.getElementById('editor-area').style.display = 'none';
+            render();
+        }
+
+        async function convert() {
+            alert(`Combining ${files.length} files into PDF... In a production app, we would use jspdf or pdf-lib here.`);
+        }
+    </script>
+</body>
+</html>

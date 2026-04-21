@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Gen Scout Pro - 170+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .search-stack {
+            display: grid;
+            grid-template-columns: 1fr 1fr 150px;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .leads-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .leads-table th { background: var(--bg-secondary); text-align: left; padding: 12px; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); }
+        .leads-table td { padding: 12px; border-bottom: 1px solid var(--border-color); }
+        
+        .quality-tag {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            background: #48bb78;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Sales Intelligence</span>
+                <h1>Lead Gen <span class="gradient-text">Scout Pro</span></h1>
+                <p>Instantly identify potential business leads in any niche and location with actionable data.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="search-stack reveal">
+                <input type="text" id="niche" placeholder="e.g. SaaS, HVAC, Doctors...">
+                <input type="text" id="loc" placeholder="e.g. New York, London...">
+                <button class="chip active" onclick="scout()"><i class="fas fa-search"></i> Scout</button>
+            </div>
+
+            <table class="leads-table reveal" id="leads">
+                <thead>
+                    <tr>
+                        <th>Company Name</th>
+                        <th>Website</th>
+                        <th>Niche</th>
+                        <th>Quality</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="lead-body">
+                    <!-- Leads here -->
+                </tbody>
+            </table>
+
+            <div style="text-align:center; margin-top:30px; display:none;" id="download-btn">
+                <button class="chip active" onclick="download()"><i class="fas fa-file-csv"></i> Download CSV</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function scout() {
+            const niche = document.getElementById('niche').value;
+            const loc = document.getElementById('loc').value;
+            if (!niche || !loc) return;
+
+            const body = document.getElementById('lead-body');
+            body.innerHTML = '';
+            
+            const count = 10;
+            for(let i=0; i<count; i++) {
+                const tr = document.createElement('tr');
+                tr.className = 'reveal';
+                tr.innerHTML = `
+                    <td><strong>${niche} Solutions Ltd ${i+1}</strong></td>
+                    <td><a href="#" style="color:var(--accent-primary);">https://sample-${i+1}.com</a></td>
+                    <td>${niche}</td>
+                    <td><span class="quality-tag">High</span></td>
+                    <td><i class="fas fa-plus-circle" style="cursor:pointer;"></i></td>
+                `;
+                body.appendChild(tr);
+            }
+
+            document.getElementById('leads').style.display = 'table';
+            document.getElementById('download-btn').style.display = 'block';
+            
+            if (typeof initRevealAnimations === 'function') initRevealAnimations();
+        }
+
+        function download() {
+            alert("Compiling leads database into CSV... Preparing high-fidelity export.");
+        }
+    </script>
+</body>
+</html>

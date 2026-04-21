@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Profit Margin Calculator - Calculate Markup and Margin Online | NestHub</title>
+    <meta name="description" content="Calculate your product's profit margin, markup, and gross profit instantly. Free e-commerce tool for entrepreneurs, retailers, and business analysts.">
+    <meta name="keywords" content="profit margin calculator, markup calculator, gross profit tool, e-commerce pricing tool, margin vs markup, profit percentage calculator, free business tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/margin-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .margin-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 600px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .input-panel { display: flex; flex-direction: column; gap: 20px; }
+        .input-box {
+            background: var(--bg-secondary); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);
+        }
+        .input-box label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; }
+        .input-field input {
+            flex: 1; background: transparent; border: none; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); outline: none;
+        }
+
+        .output-panel { display: flex; flex-direction: column; gap: 15px; }
+        .res-card {
+            background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .res-info h4 { font-size: 0.75rem; text-transform: uppercase; margin-bottom: 3px; opacity: 0.6; }
+        .res-val { font-size: 1.4rem; font-weight: 800; color: var(--text-primary); }
+        
+        .margin-badge { padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; background: var(--bg-secondary); }
+        .profit-text { color: #2ecc71; }
+        .loss-text { color: #e74c3c; }
+
+        .profit-bar-wrap { height: 8px; background: var(--bg-secondary); border-radius: 4px; margin-top: 20px; overflow: hidden; }
+        .profit-bar-fill { height: 100%; width: 0%; background: #2ecc71; transition: width 0.4s ease; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Profit Margin Calculator</h1>
+            <p>Know your numbers, grow your business. Calculate the exact margin and markup of your products to ensure every sale contributes to your bottom line.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="margin-container">
+                <div class="main-grid">
+                    <div class="input-panel">
+                        <div class="input-box">
+                            <label>Cost of Goods (COGS)</label>
+                            <div class="input-field">
+                                <i class="fas fa-tag"></i>
+                                <input type="number" id="cost" placeholder="0.00" step="0.01">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <label>Selling Price (Revenue)</label>
+                            <div class="input-field">
+                                <i class="fas fa-receipt"></i>
+                                <input type="number" id="price" placeholder="0.00" step="0.01">
+                            </div>
+                        </div>
+                        <div class="profit-bar-wrap">
+                            <div class="profit-bar-fill" id="profit-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="output-panel">
+                        <div class="res-card">
+                            <div class="res-info">
+                                <h4>GROSS PROFIT</h4>
+                                <div class="res-val" id="res-profit">$0.00</div>
+                            </div>
+                            <span class="margin-badge">MONEY IN</span>
+                        </div>
+                        <div class="res-card">
+                            <div class="res-info">
+                                <h4>GROSS MARGIN</h4>
+                                <div class="res-val" id="res-margin">0%</div>
+                            </div>
+                            <span class="margin-badge">EFFICIENCY</span>
+                        </div>
+                        <div class="res-card">
+                            <div class="res-info">
+                                <h4>MARKUP</h4>
+                                <div class="res-val" id="res-markup">0%</div>
+                            </div>
+                            <span class="margin-badge">PRICING</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Difference Between Margin and Markup</h2>
+            <p>One of the most common points of confusion in retail and e-commerce is the distinction between "Gross Margin" and "Markup." While both terms relate to the relationship between the cost of a product and its selling price, they measure different things. **Gross Margin** is the percentage of the *selling price* that is profit. **Markup** is the percentage of the *cost* that you add on top to reach the selling price. Understanding this distinction is critical for setting profitable pricing strategies; for example, a 50% markup results in only a 33.3% gross margin.</p>
+            
+            <p>The NestHub Profit Margin Calculator is a professional-grade commercial utility that brings mathematical clarity to your pricing. It allows you to instantly see the impact of your costs on your real-world profits. Whether you are launching a private label brand on Amazon or managing a neighborhood boutique, knowing these ratios is the difference between a sustainable business and one that runs out of cash. Because our tool runs **entirely in your local browser**, your proprietary product costs and profit targets remain 100% confidential and secure.</p>
+
+            <h2>Why Your Margins Matter More Than Revenue</h2>
+            <p>In high-performance business management, "Gross Profit" is the heartbeat of the organization. Focusing purely on revenue can be misleading if your margins are too thin to cover your overhead:</p>
+            
+            <ul>
+                <li><strong>Absorbing Overhead:</strong> Your gross profit needs to be large enough to pay for your marketing, rent, staff, and shipping costs.</li>
+                <li><strong>Strategic Discounting:</strong> If you know your margin is 40%, you know that a "50% Off Sale" will actually lose you money on every unit sold.</li>
+                <li><strong>Supplier Negotiation:</strong> By running "What-If" scenarios in our calculator, you can see exactly how a $1 decrease in COGS (Cost of Goods Sold) impacts your overall margin.</li>
+                <li><strong>Product Viability:</strong> If a product's markup is below industry standards for its category, it may not be worth the inventory risk or the storage space it occupies.</li>
+            </ul>
+
+            <h2>How to Use the Business Intelligence Tool</h2>
+            <p>Auditing your product pricing is a seamless process. First, enter the **Cost of Goods (COGS)**. This should include the price you paid for the item, plus any direct shipping or packaging costs. Second, enter your intended **Selling Price**. Third, observe the **Profit Outcomes**. Our engine instantly calculates the three vital metrics: Gross Profit (the dollar amount), Gross Margin (the efficiency percentage), and Markup (the pricing multiplier).</p>
+            
+            <p>Notice the **Profit Bar** at the bottom of the input panel. This provides a visual representation of how much of your selling price is "eaten" by costs versus how much remains as profit. If the cost exceeds the selling price, the values will turn red, indicating a loss. Use this feedback to adjust your strategy—either by increasing the price or sourcing cheaper materials. Because NestHub is a "Zero-Knowledge" platform, your business data is never logged or sold. It is a premium, free sanctuary for your commercial success. Build a more profitable future today with NestHub.</p>
+
+            <h2>Professional Clarity for Modern Retailers</h2>
+            <p>NestHub provides this utility as part of its "E-commerce Utilities" suite to empower entrepreneurs with the tools of financial literacy. We believe that professional-grade business math should be accessible, visual, and altamente secure. It is a premium, free utility that transforms raw numbers into strategic wisdom. Command your commerce today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is a typical healthy margin for e-commerce?</strong><br>
+                A: This varies by category, but a gross margin of 40% to 60% is often considered "Healthy" for private label brands, as it allows enough room for advertising costs and overhead.</p>
+                
+                <p><strong>Q: Why is my markup always higher than my margin?</strong><br>
+                A: Because markup is calculated based on a smaller number (the cost), while margin is calculated based on a larger number (the selling price). Mathematically, markup will always be a larger percentage than margin.</p>
+                
+                <p><strong>Q: Does this include taxes?</strong><br>
+                A: To keep results focused on product profitability, this calculator deals with "Pre-Tax" figures. You can use our "Sales Tax Calculator" to handle the final consumer price.</p>
+                
+                <p><strong>Q: What is a "Contribution Margin"?</strong><br>
+                A: That is the margin left after all *variable* costs are subtracted. This tool focuses on Gross Profit, which is the foundational step before reaching your net contribution.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/margin-calc.js"></script>
+</body>
+</html>

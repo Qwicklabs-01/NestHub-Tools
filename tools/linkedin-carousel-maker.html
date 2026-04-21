@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Carousel Maker - 145+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+        }
+
+        .editor-sidebar {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: fit-content;
+        }
+
+        .slides-viewer {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .slide-card {
+            width: 500px;
+            height: 500px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            color: #1a202c;
+            text-shadow: none;
+        }
+
+        .slide-card h2 { font-size: 2.5rem; margin-top: auto; margin-bottom: 20px; }
+        .slide-card p { font-size: 1.2rem; margin-bottom: auto; color: #4a5568; }
+
+        .slide-meta {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 0.8rem;
+            color: #cbd5e0;
+            font-weight: 800;
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: #f7fafc;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            outline: none;
+            font-family: inherit;
+        }
+
+        @media (max-width: 1000px) {
+            .tool-container { grid-template-columns: 1fr; }
+            .slide-card { width: 90vw; height: 90vw; padding: 40px; }
+        }
+
+        @media print {
+            header, footer, .editor-sidebar { display: none; }
+            .tool-container { display: block; margin: 0; padding: 0; }
+            .slide-card { 
+                width: 1080px !important; 
+                height: 1080px !important; 
+                margin: 0 !important; 
+                page-break-after: always; 
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">LinkedIn Pro</span>
+                <h1>Carousel <span class="gradient-text">Maker</span></h1>
+                <p>Design multi-page document posts for LinkedIn. Export as high-quality PDF slides.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <aside class="editor-sidebar reveal">
+                <h3>Global Styles</h3>
+                <div>
+                    <label style="font-size:0.7rem; font-weight:700; margin-bottom:5px; display:block;">ACCENT COLOR</label>
+                    <input type="color" id="accent-color" value="#0a66c2" oninput="updateStyles()">
+                </div>
+                
+                <h3 style="margin-top:20px;">Current Slide</h3>
+                <input type="text" id="slide-title" placeholder="Headline" oninput="updateSlide()">
+                <textarea id="slide-text" placeholder="Sub-text..." oninput="updateSlide()" rows="4"></textarea>
+                
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <button class="chip active" onclick="addSlide()"><i class="fas fa-plus"></i> Add</button>
+                    <button class="chip" onclick="removeSlide()"><i class="fas fa-trash"></i> Delete</button>
+                </div>
+                
+                <button class="chip active" style="margin-top:20px;" onclick="window.print()"><i class="fas fa-file-pdf"></i> Download PDF</button>
+            </aside>
+
+            <div class="slides-viewer" id="slides-container">
+                <!-- Slides will be added here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let slides = [
+            { title: "5 Tips for Growth", text: "Swipe to learn how to scale your brand mission." },
+            { title: "Define Your Goal", text: "Start with a clear objective. What do you want to achieve?" }
+        ];
+        let activeIndex = 0;
+
+        function render() {
+            const container = document.getElementById('slides-container');
+            container.innerHTML = '';
+            
+            slides.forEach((slide, idx) => {
+                const card = document.createElement('div');
+                card.className = 'slide-card reveal';
+                card.style.borderTop = `8px solid ${document.getElementById('accent-color').value}`;
+                card.onclick = () => { activeIndex = idx; syncInputs(); };
+                
+                card.innerHTML = `
+                    <h2>${slide.title}</h2>
+                    <p>${slide.text}</p>
+                    <div class="slide-meta">YOURBRAND.COM</div>
+                    <div class="slide-counter">${idx + 1} / ${slides.length}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function syncInputs() {
+            const slide = slides[activeIndex];
+            document.getElementById('slide-title').value = slide.title;
+            document.getElementById('slide-text').value = slide.text;
+        }
+
+        function updateSlide() {
+            slides[activeIndex].title = document.getElementById('slide-title').value;
+            slides[activeIndex].text = document.getElementById('slide-text').value;
+            render();
+        }
+
+        function updateStyles() {
+            render();
+        }
+
+        function addSlide() {
+            slides.push({ title: "New Slide", text: "Click to edit this slide content." });
+            activeIndex = slides.length - 1;
+            syncInputs();
+            render();
+        }
+
+        function removeSlide() {
+            if (slides.length > 1) {
+                slides.splice(activeIndex, 1);
+                activeIndex = Math.max(0, activeIndex - 1);
+                syncInputs();
+                render();
+            }
+        }
+
+        syncInputs();
+        render();
+    </script>
+</body>
+</html>

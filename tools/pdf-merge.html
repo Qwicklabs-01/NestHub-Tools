@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>PDF Merger - Combine Multiple PDF Files Online | NestHub</title>
+    <meta name="description" content="Combine several PDF documents into one single file. Reorder pages and merge PDFs securely in your browser. 100% private, no file uploads to servers.">
+    <meta name="keywords" content="pdf merger online, combine pdf files, join pdf, free pdf tool, private pdf merger, merge documents, pdf-lib tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/pdf-merge.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .merge-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .upload-zone {
+            border: 2px dashed var(--accent-primary);
+            border-radius: 12px;
+            padding: 50px;
+            text-align: center;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 30px;
+        }
+        .upload-zone:hover { background: #3498db11; }
+        .upload-zone i { font-size: 3rem; color: var(--accent-primary); margin-bottom: 15px; }
+        .upload-zone h3 { margin-bottom: 10px; }
+        
+        .file-list { margin-bottom: 30px; }
+        .file-item {
+            background: var(--bg-secondary); padding: 15px 20px; border-radius: 8px; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+        }
+        .file-info { display: flex; align-items: center; gap: 15px; font-weight: 700; font-size: 0.9rem; }
+        .file-actions { display: flex; gap: 15px; align-items: center; }
+        .btn-move { color: var(--text-secondary); cursor: pointer; opacity: 0.5; }
+        .btn-move:hover { opacity: 1; }
+        .btn-remove { color: #e74c3c; cursor: pointer; }
+
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); color: white; display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 1000;
+        }
+        .spinner { width: 50px; height: 50px; border: 5px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s infinite linear; margin-bottom: 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Advanced PDF Merger</h1>
+            <p>Combine your documents with surgical precision. Merge multiple PDF files into a single, high-fidelity document directly in your browser. No uploads, no servers, 100% private.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="merge-container">
+                <div class="upload-zone" id="drop-zone">
+                    <i class="fas fa-file-pdf"></i>
+                    <h3>Select multiple PDF files</h3>
+                    <p>Click to browse or drag and drop files here</p>
+                    <input type="file" id="file-input" multiple accept="application/pdf" style="display:none;">
+                </div>
+
+                <div class="file-list" id="file-list">
+                    <!-- Files injected here -->
+                </div>
+
+                <div style="text-align:center;">
+                    <button class="btn-wiz primary" id="btn-merge" style="padding:15px 40px; background:var(--accent-primary); color:white; border:none; border-radius:30px; cursor:pointer; font-weight:800; font-size:1.1rem; opacity:0.5; pointer-events:none;">MERGE AND DOWNLOAD</button>
+                    <p style="font-size:0.75rem; margin-top:15px; opacity:0.5;">
+                        <i class="fas fa-lock"></i> All processing happens locally. Your files never leave your device.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="loading-overlay" id="loading">
+            <div class="spinner"></div>
+            <h3>Merging your documents...</h3>
+            <p>This stays in your browser.</p>
+        </div>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Importance of PDF Consolidation</h2>
+            <p>In the modern digital workplace, information is often fragmented across multiple documents. You might have a project proposal in one file, a budget spreadsheet in another, and a set of architectural renderings in a third. Sharing these as separate attachments is not only unprofessional but also increases the cognitive load for your recipient. Consolidating these into a single, cohesive PDF document is a hallmark of professional communication. It ensures that your narrative remains intact, your page numbering is consistent, and your audience can consume all the information in one continuous flow.</p>
+            
+            <p>The NestHub Advanced PDF Merger is a professional-grade document utility designed for high-stakes business and academic environments. It utilizes the powerful **pdf-lib** engine to perform complex document assembly directly within your web browser. Because our tool runs **entirely in your local browser environment**, your confidential contracts, medical records, and legal briefs remain 100% private. No data is ever uploaded to a server, providing a secure sanctuary for your proprietary documentation.</p>
+
+            <h2>Desktop-Grade Performance in the Browser</h2>
+            <p>To use this merger like a professional document controller, you should understand the "Client-Side" advantage. Unlike traditional online PDF tools that require you to upload your files to their servers (potentially exposing sensitive data), NestHub reads the binary data of your PDFs locally. Our engine then creates a new, empty PDF container and systematically copies the pages from your source files into the new structure. This process is nearly instantaneous for standard documents and maintains the highest fidelity for images, fonts, and hyperlinks.</p>
+            
+            <ul>
+                <li><strong>Reorderable Control:</strong> Use our list actions to shift files up or down, ensuring that your table of contents matches the actual document flow.</li>
+                <li><strong>High Fidelity:</strong> Our engine preserves vector graphics and high-resolution images, ensuring the merged output is ready for professional printing.</li>
+                <li><strong>Privacy First:</strong> By eliminating the server-side upload step, we eliminate the primary security risk associated with online document tools.</li>
+                <li><strong>Zero Installation:</strong> Get professional-grade PDF software capabilities without needing to install enterprise-level suites like Adobe Acrobat.</li>
+            </ul>
+
+            <h2>How to Merge Your Documents</h2>
+            <p>Combining your files is a seamless process. First, click the **Upload Zone** or drag-and-drop multiple PDF files into the highlighted area. Second, observe the **File List**. Here, you can see the name and size of each document you've added. Third, use the **Up and Down Arrows** to change the sequence of the files. The file at the top of the list will be the first section of your new document. Fourth, click **MERGE AND DOWNLOAD**. Our engine will initiate the binary assembly, and your browser will automatically prompt you to save the new, consolidated file.</p>
+            
+            <p>Notice the **Loading Overlay**. During the merge process, your browser may take a few seconds to process large files. Do not close the tab until the download begins. Because NestHub is a "Zero-Knowledge" platform, your document contents are never indexed, tracked, or cached. It is a premium, free utility that transforms document chaos into professional order. Streamline your workflow today with NestHub.</p>
+
+            <h2>Empowering Your Professional Toolkit</h2>
+            <p>NestHub provides this utility as part of its "Advanced PDF Power Suite" to help the global community manage their documentation with confidence. We believe that professional document tools should be fast, visual, and highly secure. It is a premium, free utility that simplifies the consolidation of Every single page in your portfolio. Unified your vision today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is there a file size limit?</strong><br>
+                A: Most modern browsers can handle merges up to 200MB. If you are merging exceptionally large files (e.g., 500MB+), you may experience a browser slow-down depending on your computer's RAM.</p>
+                
+                <p><strong>Q: Can I merge password-protected files?</strong><br>
+                A: To maintain client-side security, you must first remove the password from a protected file before it can be merged. Our suite includes a password tool to help with this.</p>
+                
+                <p><strong>Q: Will it merge different page sizes?</strong><br>
+                A: Yes. The tool preserves the original page dimensions of each file. For example, you can merge an A4 document with a US Letter document, and each page will retain its correct sizing in the output.</p>
+                
+                <p><strong>Q: can I use this on mobile?</strong><br>
+                A: Yes. The tool is fully responsive. However, document management (dragging and dropping files) is typically easier on a desktop or tablet interface.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Dependency: pdf-lib -->
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/pdf-merge.js"></script>
+</body>
+</html>

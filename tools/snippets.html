@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Code Snippet Manager - Private Developer Library Online | NestHub</title>
+    <meta name="description" content="Organize and store your reusable code snippets with our free online manager. Private, browser-persistent library for JS, CSS, SQL, and HTML. Search and copy instantly.">
+    <meta name="keywords" content="code snippet manager, developer library online, persistent code storage, reusable code blocks, js snippet tool, css scratchpad, free developer tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/snippets.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .snippet-app {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            height: 750px;
+            max-width: 1300px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        @media (max-width: 800px) { .snippet-app { grid-template-columns: 1fr; height: auto; } }
+
+        .snippet-sidebar { background: var(--bg-secondary); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        
+        #search-snippets {
+            padding: 8px 12px; margin: 10px 20px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-size: 0.8rem;
+        }
+
+        .snippet-list { flex: 1; overflow-y: auto; list-style: none; padding: 0; }
+        .snippet-item {
+            padding: 15px 20px; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: all 0.2s;
+        }
+        .snippet-item:hover { background: var(--bg-card); }
+        .snippet-item.active { background: #3498db15; border-left: 4px solid var(--accent-primary); }
+        .snippet-item .lang-badge { font-size: 0.6rem; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: var(--border-color); color: var(--text-secondary); margin-bottom: 5px; display: inline-block; }
+        .snippet-item h4 { font-size: 0.9rem; margin: 0; color: var(--text-primary); }
+
+        .snippet-editor { display: flex; flex-direction: column; background: var(--bg-card); }
+        .editor-header { padding: 15px 25px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+        
+        #snippet-title { border: none; background: transparent; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); width: 60%; outline: none; }
+        #snippet-lang { padding: 5px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.75rem; }
+
+        .editor-body { flex: 1; display: flex; flex-direction: column; position: relative; }
+        #code-input {
+            width: 100%; height: 100%; padding: 25px; border: none;
+            background: #1e1e1e; color: #d4d4d4; font-family: 'Fira Code', monospace;
+            font-size: 0.9rem; line-height: 1.5; resize: none; outline: none;
+        }
+        
+        .btn-copy-code {
+            position: absolute; right: 20px; top: 20px; background: rgba(255,255,255,0.1); color: #fff; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Code Snippet Manager</h1>
+            <p>Your private repository of reusable logic. Store, search, and copy your most important code blocks for your professional development workflow.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="snippet-app">
+                <aside class="snippet-sidebar">
+                    <div class="sidebar-header">
+                        <span style="font-weight:800; font-size:0.75rem; letter-spacing:1px; opacity:0.6;">SNIPPETS</span>
+                        <button id="btn-add-snip" style="background:var(--accent-primary); color:white; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer;"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <input type="text" id="search-snippets" placeholder="Filter by title...">
+                    <ul class="snippet-list" id="snippet-list">
+                        <!-- Items injected here -->
+                    </ul>
+                </aside>
+
+                <div class="snippet-editor" id="editor-view" style="display:none;">
+                    <div class="editor-header">
+                        <input type="text" id="snippet-title" placeholder="Snippet Title...">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <select id="snippet-lang">
+                                <option value="javascript">JavaScript</option>
+                                <option value="html">HTML</option>
+                                <option value="css">CSS</option>
+                                <option value="sql">SQL</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <button id="btn-del-snip" style="background:none; border:none; color:#e74c3c; cursor:pointer;"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <button class="btn-copy-code" id="btn-copy">COPY CODE</button>
+                        <textarea id="code-input" spellcheck="false" placeholder="// Paste your code here..."></textarea>
+                    </div>
+                </div>
+
+                <div id="empty-state" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0.3;">
+                    <i class="fas fa-code fa-5x"></i>
+                    <p style="margin-top:20px;">Select a snippet or create a new one to begin.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Power of Reusable Code Snippets</h2>
+            <p>In mid-to-senior level software development, "Productivity" is less about typing speed and more about "Knowledge Retrieval." Every professional has a library of "Magic Code"—that specific regex for email validation, the perfectly structured Nginx config, or the complex SQL join that took three hours to perfect. A **Code Snippet Manager** allows you to capture these hard-won insights and retrieve them instantly, turning a three-hour debugging session into a three-second copy-paste operation.</p>
+            
+            <p>The NestHub Code Snippet Manager is a professional-grade repository utility designed for the high-octane engineering workflow. Built with an "Identity-First" privacy model, it utilizes your **browser's localStorage** to keep your snippets strictly on your device. Whether it is proprietary business logic or a personal helper function, your data remains 100% secure, private, and offline-ready. It is a premium, free sanctuary for your technical excellence.</p>
+
+            <h2>Why Every Developer Needs a Snippet Library</h2>
+            <p>Managing your technical knowledge strategically offers several professional advantages:</p>
+            
+            <ul>
+                <li><strong>Reduced Cognitive Load:</strong> You shouldn't have to relearn how to implement a debounced scroll listener every time you start a new project. By storing it, you free up your brain for new architectural challenges.</li>
+                <li><strong>Consistency Across Projects:</strong> By reusing the same snippets, you ensure that your code follow the same patterns and high standards in every repository you touch.</li>
+                <li><strong>Rapid Prototyping:</strong> Building an "MVP" (Minimum Viable Product) becomes significantly faster when you can assemble it using your library of pre-verified building blocks (auth-hooks, grid helpers, etc.).</li>
+                <li><strong>Zero-Cloud Dependency:</strong> Unlike cloud-based snippet managers that might go down or require subscriptions, NestHub is always available in your browser, even when your internet connection isn't.</li>
+            </ul>
+
+            <h2>How to Organize Your Technical Repository</h2>
+            <p>Building your library is a seamless process. First, click the **Plus (+)** button to create a new record. Second, give your snippet a clear, searchable **Title** (e.g., "Responsive CSS Grid Wrapper"). Third, select the **Language** category. This adds a visual badge to your list, allowing you to quickly scan through your repository. Fourth, paste your code into the **Editor Body**. Our editor uses a "Dark Mode" technical theme (Fira Code) designed to provide high-fidelity visual comfort for long documentation sessions.</p>
+            
+            <p>Your work is **Auto-Saved** instantly to your hard drive. When you are ready to use a snippet, simply select it from the sidebar and click the **Copy Code** button. For best results, we recommend spending 5 minutes at the end of every week "Curating" your snippets—refining the logic, adding helpful comments, and tagging them clearly. This habit turns a simple tool into a powerful "Second Brain" that scales with your professional expertise. Build your legacy today with NestHub.</p>
+
+            <h2>Your Private Dev Suite, Reimagined</h2>
+            <p>NestHub provides this utility as part of its "Unit Testing & QA" suite to help the global developer community master their workflow. We believe that professional knowledge should be sovereign, fast, and accessible. It is a premium, free utility that transforms the way you approach your daily tasks. Secure your expertise today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: can I store API keys in snippets?</strong><br>
+                A: While the tool is local and private, we strongly advise against storing "Plain-Text Credentials" anywhere. Use environment variables in your local IDE instead.</p>
+                
+                <p><strong>Q: Does this support syntax highlighting?</strong><br>
+                A: To maintain maximum speed and minimum weight, our editor uses a clean, colored theme. For advanced visual highlighting, we suggest our "JS Sandbox" or external code viewers.</p>
+                
+                <p><strong>Q: What is the storage limit?</strong><br>
+                A: You can store thousands of text snippets before hitting browser limits. Most developers find the space more than sufficient for several years of career-spanning notes.</p>
+                
+                <p><strong>Q: How do I backup my snippet library?</strong><br>
+                A: For long-term safety, we recommend our "Export to JSON" feature (coming soon) or manually copying critical logic into a Git repository.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/snippets.js"></script>
+</body>
+</html>

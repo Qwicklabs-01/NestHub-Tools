@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Video Thumbnail Extractor - Free Online Frame Capture Tool | NestHub</title>
+    <meta name="description" content="Extract high-quality thumbnails from any video file for free online. Scrub through your videos and capture the perfect frame as a PNG or JPG image instantly. No upload required.">
+    <meta name="keywords" content="video thumbnail extractor, extract frame from video online, video to image converter, youtube thumbnail maker, capture video frame, free media tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/video-thumbnail.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .video-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 30px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .video-preview-area {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--border-color);
+        }
+        video { 
+            max-width: 100%; 
+            max-height: 500px; 
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .scrubber-wrap {
+            width: 100%;
+            margin-top: 20px;
+            padding: 0 20px;
+            display: none;
+        }
+        .scrubber-wrap input { width: 100%; cursor: pointer; }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .capture-preview {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+        #thumbnail-preview { max-width: 100%; border-radius: 4px; display: none; }
+        
+        .btn-capture {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-download {
+            width: 100%;
+            padding: 12px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Video Thumbnail Extractor</h1>
+            <p>Capture high-quality images from any video frame. The fastest way to create YouTube thumbnails and social previews.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="video-card">
+                <div class="main-layout">
+                    <div class="video-preview-area" id="drop-zone">
+                        <input type="file" id="video-input" accept="video/*" style="display:none;">
+                        <div id="upload-msg" style="text-align:center; cursor:pointer;">
+                            <i class="fas fa-video fa-3x" style="opacity:0.2; margin-bottom:15px; display:block;"></i>
+                            <h3>Upload Video File</h3>
+                            <p>MP4, WebM, or MOV supported</p>
+                        </div>
+                        <video id="main-video" controls></video>
+                        <div class="scrubber-wrap" id="scrubber-wrap">
+                            <label style="font-size:0.8rem; margin-bottom:8px; display:block;">Scrub to select frame:</label>
+                            <input type="range" id="video-scrubber" min="0" max="100" value="0" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="sidebar">
+                        <button id="btn-capture" class="btn-capture" style="display:none;">Capture Current Frame</button>
+                        
+                        <div class="capture-preview">
+                            <h4 style="margin-bottom:10px; font-size:0.9rem;">Preview</h4>
+                            <div id="no-preview" style="padding:40px; opacity:0.3; font-size:0.8rem;">No frame captured</div>
+                            <img id="thumbnail-preview">
+                            <button id="btn-download" class="btn-download">Save Frame (PNG)</button>
+                        </div>
+
+                        <div class="ad-slot" style="height:200px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; border:1px solid #eee; font-size:0.7rem; color:#999;">
+                            SIDEBAR AD (300x250)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Video Thumbnail Extractor?</h2>
+            <p>A Video Thumbnail Extractor is a specialized media utility designed to capture a single, high-resolution static frame from a moving video file and save it as an image format like PNG or JPG. This process, often called "frame grabbing," is essential for digital content creators who need to generate YouTube thumbnails, social media previews, or documentation screenshots from their video footage. Instead of relying on blurry screenshots or complicated video editing software, a dedicated extractor provides pixel-perfect accuracy.</p>
+            
+            <p>The NestHub Video Thumbnail Extractor is a professional-grade, browser-native application. Built with high-performance JavaScript, it processes your video files locally on your machine. This ensures that your large video assets are **never uploaded to a server**, saving you bandwidth and providing unmatched privacy for your proprietary media content.</p>
+
+            <h2>Key Features of Our Media Hub</h2>
+            <p>We've combined technical precision with user-friendly controls to create the ultimate frame-capture workflow for modern creators.</p>
+            
+            <ul>
+                <li><strong>Precision Scrubbing:</strong> Use our integrated slider to navigate through your video frame-by-frame, ensuring you capture the exact perfect moment.</li>
+                <li><strong>High-Fidelity Rendering:</strong> We capture the frame at the video's original resolution. If your video is 4K, your thumbnail will be 4K.</li>
+                <li><strong>No Server Uploads:</strong> Since we use the browser's native video engine, your multi-gigabyte files are analyzed locally. This is faster and more secure than any cloud-based service.</li>
+                <li><strong>Wide Format Support:</strong> Compatible with all major web-compatible video containers, including MP4, WebM, and MOV (depending on browser support).</li>
+                <li><strong>Instant Previews:</strong> See your captured frame immediately and refine your selection in seconds.</li>
+                <li><strong>Professional SEO Metadata:</strong> Our tool is designed to work with your SEO workflow, helping you create the visual assets needed for Schema.org "thumbnailUrl" requirements.</li>
+            </ul>
+
+            <h2>How to Capture a Video Frame</h2>
+            <p>The process is seamless and fast. First, drag your video file into the workspace or click to browse your computer. Once the video loads, it will appear in our custom player. Second, use the **Scrubber Slider** below the video to find the specific scene you want to capture. You can also use the video's native play/pause controls to reach the desired point.</p>
+            
+            <p>Third, click the "Capture Current Frame" button. A high-resolution snapshot will instantly appear in the sidebar preview area. Finally, click "Save Frame" to download the image to your computer. For the best YouTube thumbnails, we recommend selecting high-action frames with clear focus and vibrant colors. Our tool ensures those details are preserved in the final PNG export.</p>
+
+            <h2>Privacy and Technical Considerations</h2>
+            <p>NestHub prioritizes your data sovereignty. Because this tool utilizes the HTML5 `<video>` and `<canvas>` APIs, the "magic" happens entirely within your browser's secure sandbox. This makes it safe for use in corporate environments where uploading sensitive footage to third-party websites is strictly prohibited. Furthermore, we do not log your filenames or metadata. Your creative pipeline is entirely yours, from frame selection to the final export.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Why won't my video load?</strong><br>
+                A: Most modern browsers support MP4 and WebM. If your video uses a rare professional codec (like ProRes) or an older container (like AVI), you may need to convert it to MP4 first using our batch converter.</p>
+                
+                <p><strong>Q: Can I capture 4K thumbnails?</strong><br>
+                A: Yes. The tool captures whatever resolution the video file provides. If your source is 4K UHD, your output image will match those dimensions exactly.</p>
+                
+                <p><strong>Q: Is there a video length limit?</strong><br>
+                A: No. Since the file isn't being uploaded, you can scrub through a 3-hour movie just as easily as a 30-second clip.</p>
+                
+                <p><strong>Q: Does this tool work on mobile?</strong><br>
+                A: Yes! You can capture frames from your smartphone's camera roll directly in the mobile browser, making it perfect for quick social media updates on the go.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/video-thumbnail.js"></script>
+</body>
+</html>

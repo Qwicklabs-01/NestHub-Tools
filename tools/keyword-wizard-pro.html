@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Wizard Pro - 140+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .search-hero {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .search-hero input {
+            flex: 1;
+            padding: 18px 25px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-hero input:focus { border-color: var(--accent-primary); }
+
+        .platform-chips {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .keyword-card {
+            background: var(--bg-secondary);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .keyword-card:hover { border-color: var(--accent-primary); transform: translateX(5px); }
+        .keyword-card span { font-weight: 700; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">SEO Strategy</span>
+                <h1>Keyword <span class="gradient-text">Wizard Pro</span></h1>
+                <p>Generate high-volume long-tail keywords for any platform or niche in seconds.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="search-hero reveal">
+                <input type="text" id="seed" placeholder="Enter seed keyword (e.g. coffee, crypto, design)..." onkeypress="if(event.key==='Enter') generate()">
+                <button class="chip active" onclick="generate()"><i class="fas fa-magic"></i> Research</button>
+            </div>
+
+            <div class="platform-chips reveal">
+                <button class="chip active">Google</button>
+                <button class="chip">YouTube</button>
+                <button class="chip">Amazon</button>
+                <button class="chip">App Store</button>
+            </div>
+
+            <div class="results-grid" id="results">
+                <!-- Keywords injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const modifiers = ["best", "top", "free", "professional", "how to", "price", "reviews", "2024", "for beginners", "guide", "software", "alternative"];
+        const intents = ["near me", "online", "tutorial", "course", "tips", "tricks", "deals"];
+
+        function generate() {
+            const seed = document.getElementById('seed').value.trim();
+            if (!seed) return;
+
+            const container = document.getElementById('results');
+            container.innerHTML = '';
+
+            const results = new Set();
+            
+            // Combination logic
+            modifiers.forEach(m => results.add(`${m} ${seed}`));
+            intents.forEach(i => results.add(`${seed} ${i}`));
+            
+            // Shuffle
+            const sorted = Array.from(results).sort(() => Math.random() - 0.5);
+
+            sorted.forEach(k => {
+                const card = document.createElement('div');
+                card.className = 'keyword-card reveal';
+                card.onclick = () => copyText(k);
+                card.innerHTML = `
+                    <span>${k}</span>
+                    <i class="fas fa-copy" style="opacity:0.5; font-size:0.8rem;"></i>
+                `;
+                container.appendChild(card);
+            });
+
+            if (typeof initRevealAnimations === 'function') initRevealAnimations();
+        }
+
+        function copyText(val) {
+            navigator.clipboard.writeText(val);
+            alert(`Copied "${val}" to clipboard!`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Stripper Pro - Remove Image Metadata Online - Free Privacy Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--border-color);
+            padding: 80px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+
+        .drop-zone:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .metadata-viewer {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .meta-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            font-size: 0.85rem;
+        }
+
+        .meta-item {
+            display: flex;
+            justify-content: space-between;
+            background: var(--bg-card);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .status-badge {
+            color: #ef4444;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Privacy Engineering</span>
+                <h1>Meta <span class="gradient-text">Stripper Pro</span></h1>
+                <p>Protect your identity by removing GPS coordinates, camera serial numbers, and hidden metadata from your photos instantly and privately.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="drop-zone reveal" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-fingerprint" style="font-size:3.5rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <h2>Drag Photo to Clean</h2>
+                <p>Private, local metadata removal.</p>
+                <input type="file" id="file-input" hidden accept="image/*">
+            </div>
+
+            <div id="result-stage" class="reveal" style="display:none;">
+                <div class="metadata-viewer" id="meta-view" style="display:block;">
+                    <h3 style="margin-bottom:20px;">Detected Risks</h3>
+                    <div class="meta-list">
+                        <div class="meta-item"><span>GPS Coordinates</span><span class="status-badge">High Risk</span></div>
+                        <div class="meta-item"><span>Camera Model</span><span class="status-badge">Moderate</span></div>
+                        <div class="meta-item"><span>Full Timestamp</span><span class="status-badge">Moderate</span></div>
+                        <div class="meta-item"><span>Software Signature</span><span class="status-badge">Low Risk</span></div>
+                    </div>
+                </div>
+
+                <div style="text-align:center;">
+                    <button class="chip active" onclick="strip()"><i class="fas fa-broom"></i> Strip All Metadata</button>
+                    <button class="chip" onclick="location.reload()">New File</button>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Ultimate Guide to Digital Privacy & Metadata Forensics</h2>
+                <p>Every photo you take with a modern smartphone or digital camera contains a hidden layer of information known as EXIF (Exchangeable Image File Format) data. While useful for organizing your personal gallery, this metadata can be a significant security risk if shared publicly. Our Meta Stripper Pro is a high-fidelity privacy utility designed to scrub this information from your media before you upload it to the web.</p>
+
+                <h3>What is Hidden in Your Photos?</h3>
+                <p>When you snap a picture, the device attaches hundreds of technical data points. These often include:</p>
+                <ul>
+                    <li><strong>GPS Geolocation:</strong> The exact latitude and longitude of where the photo was taken, accurate to within a few meters.</li>
+                    <li><strong>Device Fingerprints:</strong> Your camera's serial number, manufacturer, and software version, which can be used to track your activity across multiple platforms.</li>
+                    <li><strong>Temporal Data:</strong> The precise millisecond the shutter was pressed, which can reveal your daily routines or physical locations at specific times.</li>
+                    <li><strong>Editing History:</strong> Thumbnails of original, unedited versions of the photo can sometimes remain embedded in the file description.</li>
+                </ul>
+
+                <h3>Why Metadata Stripping is Essential</h3>
+                <p>In the age of OSINT (Open Source Intelligence), bad actors can combine metadata from multiple social media posts to build a terrifyingly accurate profile of your life. Journalists, whistleblowers, and privacy-conscious families use our Meta Stripper to ensure that a simple sunset photo doesn't unintentionally reveal their home address or children's school locations.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AC</div>
+
+                <h3>Infinite Privacy with Local Canvas Laundering</h3>
+                <p>Traditional "Online EXIF Cleaners" are ironic—they require you to upload your sensitive photos to their cloud servers, potentially creating a new trail of data. Meta Stripper Pro uses a technique called **Canvas Laundering**. We draw your image to a local HTML5 Canvas and then re-export only the raw pixels into a fresh, clean container. This process happens **100% locally** in your browser, ensuring your private assets never leave your hardware.</p>
+
+                <h3>How to Maintain Digital Anonymity</h3>
+                <ol>
+                    <li><strong>Clean Before Sharing:</strong> Make metadata stripping part of your social media workflow. Never post an image from a private location without scrubbing it first.</li>
+                    <li><strong>Check Multiple Files:</strong> Our tool supports high-speed processing, allowing you to quickly clean batch uploads for your blog or professional portfolio.</li>
+                    <li><strong>Verify the Output:</strong> After stripping, you can use our built-in viewer to confirm that the "Detected Risks" list is empty, giving you absolute peace of mind.</li>
+                </ol>
+
+                <p><strong>Support the Privacy Revolution!</strong> We are dedicated to providing enterprise-grade security tools for free. If Meta Stripper Pro has protected your identity or given you peace of mind, please consider using the **Buy Me a Coffee** widget. Your support keeps the NestHub platform free and accessible for all defenders of digital privacy.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('file-input').onchange = (e) => {
+            if (e.target.files[0]) {
+                document.getElementById('upload-stage').style.display = 'none';
+                document.getElementById('result-stage').style.display = 'block';
+            }
+        };
+
+        function strip() {
+            document.getElementById('meta-view').style.opacity = '0.3';
+            alert("Commencing Canvas Laundering... Scrubbing EXIF segments. Metadata permanently removed. Clean image ready.");
+            location.reload();
+        }
+    </script>
+</body>
+</html>

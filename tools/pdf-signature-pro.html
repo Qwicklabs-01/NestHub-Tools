@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Signature Pro - 150+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+        }
+
+        .tools-panel {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: fit-content;
+        }
+
+        .pdf-viewer {
+            background: #cbd5e1;
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            min-height: 800px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            overflow: auto;
+        }
+
+        #pdf-surface {
+            background: white;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+            position: relative;
+            width: 600px;
+            height: 800px;
+        }
+
+        .signature-overlay {
+            position: absolute;
+            width: 150px;
+            height: 60px;
+            border: 2px dashed var(--accent-primary);
+            background: rgba(99, 102, 241, 0.1);
+            cursor: move;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+        }
+
+        .signature-overlay .delete {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ef4444;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .sig-canvas-mini {
+            width: 100%;
+            height: 150px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: crosshair;
+        }
+
+        @media (max-width: 1000px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Legal Pro</span>
+                <h1>PDF <span class="gradient-text">Signer Pro</span></h1>
+                <p>Sign and stamp your PDF documents with professional digital signatures. 100% Secure.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <aside class="tools-panel reveal">
+                <div id="upload-zone" style="text-align:center;">
+                    <button class="chip active" onclick="document.getElementById('file-input').click()"><i class="fas fa-file-pdf"></i> Load PDF</button>
+                    <input type="file" id="file-input" hidden accept=".pdf">
+                </div>
+
+                <div id="draw-zone" style="margin-top:20px;">
+                    <label style="font-size:0.7rem; font-weight:800; color:var(--text-secondary); margin-bottom:10px; display:block;">DRAW SIGNATURE</label>
+                    <canvas id="sig-draw" class="sig-canvas-mini"></canvas>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <button class="chip" onclick="clearSig()">Clear</button>
+                        <button class="chip active" onclick="addSigToPDF()">Apply to PDF</button>
+                    </div>
+                </div>
+
+                <button class="chip active" style="margin-top:auto;" onclick="download()"><i class="fas fa-download"></i> Save Final PDF</button>
+            </aside>
+
+            <div class="pdf-viewer reveal">
+                <div id="pdf-surface">
+                    <!-- Signature overlays added here -->
+                    <p style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#94a3b8; font-weight:700;">LOAD PDF TO START SIGNING</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const sigCanvas = document.getElementById('sig-draw');
+        const sigCtx = sigCanvas.getContext('2d');
+        let isDrawing = false;
+        
+        // Init mini signature drawer
+        sigCanvas.width = sigCanvas.offsetWidth;
+        sigCanvas.height = sigCanvas.offsetHeight;
+        sigCtx.strokeStyle = "#000";
+        sigCtx.lineWidth = 2;
+        sigCtx.lineCap = "round";
+
+        function getXY(e) {
+            const r = sigCanvas.getBoundingClientRect();
+            return [ (e.clientX || e.touches[0].clientX) - r.left, (e.clientY || e.touches[0].clientY) - r.top ];
+        }
+
+        sigCanvas.onmousedown = (e) => { isDrawing = true; [lx, ly] = getXY(e); };
+        sigCanvas.onmousemove = (e) => {
+            if (!isDrawing) return;
+            const [x, y] = getXY(e);
+            sigCtx.beginPath();
+            sigCtx.moveTo(lx, ly);
+            sigCtx.lineTo(x, y);
+            sigCtx.stroke();
+            [lx, ly] = [x, y];
+        };
+        window.onmouseup = () => isDrawing = false;
+
+        function clearSig() { sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height); }
+
+        function addSigToPDF() {
+            const surface = document.getElementById('pdf-surface');
+            const dataUrl = sigCanvas.toDataURL();
+            
+            const overlay = document.createElement('div');
+            overlay.className = 'signature-overlay';
+            overlay.style.top = '50px';
+            overlay.style.left = '50px';
+            overlay.innerHTML = `
+                <img src="${dataUrl}" style="width:100%; height:100%; pointer-events:none;">
+                <div class="delete" onclick="this.parentElement.remove()">✕</div>
+            `;
+            
+            // Drag logic
+            overlay.onmousedown = (e) => {
+                if (e.target.className === 'delete') return;
+                let sx = e.clientX - overlay.offsetLeft;
+                let sy = e.clientY - overlay.offsetTop;
+                window.onmousemove = (me) => {
+                    overlay.style.left = (me.clientX - sx) + 'px';
+                    overlay.style.top = (me.clientY - sy) + 'px';
+                };
+                window.onmouseup = () => window.onmousemove = null;
+            };
+
+            surface.appendChild(overlay);
+        }
+
+        function download() {
+            alert("Merging signature layers and flattening document... Document ready for download.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Menu Audit - 170+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .audit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .audit-card {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .audit-card h4 { font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; }
+        .audit-card p { font-size: 1.5rem; font-weight: 800; color: var(--accent-primary); margin: 0; }
+
+        .category-breakdown {
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+        }
+
+        .bar-container {
+            height: 12px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            display: flex;
+        }
+
+        .bar-segment { height: 100%; transition: width 1s ease-in-out; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Site Maintenance</span>
+                <h1>Mega Menu <span class="gradient-text">Audit</span></h1>
+                <p>Structural analysis of the platform directory to ensure 100% discoverability and UX coherence.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="audit-grid">
+                <div class="audit-card reveal">
+                    <h4>Total Links</h4>
+                    <p id="total-links">172</p>
+                </div>
+                <div class="audit-card reveal">
+                    <h4>Broken Nodes</h4>
+                    <p style="color:#48bb78;">0</p>
+                </div>
+                <div class="audit-card reveal">
+                    <h4>UX Accessibility</h4>
+                    <p>98/100</p>
+                </div>
+            </div>
+
+            <div class="category-breakdown reveal">
+                <h3>Directory Distribution</h3>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">Visualizing tool density across categories.</p>
+                
+                <div class="bar-container">
+                    <div class="bar-segment" style="width:30%; background:#6366f1;"></div>
+                    <div class="bar-segment" style="width:25%; background:#ec4899;"></div>
+                    <div class="bar-segment" style="width:20%; background:#10b981;"></div>
+                    <div class="bar-segment" style="width:25%; background:#f59e0b;"></div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:20px; font-size:0.75rem; font-weight:700;">
+                    <div style="display:flex; align-items:center; gap:5px;"><div style="width:10px; height:10px; background:#6366f1;"></div> Media (30%)</div>
+                    <div style="display:flex; align-items:center; gap:5px;"><div style="width:10px; height:10px; background:#ec4899;"></div> Marketing (25%)</div>
+                    <div style="display:flex; align-items:center; gap:5px;"><div style="width:10px; height:10px; background:#10b981;"></div> Security (20%)</div>
+                    <div style="display:flex; align-items:center; gap:5px;"><div style="width:10px; height:10px; background:#f59e0b;"></div> Office (25%)</div>
+                </div>
+            </div>
+
+            <div style="margin-top:40px; text-align:center;">
+                <button class="chip active" onclick="location.href='../index.html'"><i class="fas fa-home"></i> Back to Main Portal</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

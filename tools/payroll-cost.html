@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Payroll Cost Estimator - Calculate Total Employee Cost | NestHub</title>
+    <meta name="description" content="Calculate the true cost of hiring an employee. Estimate employer taxes, benefits, and total compensation packages. Essential tool for small business owners and HR managers.">
+    <meta name="keywords" content="payroll cost calculator, total employee cost tool, hiring budget estimator, employer tax calculator, benefits cost math, business payroll tool, free hr utility">
+    <link rel="canonical" href="https://multitool.example.com/tools/payroll-cost.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .payroll-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .input-panel { display: flex; flex-direction: column; gap: 20px; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; background: var(--bg-secondary); padding: 12px 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .input-field input { flex: 1; background: transparent; border: none; color: var(--text-primary); font-weight: 700; outline: none; }
+
+        .viz-panel { display: flex; flex-direction: column; justify-content: center; }
+        .summary-box {
+            background: var(--bg-secondary); padding: 30px; border-radius: 15px; border: 1px solid var(--border-color); text-align: center; margin-bottom: 25px;
+        }
+        .total-cost { font-size: 3rem; font-weight: 800; color: var(--accent-primary); margin: 10px 0; }
+        .burden-badge { display: inline-block; padding: 5px 12px; background: #3498db15; color: var(--accent-primary); border-radius: 20px; font-weight: 700; font-size: 0.75rem; }
+
+        .comp-chart { height: 40px; background: #e74c3c; border-radius: 20px; margin-top: 30px; position: relative; overflow: hidden; }
+        .chart-salary { height: 100%; background: var(--accent-primary); width: 70%; transition: width 0.4s ease; }
+        .chart-legend { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; opacity: 0.6; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>True Payroll Cost Estimator</h1>
+            <p>Go beyond the base salary. Calculate the real-world cost of hiring an employee by accounting for employer taxes, benefits, and administrative overhead.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="payroll-container">
+                <div class="main-grid">
+                    <div class="input-panel">
+                        <div class="input-group">
+                            <label>Annual Base Salary</label>
+                            <div class="input-field">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <input type="number" id="base-salary" value="50000">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Employer Taxes (%)</label>
+                            <div class="input-field">
+                                <i class="fas fa-percentage"></i>
+                                <input type="number" id="tax-rate" value="10" step="0.1">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Health & Benefits ($/Month)</label>
+                            <div class="input-field">
+                                <i class="fas fa-heartbeat"></i>
+                                <input type="number" id="benefits" value="500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="viz-panel">
+                        <div class="summary-box">
+                            <div class="burden-badge" id="burden-val">BURDEN RATE: 12%</div>
+                            <div style="font-size:0.75rem; font-weight:800; opacity:0.6; margin-top:15px;">TOTAL COST OF INCLUSION (YEARLY)</div>
+                            <div class="total-cost" id="res-total">$0.00</div>
+                            <div style="font-size:0.85rem; color:var(--text-secondary);">Monthly Cost: <span id="res-monthly">$0.00</span></div>
+                        </div>
+
+                        <div class="comp-chart">
+                            <div class="chart-salary" id="chart-fill"></div>
+                        </div>
+                        <div class="chart-legend">
+                            <span><i class="fas fa-square" style="color:var(--accent-primary);"></i> Salary</span>
+                            <span><i class="fas fa-square" style="color:#e74c3c;"></i> Burden (Taxes + Benefits)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The "Hidden Costs" of Hiring Employees</h2>
+            <p>For entrepreneurs and small business owners, hiring an employee is a significant milestone—but it is also a complex financial commitment. Most managers focus exclusively on the "Base Salary" during the budget planning phase. However, the true cost of employing a professional (the TCO or Total Cost of Inclusion) is significantly higher than the number on the offer letter. In the United States and most developed economies, employer-paid taxes, healthcare premiums, retirement matching, and administrative overhead typically add **20% to 40%** to the base salary. This secondary layer of expense is known as the "Labor Burden."</p>
+            
+            <p>The NestHub Payroll Cost Estimator is a professional business intelligence utility designed for managers and startup founders. It provides an instant, high-fidelity look at your actual hiring budget. Whether you are scaling a regional service company or building a remote tech team, our tool ensures your financial projections are grounded in reality. Because our tool runs **entirely in your local browser**, your proprietary salary structures and growth plans remain 100% confidential and secure.</p>
+
+            <h2>Decoding the Labor Burden Rate</h2>
+            <p>To use this estimator like a professional HR director, you must account for the three pillars of employee expense:</p>
+            
+            <ul>
+                <li><strong>Base Compensation:</strong> The gross salary paid to the employee. This is the foundation of the calculation and the primary driver of employer-paid taxes.</li>
+                <li><strong>Statutory Employer Taxes:</strong> These are government-mandated costs paid by the employer, such as Social Security, Medicare, FUTA (Federal Unemployment), and SUTA (State Unemployment). In the US, these typically aggregate to around 9-12% of the base salary.</li>
+                <li><strong>Supplemental Benefits:</strong> These include healthcare insurance, dental plans, 401k matching contributions, and even peripheral costs like office space and equipment. These are often fixed monthly costs regardless of the salary level.</li>
+            </ul>
+
+            <h2>How to Forecast Your Hiring Budget</h2>
+            <p>Budgeting for your next hire is a seamless process. First, enter the proposed **Annual Base Salary**. Second, define your **Employer Tax Rate**. If you are unsure, 10% is a safe conservative estimate for most standard hiring scenarios. Third, enter the monthly **Benefits Cost**. Be sure to include the employer's portion of insurance premiums and any stipend for equipment or education. Finally, observe the **Summary Box**. Our engine instantly calculates your total yearly and monthly obligations.</p>
+            
+            <p>Review the **Compensation Chart** for a visual representation of your "Wage Efficiency." If the red "Burden" section of the bar is too large, it may indicate that your benefits package is disproportionately expensive relative to the salary level, or that you need to re-evaluate your tax jurisdiction. Because NestHub is a "Zero-Knowledge" platform, your sensitive hiring data is never stored on a server. It is a premium, free sanctuary for the growing business. Build a more resilient team today with NestHub.</p>
+
+            <h2>Operational Precision for Modern Business Leaders</h2>
+            <p>NestHub provides this utility as part of its "HR & Management Utilities" suite to help the global community of builders achieve sustainable growth. We believe that professional business tools should be fast, visual, and highly secure. It is a premium, free utility that transforms the complexity of labor math into a clear, actionable total. Forecast your future today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is a standard burden rate?</strong><br>
+                A: For a full-time employee with benefits, the burden rate usually falls between 1.25x and 1.4x the base salary. Our tool helps you calculate your exact multiplier.</p>
+                
+                <p><strong>Q: Does this work for 1099 Contractors?</strong><br>
+                A: For independent contractors (1099), the employer typically pays zero taxes and zero benefits. In that case, the base salary *is* the total cost. This tool is designed for W2 (Employee) scenarios.</p>
+                
+                <p><strong>Q: Why is my monthly cost so high?</strong><br>
+                A: Many employers forget to "Accrue" for the taxes that are paid quarterly or yearly. Our monthly breakdown helps you see the true cash flow impact of a hire on every single month.</p>
+                
+                <p><strong>Q: Does this include recruitment costs?</strong><br>
+                A: This tool focuses on "Ongoing" costs. One-time "Acquisition" costs like recruiter fees or job board posts should be budgeted separately.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/payroll-cost.js"></script>
+</body>
+</html>

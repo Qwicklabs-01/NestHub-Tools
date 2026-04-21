@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Contract Clause Library - Common Legal Clauses & Definitions | NestHub</title>
+    <meta name="description" content="Explore a professional library of common contract clauses. Learn about Indemnity, Force Majeure, Severability, and more. Copy standardized legal language for your agreements.">
+    <meta name="keywords" content="contract clause library, legal clauses, indemnity clause, force majeure definition, legal boilerplate, professional contract utility, free legal resource">
+    <link rel="canonical" href="https://multitool.example.com/tools/clause-library.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .library-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 800px) { .library-container { grid-template-columns: 1fr; } }
+        
+        .sidebar h3 { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 20px; opacity: 0.6; }
+        .filter-list { display: flex; flex-direction: column; gap: 10px; }
+        .filter-btn { 
+            padding: 12px 15px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.9rem; transition: 0.3s;
+            color: var(--text-primary);
+        }
+        .filter-btn:hover, .filter-btn.active { border-color: var(--accent-primary); background: var(--accent-primary); color: white; }
+
+        .clause-content { padding: 30px; background: var(--bg-secondary); border-radius: 12px; border: 1px solid var(--border-color); min-height: 400px; }
+        .clause-item { margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--border-color); animation: fadeIn 0.4s ease; }
+        .clause-item:last-child { border-bottom: none; }
+        
+        .clause-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+        .clause-title { font-weight: 800; font-size: 1.2rem; color: var(--accent-primary); }
+        .clause-tag { font-size: 0.65rem; font-weight: 800; background: var(--accent-secondary); color: white; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+        
+        .clause-text { font-family: 'Courier New', Courier, monospace; background: #00000011; padding: 20px; border-radius: 8px; font-size: 0.95rem; line-height: 1.5; color: var(--text-primary); position: relative; }
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: var(--bg-card); border: 1px solid var(--border-color); padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.7rem; }
+
+        .search-box { margin-bottom: 25px; }
+        .search-box input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Contract Clause Library</h1>
+            <p>Demystifying the fine print. Explore our curated collection of standardized legal clauses. Understand the language of business and copy professional boilerplate for your next agreement.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="library-container">
+                <aside class="sidebar">
+                    <div class="search-box">
+                        <input type="text" id="clause-search" placeholder="Search clauses...">
+                    </div>
+                    <h3>Categories</h3>
+                    <div class="filter-list" id="filter-list">
+                        <button class="filter-btn active" data-cat="all">All Clauses</button>
+                        <button class="filter-btn" data-cat="liability">Liability & Risk</button>
+                        <button class="filter-btn" data-cat="ip">Intellectual Property</button>
+                        <button class="filter-btn" data-cat="boilerplate">Standard Boilerplate</button>
+                        <button class="filter-btn" data-cat="termination">Termination</button>
+                    </div>
+                </aside>
+
+                <div class="clause-content" id="clause-list">
+                    <!-- Clauses injected here -->
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Anatomy of a Modern Contract</h2>
+            <p>A contract is often described as a "Meeting of Minds," but for most professionals, it looks like a dense wall of archaic legalese. However, when you strip away the formalisms, every commercial agreement is composed of discrete "Blocks" known as clauses. Each clause has a specific logistical or legal function—some define the work to be done, others allocate risk between the parties, and many more (the "Boilerplate") define how the contract itself behaves in the event of a dispute. Understanding these individual components is a vital skill for any entrepreneur, freelancer, or manager. It transforms a contract from a mysterious document into a transparent set of instructions that can be audited for fairness and professional alignment.</p>
+            
+            <p>The NestHub Contract Clause Library is a high-utility educational and drafting resource designed for the professional community. It provides a searchable, categorized database of standardized legal language used in thousands of global business engagements. Because our tool utilizes **Local Browser Logic**, your specific clause interests, search queries, and document drafting remain 100% private. No data is ever transmitted to a server, providing a secure sanctuary for your legal research.</p>
+
+            <h2>Decoding Common Legal Language</h2>
+            <p>To navigate a contract like a professional legal officer, you should understand the primary categories of clauses available in our library:</p>
+            
+            <ul>
+                <li><strong>Limitation of Liability:</strong> This is the "Safety Net" of a contract. It limits the financial exposure of one or both parties in the event of a failure. Understanding how to cap liability at a "Fair" level is critical for risk management.</li>
+                <li><strong>Indemnification:</strong> A clause where one party agrees to pay for damages or legal costs that the other party suffers as a result of a specific event (like a third-party lawsuit). This is common in IP-heavy transactions.</li>
+                <li><strong>Severability:</strong> A classic boilerplate clause ensuring that if a court finds one part of the contract invalid, the rest of the agreement remains in force. It prevents a minor error from destroying the entire deal.</li>
+                <li><strong>Force Majeure:</strong> The "Act of God" clause. It excuses a party from performance if a catastrophic, unforeseeable event (like a pandemic or earthquake) makes fulfillment impossible.</li>
+            </ul>
+
+            <h2>How to Use the Clause Library</h2>
+            <p>Navigating the fine print is a seamless process. First, use the **Search Bar** to find specific terms like "Termination" or "Privacy." Second, explore the **Category Sidebar** to see how clauses are grouped by their functional role. Third, read the **Clause Text**. We present standardized, battle-tested legal language in an easy-to-read format. Finally, use the **Copy Button** to move a specific clause into your own document generator for further customization.</p>
+            
+            <p>Observe the **Definition Context**. Each clause in our library is selected for its clarity and broad applicability in common law jurisdictions. Because NestHub is a "Zero-Knowledge" platform, your specific research paths and clause selections are never tracked, saved, or indexed. It is a premium, free utility that provides full transparency over the foundational language of global commerce. Decode your deals today with NestHub.</p>
+
+            <h2>Legal Literacy for the Digital Economy</h2>
+            <p>NestHub provides this utility as part of its "Legal & Contract" suite to help the global community sign with confidence. We believe that professional-grade legal resources should be fast, visual, and altamente secure. It is a premium, free utility that simplifies the understanding of Every single comma in your contract. Sign smarter today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Can I just copy these into my contract?</strong><br>
+                A: These clauses are standardized templates. While they are professionally worded, they must be tailored to your specific deal. Always have a qualified attorney review any agreement before signing.</p>
+                
+                <p><strong>Q: What is "Boilerplate"?</strong><br>
+                A: Boilerplate refers to the standardized "General" sections at the end of a contract (like Notices, Venue, and Entire Agreement) that are commonly used across many different types of deals.</p>
+                
+                <p><strong>Q: Is this library updated for new laws?</strong><br>
+                A: We focus on "Standard" clauses that have been tested in courts over decades. For niche areas like AI regulation or specific environmental laws, we recommend specialized legal counsel.</p>
+                
+                <p><strong>Q: why is there so much "Capitalization" in contracts?</strong><br>
+                A: Capitalized words in contracts are "Defined Terms." Their specific meaning is usually found in the "Definitions" section of the document to ensure no ambiguity exists.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/clause-library.js"></script>
+</body>
+</html>

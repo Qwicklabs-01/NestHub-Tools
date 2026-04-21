@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Link Page Builder - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+        }
+
+        .builder-panel {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .link-input-group {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 10px; right: 10px;
+            color: var(--accent-secondary);
+            cursor: pointer;
+        }
+
+        .preview-phone {
+            width: 375px;
+            height: 700px;
+            background: #fff;
+            border: 12px solid #1a1a1a;
+            border-radius: 40px;
+            margin: 0 auto;
+            overflow-y: auto;
+            position: sticky;
+            top: 100px;
+            text-shadow: none;
+        }
+
+        /* Preview Styles */
+        .preview-content {
+            padding: 40px 20px;
+            text-align: center;
+            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .preview-avatar {
+            width: 90px;
+            height: 90px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        .preview-name { font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
+        .preview-bio { font-size: 0.95rem; color: #666; margin-bottom: 30px; }
+
+        .preview-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .preview-link-btn {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        @media (max-width: 992px) {
+            .tool-container { grid-template-columns: 1fr; }
+            .preview-phone { position: static; margin-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Social Pro</span>
+                <h1>Bio Link <span class="gradient-text">Builder</span></h1>
+                <p>Create your custom landing page and export as a single portable HTML file.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="builder-panel reveal">
+                <div class="form-group" style="margin-bottom:30px;">
+                    <label style="display:block; margin-bottom:10px; font-weight:700;">Profile Name</label>
+                    <input type="text" id="name-input" placeholder="Your Name or Brand" value="Your Brand">
+                    
+                    <label style="display:block; margin:20px 0 10px; font-weight:700;">Short Bio</label>
+                    <input type="text" id="bio-input" placeholder="Developer, Designer, Creator..." value="Creating cool things for the web.">
+                </div>
+
+                <h3>Your Links</h3>
+                <div id="links-container">
+                    <!-- Links will be added here -->
+                </div>
+                
+                <button class="chip" onclick="addLink()"><i class="fas fa-plus"></i> Add Link</button>
+                
+                <div style="margin-top:40px; border-top:1px solid var(--border-color); padding-top:30px;">
+                    <button class="chip active" style="width:100%;" onclick="exportHTML()"><i class="fas fa-file-code"></i> Export HTML File</button>
+                </div>
+            </div>
+
+            <div class="preview-panel reveal">
+                <div class="preview-phone">
+                    <div class="preview-content" id="preview-frame">
+                        <div class="preview-avatar"></div>
+                        <div class="preview-name" id="prev-name">Your Brand</div>
+                        <div class="preview-bio" id="prev-bio">Creating cool things for the web.</div>
+                        <div class="preview-links" id="prev-links">
+                            <!-- Links reflected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let links = [
+            { label: 'Website', url: '#' },
+            { label: 'Instagram', url: '#' }
+        ];
+
+        function renderLinks() {
+            const container = document.getElementById('links-container');
+            const prevContainer = document.getElementById('prev-links');
+            container.innerHTML = '';
+            prevContainer.innerHTML = '';
+
+            links.forEach((link, index) => {
+                // Builder Side
+                const group = document.createElement('div');
+                group.className = 'link-input-group';
+                group.innerHTML = `
+                    <i class="fas fa-times remove-btn" onclick="removeLink(${index})"></i>
+                    <input type="text" placeholder="Button Label" value="${link.label}" oninput="updateLink(${index}, 'label', this.value)">
+                    <input type="text" placeholder="URL (https://...)" value="${link.url}" oninput="updateLink(${index}, 'url', this.value)">
+                `;
+                container.appendChild(group);
+
+                // Preview Side
+                const btn = document.createElement('a');
+                btn.href = link.url;
+                btn.className = 'preview-link-btn';
+                btn.textContent = link.label;
+                btn.target = "_blank";
+                prevContainer.appendChild(btn);
+            });
+        }
+
+        function addLink() {
+            links.push({ label: 'New Link', url: '#' });
+            renderLinks();
+        }
+
+        function removeLink(index) {
+            links.splice(index, 1);
+            renderLinks();
+        }
+
+        function updateLink(index, field, value) {
+            links[index][field] = value;
+            renderLinks();
+        }
+
+        document.getElementById('name-input').oninput = (e) => {
+            document.getElementById('prev-name').textContent = e.target.value;
+        };
+
+        document.getElementById('bio-input').oninput = (e) => {
+            document.getElementById('prev-bio').textContent = e.target.value;
+        };
+
+        function exportHTML() {
+            const name = document.getElementById('name-input').value;
+            const bio = document.getElementById('bio-input').value;
+            const linksHtml = links.map(l => `<a href="${l.url}" class="link">${l.label}</a>`).join('\n');
+
+            const fullHtml = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${name} | Bio Links</title>
+    <style>
+        body { font-family: -apple-system, system-ui, sans-serif; background: #fdfdfd; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+        .card { width: 100%; max-width: 400px; text-align: center; }
+        .avatar { width: 90px; height: 90px; background: #000; border-radius: 50%; margin: 0 auto 20px; }
+        h1 { font-size: 1.5rem; margin: 0; }
+        p { color: #666; margin: 10px 0 30px; }
+        .links { display: flex; flex-direction: column; gap: 15px; }
+        .link { background: #1a1a1a; color: #fff; padding: 15px; border-radius: 12px; text-decoration: none; font-weight: 600; transition: 0.2s; }
+        .link:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="avatar"></div>
+        <h1>${name}</h1>
+        <p>${bio}</p>
+        <div class="links">
+            ${linksHtml}
+        </div>
+    </div>
+</body>
+</html>`;
+
+            const blob = new Blob([fullHtml], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'my-bio-links.html';
+            a.click();
+        }
+
+        renderLinks();
+    </script>
+</body>
+</html>

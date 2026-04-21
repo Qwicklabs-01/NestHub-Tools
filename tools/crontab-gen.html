@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Crontab Generator - Visual Cron Schedule Builder Online | NestHub</title>
+    <meta name="description" content="Generate Cron expressions easily with our visual crontab generator. Create complex schedules for Linux/Unix tasks with human-readable explanations. 100% free online tool.">
+    <meta name="keywords" content="crontab generator, cron expression builder, linux schedule tool, unix cron helper, visual cron editor, crontab examples, free developer tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/crontab-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .cron-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .cron-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 800px) { .cron-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 500px) { .cron-grid { grid-template-columns: 1fr; } }
+
+        .cron-col label { display: block; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; color: var(--text-secondary); text-transform: uppercase; }
+        .cron-col select {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        .output-section {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .cron-string {
+            font-family: 'Fira Code', monospace;
+            font-size: 2.5rem;
+            color: var(--accent-primary);
+            margin-bottom: 15px;
+            display: block;
+            word-break: break-all;
+        }
+        .cron-human { font-size: 1.1rem; color: var(--text-secondary); font-style: italic; }
+
+        .presets-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        .preset-btn {
+            padding: 8px 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        .preset-btn:hover { background: var(--accent-primary); color: white; border-color: var(--accent-primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Crontab Schedule Generator</h1>
+            <p>The easiest way to generate crontab expressions. Use our visual builder to create complex Linux task schedules instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="cron-container">
+                <div class="presets-bar">
+                    <button class="preset-btn" data-val="* * * * *">Every Minute</button>
+                    <button class="preset-btn" data-val="*/5 * * * *">Every 5 Min</button>
+                    <button class="preset-btn" data-val="0 * * * *">Every Hour</button>
+                    <button class="preset-btn" data-val="0 0 * * *">Every Day (Midnight)</button>
+                    <button class="preset-btn" data-val="0 0 * * 0">Every Sunday</button>
+                    <button class="preset-btn" data-val="0 0 1 * *">1st of Month</button>
+                </div>
+
+                <div class="cron-grid">
+                    <div class="cron-col">
+                        <label>Minutes</label>
+                        <select id="cron-min" multiple></select>
+                    </div>
+                    <div class="cron-col">
+                        <label>Hours</label>
+                        <select id="cron-hour" multiple></select>
+                    </div>
+                    <div class="cron-col">
+                        <label>Days (Month)</label>
+                        <select id="cron-day" multiple></select>
+                    </div>
+                    <div class="cron-col">
+                        <label>Months</label>
+                        <select id="cron-month" multiple></select>
+                    </div>
+                    <div class="cron-col">
+                        <label>Days (Week)</label>
+                        <select id="cron-dow" multiple></select>
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <span class="cron-string" id="result-cron">* * * * *</span>
+                    <div class="cron-human" id="result-human">Every minute</div>
+                    <button id="btn-copy" style="margin-top:20px; padding:10px 25px; background:var(--accent-primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:700;"><i class="fas fa-copy"></i> Copy Expression</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Crontab?</h2>
+            <p>A "Crontab" (short for "cron table") is a technical configuration file used in Unix-like operating systems (Linux, macOS, BSD) to schedule commands or scripts to run automatically at specific intervals. The system utility responsible for executing these tasks is called "cron." Whether it's backing up a database at 3:00 AM every Sunday or clearing out a temporary cache every five minutes, crontab expressions provide a compact and powerful language for server automation.</p>
+            
+            <p>The NestHub Crontab Generator is a professional-grade utility designed to eliminate the syntax errors common in manual cron configuration. The standard five-column format (Minute, Hour, Day, Month, Day of Week) can be confusing even for experienced backend engineers. Our visual builder provides a "No-Code" way to select your intervals and instantly see the corresponding **Cron Expression** alongside a human-readable explanation.</p>
+
+            <h2>Anatomy of a Cron Expression</h2>
+            <p>A standard cron expression consists of five fields separated by white spaces:</p>
+            
+            <ul>
+                <li><strong>Minutes (0-59):</strong> Specifies the exact minute the command should execute.</li>
+                <li><strong>Hours (0-23):</strong> Uses a 24-hour clock for schedule precision.</li>
+                <li><strong>Day of Month (1-31):</strong> Allows for monthly recurrences on specific calendar dates.</li>
+                <li><strong>Month (1-12):</strong> Can limit schedules to specific times of the year (e.g., quarterly reports).</li>
+                <li><strong>Day of Week (0-6):</strong> Allows for weekly schedules, where 0 or 7 typically represent Sunday.</li>
+            </ul>
+
+            <h2>How to Use the Visual Cron Builder</h2>
+            <p>Creating a schedule is an intuitive process. First, use the **Presets Bar** for common tasks like "Every Hour" or "Every Midnight." Second, for custom schedules, use the **Multi-Select Columns**. You can hold down the 'Ctrl' or 'Cmd' key to select multiple discrete values (for example, choosing hours 8, 12, and 16 to run a task three times a day). If no specific values are selected in a column, the tool defaults to `*` (Every), meaning the task will run at every increment of that field.</p>
+            
+            <p>Third, review the **Human-Readable Explanation**. Our logic translates the cryptic numbers back into natural language (e.g., "At 05:00 on every Monday, Wednesday, and Friday"). This step is vital for verifying that your schedule aligns with your business logic. Finally, click **Copy Expression** to move the string directly into your server's `crontab -e` editor. Because our tool operates **entirely in your browser**, your server paths and internal scheduling logic remain private and secure.</p>
+
+            <h2>Automation Made Accessible</h2>
+            <p>NestHub provides this utility to help the global developer and DevOps community achieve higher levels of productivity. We believe that server automation should be accessible to everyone without the risk of misconfiguration that could lead to missed backups or server overloads. It is a premium, free tool designed to simplify your infrastructure management. Script your success today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What does the asterisk (*) symbol mean?</strong><br>
+                A: The asterisk is a wildcard that means "every." For example, putting `*` in the Hour field means the command will run every hour.</p>
+                
+                <p><strong>Q: Is Sunday 0 or 7?</strong><br>
+                A: In most modern Linux distributions, both 0 and 7 are accepted as Sunday. Our tool uses 0 for maximum compatibility.</p>
+                
+                <p><strong>Q: Can I schedule a task to run every second?</strong><br>
+                A: Standard Unix `cron` has a minimum resolution of one minute. If you need sub-minute resolution, you typically use a systemd timer or a custom looping script.</p>
+                
+                <p><strong>Q: Why is my cron job not running?</strong><br>
+                A: Common issues include incorrect file permissions, not using "Absolute Paths" in your command, or the server being in a different "Time Zone" than the one you used for planning.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/crontab-gen.js"></script>
+</body>
+</html>

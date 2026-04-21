@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Resignation Letter Generator - Professional Exit Notice Tool | NestHub</title>
+    <meta name="description" content="Create a professional resignation letter in seconds. Choose from formal, graceful, or direct templates. Essential tool for carrier transitions and professional departures.">
+    <meta name="keywords" content="resignation letter generator, quit job letter tool, professional exit notice, draft resignation online, two weeks notice template, career transition tool, free hr utility">
+    <link rel="canonical" href="https://multitool.example.com/tools/resignation-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .resignation-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            height: 750px;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        @media (max-width: 900px) { .resignation-container { grid-template-columns: 1fr; height: auto; } }
+
+        .editor-sidebar { background: var(--bg-secondary); padding: 30px; border-right: 1px solid var(--border-color); overflow-y: auto; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .input-field { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-size: 0.85rem; outline: none; }
+        
+        .preview-pane { background: #fdfdfd; padding: 60px; overflow-y: auto; display: flex; justify-content: center; }
+        .letter-sheet {
+            width: 100%; max-width: 600px; background: #fff; box-shadow: 0 0 15px rgba(0,0,0,0.05); padding: 50px; border: 1px solid #eee;
+            font-family: 'Georgia', serif; font-size: 1rem; color: #333; line-height: 1.6; min-height: 700px;
+        }
+
+        .tone-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .tone-btn { flex: 1; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-card); cursor: pointer; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
+        .tone-btn.active { background: var(--accent-primary); color: white; border: none; }
+
+        .action-bar { position: sticky; bottom: 0; background: var(--bg-secondary); padding: 15px 30px; border-top: 1px solid var(--border-color); display: flex; gap: 15px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Resignation Letter Generator</h1>
+            <p>Exit with grace and professionalism. Create high-quality, tailored resignation letters in seconds to ensure your final impression in the workplace is the best one.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="resignation-container">
+                <aside class="editor-sidebar">
+                    <div class="input-group">
+                        <label>Your Full Name</label>
+                        <input type="text" class="input-field" id="user-name" placeholder="John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label>Company Name</label>
+                        <input type="text" class="input-field" id="company" placeholder="Acme Corp">
+                    </div>
+                    <div class="input-group">
+                        <label>Manager Name</label>
+                        <input type="text" class="input-field" id="manager" placeholder="Jane Smith">
+                    </div>
+                    <div class="input-group">
+                        <label>Last Day of Work</label>
+                        <input type="date" class="input-field" id="last-day">
+                    </div>
+                    <div class="input-group">
+                        <label>Select Tone</label>
+                        <div class="tone-btns">
+                            <button class="tone-btn active" data-tone="formal">Formal</button>
+                            <button class="tone-btn" data-tone="graceful">Graceful</button>
+                            <button class="tone-btn" data-tone="direct">Short</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="preview-pane">
+                    <div class="letter-sheet" id="letter-content">
+                        <!-- Letter generated here -->
+                    </div>
+                </div>
+            </div>
+            <div class="action-bar">
+                <button class="btn-wiz primary" id="btn-copy" style="padding:10px 25px; background:var(--accent-primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:700;"><i class="fas fa-copy"></i> Copy Text</button>
+                <button class="btn-wiz" id="btn-print" style="padding:10px 25px; background:none; border:1px solid var(--border-color); color:var(--text-secondary); border-radius:6px; cursor:pointer; font-weight:700;"><i class="fas fa-print"></i> Print PDF</button>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The importance of a Professional Resignation Letter</h2>
+            <p>Resigning from a position is more than just a logistical conclusion to a job; it is a critical milestone in your professional narrative. Your resignation letter is a formal document that officially notifies your employer of your departure and establishes the terms of your exit. Beyond its administrative function, a well-crafted letter serves as a permanent record in your HR file, influencing future references and maintaining the bridges you've built during your tenure. In a professional ecosystem where "Who you know" and "How you left" matter, exiting with grace and clarity is a career-defining move.</p>
+            
+            <p>The NestHub Resignation Letter Generator is a professional-grade communication utility designed to help you navigate this transition with confidence. It allows you to transform your basic departure details into a polished, etiquette-compliant document in seconds. Whether you are moving to a dream role or simply taking time for personal growth, our tool provides the right tone for your specific situation. Because our tool runs **entirely in your local browser**, your decision to leave remains 100% private. No data is ever transmitted to an external server, providing a secure sanctuary for your career moves.</p>
+
+            <h2>Choosing the Right Tone for Your Departure</h2>
+            <p>Every resignation is unique, and the tone of your letter should reflect your relationship with the company and the circumstances of your exit:</p>
+            
+            <ul>
+                <li><strong>Formal:</strong> Ideal for large corporate environments or where you have a strictly professional relationship. This tone is objective, clear, and follows standard business protocols without oversharing.</li>
+                <li><strong>Graceful/Appreciative:</strong> Best for situations where you have had a positive experience and want to explicitly mention your gratitude for the growth and opportunities provided. This is excellent for maintaining warm professional network connections.</li>
+                <li><strong>Direct/Short:</strong> Recommended when you need to be brief and professional without providing extensive detail. It satisfies the legal requirements of notice while keeping the communication neutral.</li>
+            </ul>
+
+            <h2>How to Craft Your Professional Exit Notice</h2>
+            <p>Drafting your letter is a seamless process. First, enter your **Full Name**, **Company**, and **Manager's Name**. These are the required pillars of any formal notice. Second, select your **Last Day of Work**. Ensure this complies with your contract's notice period (usually two to four weeks). Third, select the **Tone** that best fits your situation. Our tool instantly swaps the underlying template, adjusting the vocabulary and structure to match your choice.</p>
+            
+            <p>Fourth, review the **Letter Preview**. Our "Stationery Pane" simulates how the letter will look on a physical sheet of paper, ensuring the margins and spacing feel professional. Finally, use the **Copy Text** button to paste it into an email or the **Print PDF** button to generate a physical copy for hand-delivery. Because NestHub is a "Zero-Knowledge" platform, your career plans are never tracked or saved. It is a premium, free utility that simplifies the final step of your current journey. Move forward with confidence today with NestHub.</p>
+
+            <h2>Empowering Career Transitions</h2>
+            <p>NestHub provides this utility as part of its "HR & Management Utilities" suite to help the global workforce master their professional communications. We believe that professional tools should be fast, visual, and highly secure. It is a premium, free utility that transforms a stressful task into a simple, three-second generation. Start your next chapter today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Should I tell my manager in person first?</strong><br>
+                A: In almost all cases, yes. A formal resignation letter should follow a "Face-to-Face" or video-call conversation, serving as the official record of the discussion you've already had.</p>
+                
+                <p><strong>Q: Do I have to give a reason for leaving?</strong><br>
+                A: No. You are not legally required to provide a specific reason in your letter. Phrases like "to pursue another opportunity" or "for personal reasons" are perfectly professional and common.</p>
+                
+                <p><strong>Q: Can I use this for a "Zero Notice" resignation?</strong><br>
+                A: While our tool can generate the letter, be aware that leaving without notice can have contractual and reputational consequences. Always consult your employment agreement first.</p>
+                
+                <p><strong>Q: Does this letter cover my final pay?</strong><br>
+                A: This letter is a notice of departure. Matters regarding final pay, unused vacation, and benefits are typically handled in a separate conversation with HR after the notice is given.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/resignation-gen.js"></script>
+</body>
+</html>

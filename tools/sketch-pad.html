@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sketch Pad & Scratchpad - Free Professional Drawing & Note Utility | NestHub</title>
+    <meta name="description" content="A professional, private-first sketch pad and note-taker. Draw freely, take rich-text notes, and insert images. 100% browser-based.">
+    <meta name="keywords" content="sketch pad, scratchpad, online drawing tool, private note taker, browser canvas, rich text notes, free creative hub">
+    <link rel="canonical" href="https://multitool.example.com/tools/sketch-pad.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        :root {
+            --sidebar-width: 80px;
+            --topbar-height: 60px;
+            --toolbar-height: 70px;
+        }
+
+        body {
+            overflow: hidden;
+            display: flex;
+            height: 100vh;
+            background-color: var(--bg-primary);
+            flex-direction: row;
+        }
+
+        /* Sidebar Styling - Pro Glass */
+        .workspace-sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .sidebar-item {
+            width: 100%;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.7rem;
+            font-weight: 600;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+
+        .sidebar-item i {
+            font-size: 1.4rem;
+        }
+
+        .sidebar-item:hover, .sidebar-item.active {
+            color: var(--accent-primary);
+            background-color: hsla(var(--h), 80%, 60%, 0.05);
+        }
+
+        .sidebar-spacer { flex: 1; }
+
+        /* Main Workspace Container */
+        .workspace-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Bar - Tab Management */
+        .workspace-topbar {
+            height: var(--topbar-height);
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tab-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            color: var(--accent-primary);
+            background-color: var(--bg-card);
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px hsla(var(--h), 80%, 60%, 0.1);
+        }
+
+        /* Toolbar Area - Pro Suite */
+        .workspace-toolbar {
+            min-height: var(--toolbar-height);
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 10px 24px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tool-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-right: 20px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .tool-group:last-child { border-right: none; }
+
+        .editor-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .editor-btn:hover, .editor-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px hsla(var(--h), 80%, 60%, 0.3);
+        }
+
+        .color-picker-wrapper {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        .color-picker {
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Content Area */
+        .workspace-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: auto;
+        }
+
+        .canvas-container {
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            position: relative;
+            cursor: crosshair;
+            overflow: hidden;
+        }
+
+        #sketch-canvas {
+            display: block;
+            touch-action: none;
+        }
+
+        .note-editor {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            min-height: calc(100vh - 250px);
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            outline: none;
+            color: #2D3748;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Mode Switcher - Float */
+        .workspace-mode-switch {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            padding: 6px;
+            box-shadow: var(--glass-shadow);
+            z-index: 100;
+        }
+
+        .mode-btn {
+            padding: 10px 24px;
+            border-radius: 100px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .mode-btn.active {
+            background-color: var(--accent-primary);
+            color: white;
+            box-shadow: 0 4px 15px hsla(var(--h), 80%, 60%, 0.3);
+        }
+    </style>
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .workspace-sidebar {
+                width: 100%;
+                height: 60px;
+                flex-direction: row;
+                padding: 0 10px;
+                order: 2; /* Bottom navigation */
+            }
+            .sidebar-item {
+                padding: 0;
+                height: 100%;
+                justify-content: center;
+            }
+            .sidebar-spacer { display: none; }
+            .workspace-container { flex: 1; order: 1; }
+            .workspace-topbar { height: auto; padding: 5px; }
+            .workspace-toolbar { height: auto; padding: 10px; }
+            .note-editor { padding: 15px; font-size: 0.95rem; }
+            .workspace-mode-switch { bottom: 80px; right: 10px; transform: scale(0.9); }
+        }
+
+        @media (max-width: 480px) {
+            .tool-group { border-right: none; }
+            .editor-btn span { display: none; }
+            .tab-btn span { max-width: 60px; overflow: hidden; text-overflow: ellipsis; }
+        }
+    </style>
+
+        .dark-mode .note-editor {
+            background-color: #fdfdfd; /* Keep paper-like feel but adjusted */
+        }
+
+        /* Switch UI */
+        .workspace-mode-switch {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .mode-btn.active {
+            background-color: var(--accent-primary);
+            color: white;
+        }
+
+        /* Modal / Panel UI */
+        .shortcuts-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            display: none;
+            z-index: 2000;
+        }
+
+        .reveal-active { display: block; }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Sidebar Navigation -->
+    <aside class="workspace-sidebar">
+        <a href="../index.html" class="sidebar-item" title="Back to NestHub Home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <div class="sidebar-item active" id="sidebar-tabs" title="Workspace Tabs">
+            <i class="fas fa-layer-group"></i>
+            <span>Tabs</span>
+        </div>
+        <div class="sidebar-item" id="theme-toggle-btn" title="Toggle Light/Dark Mode">
+            <i class="fas fa-moon"></i>
+            <span>Theme</span>
+        </div>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-item" id="download-btn" title="Save Workspace">
+            <i class="fas fa-download"></i>
+            <span>Download</span>
+        </a>
+        <div class="sidebar-item" id="shortcuts-btn" title="Keyboard Shortcuts">
+            <i class="fas fa-keyboard"></i>
+            <span>Hot Keys</span>
+        </div>
+        <div class="sidebar-item" id="feedback-btn" title="Give Feedback">
+            <i class="fas fa-comment-alt"></i>
+            <span>Feedback</span>
+        </div>
+    </aside>
+
+    <main class="workspace-container">
+        <!-- Tab Bar -->
+        <div class="workspace-topbar" id="tab-bar">
+            <!-- Tabs will be rendered here -->
+            <button class="add-tab-btn" id="add-tab" title="New Tab">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="workspace-toolbar" id="toolbar">
+            <!-- Sketch Tools (Visible in Sketch Mode) -->
+            <div id="sketch-tools" class="tool-group">
+                <button class="editor-btn active" data-tool="brush" title="Brush Tool"><i class="fas fa-paint-brush"></i></button>
+                <button class="editor-btn" data-tool="eraser" title="Eraser Tool"><i class="fas fa-eraser"></i></button>
+                <button class="editor-btn" data-tool="line" title="Line Tool"><i class="fas fa-slash"></i></button>
+                <button class="editor-btn" data-tool="rect" title="Rectangle Tool"><i class="far fa-square"></i></button>
+                <div style="width:10px;"></div>
+                <input type="color" class="color-picker" id="brush-color" value="#6c63ff">
+                <select id="brush-size" class="editor-btn">
+                    <option value="2">2px</option>
+                    <option value="5" selected>5px</option>
+                    <option value="10">10px</option>
+                    <option value="20">20px</option>
+                </select>
+                <button class="editor-btn" id="clear-canvas" title="Clear Canvas"><i class="fas fa-trash"></i></button>
+            </div>
+
+            <!-- Note Tools (Visible in Note Mode) -->
+            <div id="note-tools" class="tool-group" style="display:none;">
+                <button class="editor-btn" onclick="document.execCommand('bold')" title="Bold"><i class="fas fa-bold"></i></button>
+                <button class="editor-btn" onclick="document.execCommand('italic')" title="Italic"><i class="fas fa-italic"></i></button>
+                <button class="editor-btn" onclick="document.execCommand('underline')" title="Underline"><i class="fas fa-underline"></i></button>
+                <button class="editor-btn" onclick="document.execCommand('insertUnorderedList')" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+            </div>
+
+            <!-- Common Tools -->
+            <div class="tool-group">
+                <button class="editor-btn" id="upload-image-btn" title="Add Image Extension">
+                    <i class="fas fa-image"></i> Add Picture
+                </button>
+                <input type="file" id="image-input" accept="image/*" style="display:none;">
+            </div>
+        </div>
+
+        <!-- Canvas/Editor Area -->
+        <div class="workspace-content">
+            <!-- Sketch Canvas -->
+            <div class="canvas-container" id="sketch-container">
+                <canvas id="sketch-canvas" width="800" height="600"></canvas>
+            </div>
+
+            <!-- Note Editor -->
+            <div class="note-editor" id="note-editor" contenteditable="true" style="display:none;">
+                <h1>My New Note</h1>
+                <p>Start writing something amazing here...</p>
+            </div>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="workspace-mode-switch">
+            <div class="mode-btn active" data-mode="sketch">Sketch</div>
+            <div class="mode-btn" data-mode="note">Notes</div>
+        </div>
+    </main>
+
+    <!-- Shortcuts Panel -->
+    <div class="shortcuts-panel" id="shortcuts-panel">
+        <h2 style="margin-bottom:20px;">Keyboard Shortcuts</h2>
+        <ul style="list-style:none;">
+            <li style="margin-bottom:10px;"><strong>Ctrl + S:</strong> Save Workspace (Local)</li>
+            <li style="margin-bottom:10px;"><strong>Ctrl + Z:</strong> Undo Action</li>
+            <li style="margin-bottom:10px;"><strong>Shift + T:</strong> New Tab</li>
+            <li style="margin-bottom:10px;"><strong>Shift + M:</strong> Toggle Mode</li>
+        </ul>
+        <button class="editor-btn" style="margin-top:20px; width:100%;" id="close-shortcuts">Close</button>
+    </div>
+
+    <script src="../js/tools/sketch-pad.js"></script>
+</body>
+</html>

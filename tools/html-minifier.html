@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>HTML Minifier - Free Online High-Speed Code Compressor | NestHub</title>
+    <meta name="description" content="Optimize your website's performance with our free online HTML minifier. Remove comments, collapse whitespace, and shrink your code for faster load times. High-performance client-side tool.">
+    <meta name="keywords" content="html minifier, compress html online, shrink html code, remove html comments, faster website code, seo coding tool, free html compressor">
+    <link rel="canonical" href="https://multitool.example.com/tools/html-minifier.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .minifier-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .pane-label { font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; color: var(--text-secondary); display: flex; justify-content: space-between; }
+        textarea {
+            width: 100%;
+            height: 450px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            resize: none;
+            color: var(--text-primary);
+        }
+
+        .tool-bar {
+            background: var(--bg-secondary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-color);
+        }
+        .option-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; cursor: pointer; }
+        .option-item input { cursor: pointer; }
+
+        .stats-badge {
+            margin-left: auto;
+            background: var(--bg-card);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+        }
+        
+        .btn-minify {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-minify:hover { opacity: 0.9; transform: translateY(-1px); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional HTML Minifier</h1>
+            <p>Optimize your source code for production. Reduce payload size and improve PageSpeed scores instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="minifier-container">
+                <div class="tool-bar">
+                    <label class="option-item">
+                        <input type="checkbox" id="opt-comments" checked> Remove Comments
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="opt-whitespace" checked> Collapse Whitespace
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="opt-newlines" checked> Remove Newlines
+                    </label>
+                    <button id="btn-minify" class="btn-minify">Minify HTML Now</button>
+                    <div class="stats-badge" id="stats-area" style="display:none;">
+                        Saved: <span id="saved-pct">0%</span> (<span id="saved-kb">0</span> KB)
+                    </div>
+                </div>
+
+                <div class="main-layout">
+                    <div class="input-pane">
+                        <div class="pane-label">
+                            RAW HTML SOURCE
+                            <span id="label-orig-size">0 B</span>
+                        </div>
+                        <textarea id="html-input" placeholder="Paste your HTML code here..."></textarea>
+                    </div>
+                    <div class="output-pane">
+                        <div class="pane-label">
+                            MINIFIED OUTPUT
+                            <span id="label-mini-size">0 B</span>
+                        </div>
+                        <textarea id="html-output" readonly placeholder="Result will appear here..."></textarea>
+                        <button id="btn-copy" style="width:100%; margin-top:10px; padding:10px; background:none; border:1px solid var(--border-color); border-radius:6px; cursor:pointer; font-weight:600;">
+                            <i class="fas fa-copy"></i> Copy to Clipboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is an HTML Minifier?</h2>
+            <p>An HTML Minifier is a code optimization utility designed to shrink the total file size of an HTML document by removing characters that are not necessary for the browser to render the page correctly. While human developers need spaces, tabs, newlines, and comments to read and maintain code, these characters are purely redundant payload for the end-user's browser. By stripping this professional "scaffolding," a minifier creates a denser, highly-efficient version of the page that travels faster across the network.</p>
+            
+            <p>The NestHub HTML Minifier is a high-performance, developer-centric environment built for the modern web. Unlike legacy tools that might break your scripts or styles, our tool provides granular control over the minification process. Whether you need to purge bulky comments or collapse millions of unnecessary spaces, our tool handles the task instantly and entirely within your browser, ensuring your proprietary source code is **never uploaded to a server**.</p>
+
+            <h2>The Performance Impact of Minification</h2>
+            <p>In the world of professional web development and SEO, every kilobyte matters. HTML minification is a standard component of most build pipelines for several strategic reasons:</p>
+            
+            <ul>
+                <li><strong>Faster Time to First Byte (TTFB):</strong> While the browser still has to parse the code, the total amount of data it needs to download is reduced, which is critical for users on slow 3G or 4G mobile connections.</li>
+                <li><strong>Improved Core Web Vitals:</strong> Minification contributes to better "Largest Contentful Paint" (LCP) scores by ensuring the initial HTML skeleton is delivered as quickly as possible.</li>
+                <li><strong>Bandwidth Savings:</strong> For high-traffic websites, saving even 5-10 KB per page view can translate to gigabytes of saved bandwidth costs over the course of a month.</li>
+                <li><strong>Code Obfuscation:</strong> While not a security measure, removing comments and formatting makes it slightly harder for casual observers to "reverse engineer" your proprietary UI logic or marketing tags.</li>
+            </ul>
+
+            <h2>How to Use the HTML Minifier Tool</h2>
+            <p>Optimizing your code is an effortless process. First, copy your raw HTML and paste it into the **Raw HTML Source** pane. Our tool will immediately calculate the original file size. Second, adjust your **Minification Options**. "Remove Comments" and "Collapse Whitespace" provide the most significant savings. If you need a truly compact one-line output, enable "Remove Newlines."</p>
+            
+            <p>Third, click **Minify HTML Now**. Our engine parses the string and generates the optimized version in the right-hand pane. We also provide a **Stats Badge** that shows exactly how many kilobytes you've saved and the percentage reduction. Finally, click "Copy to Clipboard" to move the code into your deployment scripts. For best results on production sites, ensure your server also uses Gzip or Brotli compression, which works in tandem with minification for maximum efficiency.</p>
+
+            <h2>Developer-Grade Privacy and Speed</h2>
+            <p>NestHub is committed to the privacy of the global developer community. Your website's structure, internal comments, and sensitive script links stay local in your browser throughout the entire optimization cycle. We use a high-performance, non-destructive parsing logic that respects the integrity of your tags while purging the bloat. It's a premium, free utility designed to help you build a faster, leaner, and more professional web. Start optimizing your payload today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is minified HTML safe for all browsers?</strong><br>
+                A: Yes. Minified HTML is perfectly standard code. Modern browsers actually parse minified code slightly faster because there are fewer characters to scan.</p>
+                
+                <p><strong>Q: Will this tool break my JavaScript?</strong><br>
+                A: Our tool focuses on HTML structures. As long as your JavaScript is correctly placed in `<script>` tags or externals, the minifier will leave the logic intact. Avoid enabled "Collapse Whitespace" if you use `PRE` tags for critical formatting.</p>
+                
+                <p><strong>Q: How much size can I expect to save?</strong><br>
+                A: For a standard, comment-heavy enterprise landing page, you can often see a 10% to 20% reduction in total file size.</p>
+                
+                <p><strong>Q: Should I minify my source code or use a build tool?</strong><br>
+                A: Integrated build tools (like Vite or Webpack) are great for large apps, but for quick landing pages, email templates, or troubleshooting, an online minifier like NestHub is faster and more convenient.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/html-minifier.js"></script>
+</body>
+</html>

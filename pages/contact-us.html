@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - NestHub | Support & Feedback</title>
+    <meta name="description" content="Get in touch with the NestHub team for support, bug reports, feature requests, or business inquiries. We're here to help!">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+        }
+        .submit-btn {
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+        .submit-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .info-card {
+            background-color: var(--bg-secondary);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#editors">Editors</a></li>
+                <li><a href="../index.html#converters">Converters</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 60px 20px;">
+        <section class="reveal">
+            <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Get in Touch</h1>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px;">Have a question, found a bug, or want to suggest a new tool? We'd love to hear from you. Our team typically responds within 24-48 hours.</p>
+        </section>
+
+        <div class="contact-wrapper reveal">
+            <div class="contact-form-section">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a topic</option>
+                            <option value="support">Technical Support</option>
+                            <option value="bug">Report a Bug</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="business">Business Inquiry</option>
+                            <option value="other">General Feedback</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Tell us more about how we can help..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+                    <div id="form-status" style="margin-top: 15px; display: none; padding: 10px; border-radius: 5px;"></div>
+                </form>
+            </div>
+
+            <div class="contact-info-section">
+                <div class="info-card reveal">
+                    <h3>Contact Information</h3>
+                    <p style="margin: 15px 0; color: var(--text-secondary);">Alternatively, you can reach us through our direct channels or check our FAQ for immediate answers.</p>
+                    
+                    <div style="margin-top: 25px;">
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-primary); color: white; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <small style="display: block; color: var(--text-secondary);">Email Us</small>
+                                <strong>support@multitool.example.com</strong>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-primary); color: white; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <small style="display: block; color: var(--text-secondary);">Headquarters</small>
+                                <strong>Tool Street, Tech City, Digital State</strong>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-primary); color: white; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div>
+                                <small style="display: block; color: var(--text-secondary);">Support Hours</small>
+                                <strong>Mon-Fri: 9:00 AM - 6:00 PM EST</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;" class="reveal">
+                    <h3>Common Questions</h3>
+                    <div style="margin-top: 15px;">
+                        <details style="margin-bottom: 10px; cursor: pointer;">
+                            <summary style="font-weight: 600; padding: 10px; background: var(--bg-secondary); border-radius: var(--radius-md);">How fast is the support team?</summary>
+                            <p style="padding: 10px; font-size: 0.9rem; color: var(--text-secondary);">We aim to respond to all inquiries within 24 hours during business days. For complex technical issues, it might take up to 48 hours.</p>
+                        </details>
+                        <details style="margin-bottom: 10px; cursor: pointer;">
+                            <summary style="font-weight: 600; padding: 10px; background: var(--bg-secondary); border-radius: var(--radius-md);">Can I request a custom tool?</summary>
+                            <p style="padding: 10px; font-size: 0.9rem; color: var(--text-secondary);">Absolutely! We love hearing new ideas. Please use the "Feature Request" option in the subject dropdown to tell us what you'd like to see.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal" style="margin-top: 60px;">
+            <h2>Community & Support</h2>
+            <p>NestHub is more than just a website; it's a community-driven project. We rely on your feedback to improve our existing tools and prioritize new ones. Whether you're a developer looking to contribute, a business user with high-volume needs, or a casual user who found a small typo, your voice matters.</p>
+            <br>
+            <p>For official collaborations or partnership opportunities, please reach out to our business development team at <strong>partners@multitool.example.com</strong>. We are always looking for ways to integrate our tools with other platforms or provide specialized solutions for educational institutions and non-profits.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>NestHub</h2>
+                    <p>Professional tools, made simple. Free forever, private by design.</p>
+                </div>
+                <!-- ... (same footer as about-us) ... -->
+                <div class="footer-links">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="../index.html#editors">Editors</a></li>
+                        <li><a href="../index.html#converters">Converters</a></li>
+                        <li><a href="../tools/currency-converter.html">Finance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="contact-us.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NestHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const status = document.getElementById('form-status');
+            
+            btn.disabled = true;
+            btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+            
+            // Mock submission
+            setTimeout(() => {
+                btn.innerHTML = 'Message Sent! <i class="fas fa-check"></i>';
+                btn.style.backgroundColor = '#28a745';
+                status.style.display = 'block';
+                status.style.backgroundColor = 'rgba(40, 167, 69, 0.1)';
+                status.style.color = '#28a745';
+                status.innerHTML = 'Thank you! Your message has been sent successfully.';
+                this.reset();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

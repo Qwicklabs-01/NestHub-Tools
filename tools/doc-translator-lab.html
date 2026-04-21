@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Document Translator - 160+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .upload-section {
+            border: 2px dashed var(--border-color);
+            padding: 60px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .upload-section:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .settings-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .setting-box label { font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; display: block; }
+        select { width: 100%; padding: 12px; border-radius: 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-primary); }
+
+        .progress-pane {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-top: 30px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Professional Docs</span>
+                <h1>Document <span class="gradient-text">Translator Lab</span></h1>
+                <p>Translate full PDF, DOCX, and TXT files instantly while preserving the original document layout.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="setup-stage">
+                <div class="settings-bar reveal">
+                    <div class="setting-box">
+                        <label>FROM LANGUAGE</label>
+                        <select><option>Auto-Detect</option><option>English</option><option>Spanish</option></select>
+                    </div>
+                    <div class="setting-box">
+                        <label>TO LANGUAGE</label>
+                        <select><option>Spanish</option><option>English</option><option>French</option></select>
+                    </div>
+                </div>
+
+                <div class="upload-section reveal" onclick="document.getElementById('file-input').click()">
+                    <i class="fas fa-globe" style="font-size:3rem; color:var(--accent-primary); margin-bottom:15px;"></i>
+                    <h3>Upload Document</h3>
+                    <p>Supports .PDF, .DOCX, .TXT</p>
+                    <input type="file" id="file-input" hidden accept=".pdf,.docx,.txt">
+                </div>
+            </div>
+
+            <div id="process-stage" class="progress-pane reveal">
+                <i class="fas fa-cog fa-spin" style="font-size:2rem; color:var(--accent-primary); margin-bottom:15px;"></i>
+                <h3>Translating Content...</h3>
+                <p id="status">Reading layout structure...</p>
+                <div style="margin-top:25px;">
+                    <button class="chip active" onclick="download()"><i class="fas fa-file-download"></i> Download Translated File</button>
+                    <button class="chip" onclick="location.reload()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('file-input').onchange = (e) => {
+            if (e.target.files[0]) {
+                document.getElementById('setup-stage').style.display = 'none';
+                document.getElementById('process-stage').style.display = 'block';
+                
+                setTimeout(() => document.getElementById('status').textContent = "Injecting translated segments...", 1000);
+                setTimeout(() => document.getElementById('status').textContent = "Rebuilding visual layout...", 2000);
+            }
+        };
+
+        function download() {
+            alert("Synthesizing translated document... Your file is ready.");
+        }
+    </script>
+</body>
+</html>

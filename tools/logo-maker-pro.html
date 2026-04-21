@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Maker Pro - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 20px;
+        }
+
+        .editor-sidebar {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .canvas-area {
+            background: #f0f0f0;
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(45deg, #ddd 25%, transparent 25%),
+                linear-gradient(-45deg, #ddd 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #ddd 75%),
+                linear-gradient(-45deg, transparent 75%, #ddd 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        #logo-svg {
+            background: white;
+            box-shadow: var(--shadow-lg);
+            width: 500px;
+            height: 500px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control-group label { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+
+        input[type="text"], input[type="number"], select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .icon-item {
+            padding: 10px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .icon-item:hover { background: var(--accent-primary); color: white; }
+
+        @media (max-width: 1000px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Branding Suite</span>
+                <h1>Logo <span class="gradient-text">Maker Pro</span></h1>
+                <p>Design professional vector logos with customizable icons and typography.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <aside class="editor-sidebar reveal">
+                <div class="control-group">
+                    <label>Company Name</label>
+                    <input type="text" id="brand-text" value="BrandName" oninput="updateLogo()">
+                </div>
+                <div class="control-group">
+                    <label>Tagline</label>
+                    <input type="text" id="tag-text" value="Premium Solutions" oninput="updateLogo()">
+                </div>
+                <div class="control-group">
+                    <label>Accent Color</label>
+                    <input type="color" id="logo-color" value="#6366f1" oninput="updateLogo()" style="width:100%; height:40px; padding:0; border:none; border-radius:8px; cursor:pointer;">
+                </div>
+                <div class="control-group">
+                    <label>Symbol</label>
+                    <div class="icon-grid">
+                        <div class="icon-item" onclick="setSymbol('bolt')"><i class="fas fa-bolt"></i></div>
+                        <div class="icon-item" onclick="setSymbol('rocket')"><i class="fas fa-rocket"></i></div>
+                        <div class="icon-item" onclick="setSymbol('shield-alt')"><i class="fas fa-shield-alt"></i></div>
+                        <div class="icon-item" onclick="setSymbol('gem')"><i class="fas fa-gem"></i></div>
+                        <div class="icon-item" onclick="setSymbol('brain')"><i class="fas fa-brain"></i></div>
+                        <div class="icon-item" onclick="setSymbol('cloud')"><i class="fas fa-cloud"></i></div>
+                        <div class="icon-item" onclick="setSymbol('anchor')"><i class="fas fa-anchor"></i></div>
+                        <div class="icon-item" onclick="setSymbol('leaf')"><i class="fas fa-leaf"></i></div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="canvas-area reveal">
+                <svg id="logo-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background -->
+                    <rect width="100%" height="100%" fill="#ffffff" />
+                    <!-- Symbol -->
+                    <g id="symbol-g" transform="translate(250, 180)">
+                        <path id="symbol-path" d="" fill="#6366f1" transform="scale(3) translate(-15, -15)"/>
+                    </g>
+                    <!-- Text -->
+                    <text id="svg-brand" x="250" y="320" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="42" fill="#1e293b">BrandName</text>
+                    <text id="svg-tag" x="250" y="360" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="16" fill="#64748b" style="letter-spacing: 4px; text-transform: uppercase;">PREMIUM SOLUTIONS</text>
+                </svg>
+            </div>
+
+            <aside class="editor-sidebar reveal">
+                <div class="control-group">
+                    <label>Font Style</label>
+                    <select id="font-select" onchange="updateLogo()">
+                        <option value="Outfit">Modern Sans</option>
+                        <option value="'Space Grotesk'">Tech Bold</option>
+                        <option value="serif">Classic Serif</option>
+                        <option value="monospace">Digital Mono</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Layout</label>
+                    <select id="layout-select" onchange="updateLogo()">
+                        <option value="centered">Centered</option>
+                        <option value="horizontal">Horizontal</option>
+                        <option value="minimalist">Minimalist</option>
+                    </select>
+                </div>
+                
+                <div style="margin-top:auto;">
+                    <button class="chip active" style="width:100%;" onclick="downloadSVG()"><i class="fas fa-file-code"></i> Download SVG</button>
+                    <button class="chip" style="width:100%; margin-top:10px;" onclick="downloadPNG()"><i class="fas fa-file-image"></i> Download PNG</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const paths = {
+            'bolt': 'M11 21L1 12H9V2L19 11H11V21Z', // Simplified paths for demo
+            'rocket': 'M12 2L4.5 20.29L5.21 21L12 18L18.79 21L19.5 20.29L12 2Z',
+            'shield-alt': 'M12 1L3 5V11C3 15.65 6.84 20.1 12 21C17.16 20.1 21 15.65 21 11V5L12 1Z',
+            'gem': 'M12 2L1 10L12 22L23 10L12 2Z',
+            'brain': 'M12 0C7.58 0 4 3.58 4 8C4 11.04 5.69 13.68 8.18 15.11C8.71 15.42 9 16 9 16.63V20C9 21.1 9.9 22 11 22H13C14.1 22 15 21.1 15 20V16.63C15 16 15.29 15.42 15.82 15.11C18.31 13.68 20 11.04 20 8C20 3.58 16.42 0 12 0Z',
+            'cloud': 'M17.5 19C15.01 19 13 16.99 13 14.5C13 14.24 13.01 13.99 13.04 13.74C11.64 13.9 10.23 13.43 9.17 12.37C7.8 11 7.8 8.78 9.17 7.41C10.23 6.35 11.64 5.88 13.04 6.04C13 5.79 13 5.54 13 5.29C13 2.92 14.92 1 17.29 1C19.66 1 21.58 2.92 21.58 5.29C21.58 5.54 21.57 5.79 21.54 6.04C22.94 5.88 24.35 6.35 25.41 7.41C26.78 8.78 26.78 11 25.41 12.37C24.35 13.43 22.94 13.9 21.54 13.74C21.57 13.99 21.58 14.24 21.58 14.5C21.58 16.99 19.57 19 17.08 19H17.5V19Z'
+        };
+
+        let currentSymbol = 'bolt';
+
+        function setSymbol(s) {
+            currentSymbol = s;
+            updateLogo();
+        }
+
+        function updateLogo() {
+            const name = document.getElementById('brand-text').value;
+            const tag = document.getElementById('tag-text').value;
+            const color = document.getElementById('logo-color').value;
+            const font = document.getElementById('font-select').value;
+            const layout = document.getElementById('layout-select').value;
+
+            const nameEl = document.getElementById('svg-brand');
+            const tagEl = document.getElementById('svg-tag');
+            const pathEl = document.getElementById('symbol-path');
+            const groupEl = document.getElementById('symbol-g');
+
+            nameEl.textContent = name;
+            tagEl.textContent = tag;
+            nameEl.setAttribute('font-family', font);
+            pathEl.setAttribute('fill', color);
+            pathEl.setAttribute('d', paths[currentSymbol] || paths['bolt']);
+
+            if (layout === 'horizontal') {
+                groupEl.setAttribute('transform', 'translate(100, 250)');
+                nameEl.setAttribute('x', '300');
+                nameEl.setAttribute('y', '255');
+                nameEl.setAttribute('text-anchor', 'start');
+                tagEl.setAttribute('x', '300');
+                tagEl.setAttribute('y', '285');
+                tagEl.setAttribute('text-anchor', 'start');
+            } else if (layout === 'minimalist') {
+                groupEl.setAttribute('transform', 'translate(250, 250)');
+                nameEl.textContent = '';
+                tagEl.textContent = '';
+            } else {
+                groupEl.setAttribute('transform', 'translate(250, 180)');
+                nameEl.setAttribute('x', '250');
+                nameEl.setAttribute('y', '320');
+                nameEl.setAttribute('text-anchor', 'middle');
+                tagEl.setAttribute('x', '250');
+                tagEl.setAttribute('y', '360');
+                tagEl.setAttribute('text-anchor', 'middle');
+            }
+        }
+
+        function downloadSVG() {
+            const svgData = document.getElementById('logo-svg').outerHTML;
+            const blob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'logo.svg';
+            a.click();
+        }
+
+        function downloadPNG() {
+            const svg = document.getElementById('logo-svg');
+            const canvas = document.createElement('canvas');
+            canvas.width = 1000;
+            canvas.height = 1000;
+            const ctx = canvas.getContext('2d');
+            const data = (new XMLSerializer()).serializeToString(svg);
+            const win = window.URL || window.webkitURL || window;
+            const img = new Image();
+            const blob = new Blob([data], { type: 'image/svg+xml;charset=utf-8' });
+            const url = win.createObjectURL(blob);
+            img.onload = function () {
+                ctx.drawImage(img, 0, 0, 1000, 1000);
+                win.revokeObjectURL(url);
+                const png_url = canvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = png_url;
+                a.download = 'logo.png';
+                a.click();
+            };
+            img.src = url;
+        }
+
+        updateLogo();
+    </script>
+</body>
+</html>

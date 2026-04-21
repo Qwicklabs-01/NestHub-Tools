@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Hash Generator - Free Online SHA-256, MD5 & SHA-1 Creator | NestHub</title>
+    <meta name="description" content="Generate secure SHA-256, SHA-1, and MD5 hashes online for free. Fast, browser-based cryptographic hashing with zero data storage. Professional tool for developers.">
+    <meta name="keywords" content="hash generator, sha-256 generator, sha-1 online, md5 hash creator, cryptographic hashes, free developer tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/hash-generator.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .hash-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .input-area textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: monospace;
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 20px;
+        }
+        .input-area textarea:focus { border-color: var(--accent-primary); }
+        
+        .result-group {
+            margin-bottom: 25px;
+        }
+        .result-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .hash-display {
+            background-color: var(--bg-secondary);
+            padding: 12px 15px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            font-family: monospace;
+            word-break: break-all;
+            font-size: 0.95rem;
+            color: var(--accent-primary);
+            position: relative;
+        }
+        .copy-btn {
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        .copy-btn:hover { color: var(--accent-primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Hash Generator</h1>
+            <p>Generate secure cryptographic hashes instantly. 100% private and processed in your browser.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="hash-card">
+                <div class="input-area">
+                    <label style="display:block; margin-bottom:10px; font-weight:600;">Input Text</label>
+                    <textarea id="hash-input" placeholder="Enter text to generate hashes..."></textarea>
+                </div>
+
+                <div class="results-container">
+                    <div class="result-group">
+                        <div class="result-label">
+                            <span>SHA-256 (Highly Secure)</span>
+                            <i class="fas fa-copy copy-btn" data-target="sha256-output"></i>
+                        </div>
+                        <div class="hash-display" id="sha256-output">...</div>
+                    </div>
+
+                    <div class="result-group">
+                        <div class="result-label">
+                            <span>SHA-1 (Legacy)</span>
+                            <i class="fas fa-copy copy-btn" data-target="sha1-output"></i>
+                        </div>
+                        <div class="hash-display" id="sha1-output">...</div>
+                    </div>
+
+                    <div class="result-group">
+                        <div class="result-label">
+                            <span>SHA-512 (Ultra Secure)</span>
+                            <i class="fas fa-copy copy-btn" data-target="sha512-output"></i>
+                        </div>
+                        <div class="hash-display" id="sha512-output">...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Hash Generator Tool?</h2>
+            <p>A Hash Generator is a mathematical utility that takes an input (often text or a file) and transforms it into a fixed-size string of characters, usually represented in hexadecimal format. This process, known as **hashing**, is a one-way function—meaning you can easily go from input to as hash, but it is computationally impossible to reverse the process to find the original input from the hash alone.</p>
+            
+            <p>At NestHub, our Hash Generator is designed for security professionals, developers, and privacy-conscious users who need to verify data integrity or create secure identifiers. Unlike online hashing sites that store your inputs on their servers, our tool uses the **SubtleCrypto API** built directly into modern web browsers. This ensure that your data stays on your machine throughout the entire process.</p>
+
+            <h2>Understanding Different Hashing Algorithms</h2>
+            <p>Not all hashes are created equal. Different algorithms provide varying levels of security and collision resistance. Here are the primary algorithms supported by our tool:</p>
+            
+            <ul>
+                <li><strong>SHA-256:</strong> Part of the SHA-2 family, this is the industry standard for secure hashing. It is used in everything from SSL certificates to Bitcoin mining and provides a 256-bit hash that is virtually immune to collision attacks.</li>
+                <li><strong>SHA-1:</strong> A legacy algorithm that was widely used in the early 2000s. While it is faster than SHA-256, it is no longer considered secure for cryptographically sensitive tasks, though it remains useful for non-security checksums.</li>
+                <li><strong>SHA-512:</strong> An even more robust version of SHA-2, providing a 512-bit output. It is essentially future-proof against most known attack vectors and is ideal for high-security data verification.</li>
+            </ul>
+
+            <h2>How to Use the Online Hash Generator</h2>
+            <p>Using the NestHub Hash Generator is designed to be as fast as possible. Simply type or paste your text into the "Input Text" area. As you type, the tool will instantly calculate the hashes for all supported algorithms and display them in the results section below. There is no "Submit" button to click—results appear in real-time.</p>
+            
+            <p>To use the generated hash, simply click the copy icon next to the algorithm name. This will save the hash to your clipboard, allowing you to paste it into your code, documentation, or verification tool. The interface is optimized for both light and dark modes, ensuring a comfortable experience regardless of your environment.</p>
+
+            <h2>Privacy and Security in Hashing</h2>
+            <p>Hashing often involves sensitive data, such as passwords (though passwords should technically be **salted and hashed** using specialized algorithms like Argon2) or proprietary data signatures. By performing the hashing **client-side**, we eliminate the risk of a "man-in-the-middle" attack or a server-side data breach. Your data is processed in your browser's RAM and discarded as soon as you close the tab, providing a secure workspace for your most sensitive technical tasks.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Can I reverse a hash to get the original text?</strong><br>
+                A: No. Cryptographic hashing is a one-way function. Unless you use a "rainbow table" for very common short strings, there is no way to reverse the process.</p>
+                
+                <p><strong>Q: Do you support MD5?</strong><br>
+                A: We focus on secure SHA-family algorithms. While MD5 is popular, it is cryptographically broken and not recommended for new projects. We prioritize secure, modern standards.</p>
+                
+                <p><strong>Q: Is there a limit to the input size?</strong><br>
+                A: The browser's SubtleCrypto API is extremely efficient and can handle large amounts of text. For files, we recommend our specialized "File Hash" tool coming in Batch 7.</p>
+                
+                <p><strong>Q: Why do the results change if I add a single space?</strong><br>
+                A: This is known as the **avalanche effect**. A tiny change in the input should produce a completely different hash, ensuring that the hash uniquely represents that specific version of the data.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/hash-generator.js"></script>
+</body>
+</html>

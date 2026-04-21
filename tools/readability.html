@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Readability Analyzer - Flesch-Kincaid Grade Level Checker | NestHub</title>
+    <meta name="description" content="Free online readability analyzer. Check your text's Flesch-Kincaid grade level, reading ease score, and word count. Professional content auditing for SEO and clarity.">
+    <meta name="keywords" content="readability analyzer, flesch-kincaid calculator, reading ease score, grade level checker, content auditor, seo text tool, simplify writing tool, free writing aid">
+    <link rel="canonical" href="https://multitool.example.com/tools/readability.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .read-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 25px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+        .editor-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        textarea {
+            width: 100%;
+            height: 500px;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: none;
+        }
+
+        .sidebar-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .score-card {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .score-val { font-size: 3rem; font-weight: 800; color: var(--accent-primary); line-height: 1; margin-bottom: 5px; }
+        .score-lbl { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: bold; }
+        .score-desc { font-size: 0.85rem; margin-top: 10px; color: var(--text-primary); }
+
+        .gauge-wrap {
+            height: 8px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .gauge-fill { height: 100%; background: var(--accent-primary); width: 0%; transition: width 0.5s ease; }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+        .stat-item b { color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Readability Analyzer</h1>
+            <p>Measure the clarity of your content. Instantly calculate Flesch-Kincaid grade levels and identify difficult sentences for better SEO.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="read-container">
+                <div class="main-layout">
+                    <div class="editor-pane">
+                        <div style="font-size:0.8rem; font-weight:bold; color:var(--text-secondary);">YOUR CONTENT</div>
+                        <textarea id="text-input" placeholder="Paste your article or copy here to analyze..."></textarea>
+                    </div>
+
+                    <div class="sidebar-pane">
+                        <div class="score-card">
+                            <div class="score-val" id="res-grade">0.0</div>
+                            <div class="score-lbl">Grade Level</div>
+                            <div class="score-desc" id="grade-desc">Waiting for input...</div>
+                        </div>
+
+                        <div class="score-card">
+                            <div class="score-val" id="res-ease" style="color:#2ecc71;">0</div>
+                            <div class="score-lbl">Reading Ease</div>
+                            <div class="gauge-wrap"><div class="gauge-fill" id="ease-fill"></div></div>
+                            <div class="score-desc" id="ease-desc">Analysis pending</div>
+                        </div>
+
+                        <div class="stats-box" style="background:var(--bg-secondary); padding:20px; border-radius:12px; border:1px solid var(--border-color);">
+                            <div style="font-size:0.7rem; font-weight:bold; margin-bottom:10px; opacity:0.5; text-transform:uppercase;">Content Stats</div>
+                            <div class="stat-item"><span>Word Count</span><b id="stat-words">0</b></div>
+                            <div class="stat-item"><span>Sentences</span><b id="stat-sents">0</b></div>
+                            <div class="stat-item"><span>Avg. Word / Sent</span><b id="stat-avg">0.0</b></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Importance of Content Readability</h2>
+            <p>Readability refers to how easy it is for a reader to understand a written text. In the digital age, where attention spans are measured in seconds, the clarity of your content is the difference between a conversion and a "bounce." Whether you are writing a technical manual, a marketing blog, or a legal disclaimer, your language must match the cognitive comfort level of your target audience. Readability scoring provides an objective, mathematical way to measure this complexity, stripping away the subjectivity of "how it feels."</p>
+            
+            <p>The NestHub Readability Analyzer is a professional content auditing utility that implements industry-standard linguistic algorithms. Designed for SEO strategists and professional copywriters, our tool identifies not just "how difficult" a text is, but specifically where the complexity lies. Because all processing happens **entirely in your browser**, your proprietary manuscripts and internal memos are never transmitted to a server, providing you with total digital sovereignty and data privacy.</p>
+
+            <h2>Understanding the Flesch-Kincaid Scores</h2>
+            <p>Our tool focuses on the most widely accepted standard in English-language linguistics: the Flesch-Kincaid tests. These tests are based on the core principle that shorter words and shorter sentences are easier to digest.</p>
+            
+            <ul>
+                <li><strong>Reading Ease Score:</strong> This is a 100-point scale. A higher score (e.g., 90+) means the text is very easy to read and suitable for an 11-year-old. A lower score (e.g., 0-30) indicates the text is "Extremely Confusing" and usually intended for university graduates or specialists.</li>
+                <li><strong>Grade Level Score:</strong> This approximates the number of years of education required to understand the text. For most web content intended for a general audience, a **7th or 8th-grade level** is the professional target for maximum engagement.</li>
+                <li><strong>Word and Sentence Ratios:</strong> We track the average number of words per sentence. Any sentence consistently exceeding 20 words is often flagged as "Hard to Read," as readers may lose the context of the beginning by the time they reach the end.</li>
+            </ul>
+
+            <h2>How to Audit Your Writing for Clarity</h2>
+            <p>Transforming your content is a simple process. First, paste your draft into the **Your Content** editor. Our analyzer works in real-time, instantly refreshing the metrics as you edit. Second, review the **Grade Level** and **Reading Ease** cards. If your Grade Level is too high (e.g., Grade 12 for a consumer product description), it's time to simplify. Third, look at the **Content Stats**. A high "Avg. Word / Sent" ratio is a strong indicator that you need to break long, compound sentences into smaller, punchy segments.</p>
+            
+            <p>Finally, use the results to benchmark your writing against your competitors. Professional SEOs know that Google's algorithms reward content that provides clear, direct answers to user queries. By using the NestHub Readability Analyzer to "tighten" your prose, you are improving both your search engine visibility and the overall user experience for your audience. It is a premium, free tool designed to help you communicate more effectively in a crowded digital landscape.</p>
+
+            <h2>Professional Communication Made Simple</h2>
+            <p>NestHub provides this utility as part of its "Accessibility & Content Suite" to empower authors with data-driven insights. We believe that professional-grade editing tools should be accessible to everyone without the need for expensive software subscriptions or account signups. Start simplifying your message and reaching a wider audience today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is a 'Good' readability score for SEO?</strong><br>
+                A: Aim for a Flesch Reading Ease score of 60-70 and a Grade Level of 6-9 for the best general-audience performance.</p>
+                
+                <p><strong>Q: Does this work for languages other than English?</strong><br>
+                A: The Flesch-Kincaid formulas are specific to the English language's structure (syllable counts and sentence lengths). While you can paste other languages, the scores will not be phonetically accurate.</p>
+                
+                <p><strong>Q: Why does my word count differ from Microsoft Word?</strong><br>
+                A: Different applications use slightly different definitions of "words" (e.g., how they treat hyphens or numbers). Our tool uses a standard regex-based word count optimized for web content.</p>
+                
+                <p><strong>Q: How do I lower my Grade Level?</strong><br>
+                A: Use shorter words (e.g., "use" instead of "utilize") and break long sentences into two. Reducing the "Syllables per Word" is the fastest way to improve your score.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/readability.js"></script>
+</body>
+</html>

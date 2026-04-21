@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Image Converter - Free Online Photo Converter | NestHub</title>
+    <meta name="description" content="Convert images between JPG, PNG, WEBP, and BMP for free online. Browser-based privacy-first image conversion with quality control. No signup required.">
+    <meta name="keywords" content="image converter, online photo converter, convert jpg to png, convert png to webp, free image tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/image-converter.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .converter-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 50px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+        .upload-area:hover {
+            border-color: var(--accent-primary);
+            background-color: rgba(108, 99, 255, 0.05);
+        }
+        .upload-area i { font-size: 3rem; color: var(--accent-primary); opacity: 0.5; margin-bottom: 20px; }
+        
+        .image-preview {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+        .preview-img {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .control-group select, .control-group input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        
+        .convert-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .convert-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+        .convert-btn:disabled { background-color: var(--text-secondary); cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Image Converter</h1>
+            <p>High-quality image conversion between JPG, PNG, WEBP, and BMP. Fast, secure, and private.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="converter-card">
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="image-input" accept="image/*" style="display:none;">
+                    <i class="fas fa-images"></i>
+                    <h3>Select or Drag Image Here</h3>
+                    <p>Maximum quality. Your photo stays in your browser.</p>
+                </div>
+
+                <div id="converter-ui" style="display:none;">
+                    <div class="image-preview">
+                        <img id="preview" src="" class="preview-img">
+                        <div>
+                            <div id="orig-name" style="font-weight:600;">image.jpg</div>
+                            <div id="orig-size" style="color:var(--text-secondary); font-size:0.85rem;">2.4 MB</div>
+                        </div>
+                    </div>
+
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <label>Convert To</label>
+                            <select id="target-format">
+                                <option value="image/jpeg">JPG (Standard)</option>
+                                <option value="image/png">PNG (Lossless)</option>
+                                <option value="image/webp">WEBP (Modern)</option>
+                                <option value="image/bmp">BMP (Raw)</option>
+                            </select>
+                        </div>
+                        <div class="control-group" id="quality-group">
+                            <label>Quality: <span id="quality-val">90</span>%</label>
+                            <input type="range" id="quality-range" min="1" max="100" value="90">
+                        </div>
+                    </div>
+
+                    <button id="convert-btn" class="convert-btn">Convert and Download</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online Image Converter?</h2>
+            <p>The NestHub Image Converter is a sophisticated, browser-based application designed to help you transform your digital photos and graphics into different file formats without sacrificing quality. In an age where different platforms require specific image formats—JPG for websites, PNG for logos with transparency, or WEBP for lightning-fast loading—having a reliable converter is an essential part of any modern workflow.</p>
+            
+            <p>Unlike traditional online converters that require you to upload your personal photos to their servers, our tool performs the entire conversion process locally within your web browser. This **client-side processing** ensures that your images are never stored or seen by anyone else, providing the ultimate level of privacy and security for your visual content.</p>
+
+            <h2>Key Features of Our Image Tool</h2>
+            <p>Our goal was to create a tool that balances simplicity with professional-grade control. Whether you're a designer optimizing assets or a casual user just trying to make a photo compatible with a specific app, our converter delivers.</p>
+            
+            <ul>
+                <li><strong>Privacy-First Architecture:</strong> Your images are processed locally using your browser's hardware acceleration. No server uploads.</li>
+                <li><strong>Multiple Format Support:</strong> Convert easily between the world's most popular formats, including JPG, PNG, WEBP, and BMP.</li>
+                <li><strong>Granular Quality Control:</strong> Use our quality slider to find the perfect balance between file size and visual fidelity.</li>
+                <li><strong>Instant Results:</strong> No waiting for uploads or queues. Conversions happen in milliseconds.</li>
+                <li><strong>Mobile Optimized:</strong> Use the converter on the go from your smartphone or tablet with a fully responsive interface.</li>
+            </ul>
+
+            <h2>How to Convert Your Images</h2>
+            <p>Using the NestHub Image Converter is intuitive. Start by dragging your image file directly into the designated upload area or click it to browse your computer. Once your image is loaded, you will see a preview along with its current file details.</p>
+            
+            <p>Next, select your target format from the dropdown menu. If you are converting to a compressed format like JPG or WEBP, you can use the quality slider to adjust the compression level—higher values mean better quality but larger files. When you're ready, click "Convert and Download" to receive your new image file instantly.</p>
+
+            <h2>Why Export to WEBP?</h2>
+            <p>One of the standout features of our tool is support for **WEBP**, a modern image format developed by Google that provides superior lossless and lossy compression for images on the web. Using WEBP can reduce image file sizes by over 30% compared to JPG without observable loss in quality, making your websites faster and saving data for your users. Our converter makes it easy to modernize your older JPG and PNG libraries.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Will my image lose quality during conversion?</strong><br>
+                A: If you convert to a lossless format like PNG, the quality will be preserved exactly. For lossy formats like JPG or WEBP, you can control the balance using our quality slider.</p>
+                
+                <p><strong>Q: Does this tool work with large files?</strong><br>
+                A: Yes. Because the processing is local, the primary limit is your device's memory. Most modern laptops and phones can easily handle professional high-resolution photos.</p>
+                
+                <p><strong>Q: Can I convert multiple images at once?</strong><br>
+                A: Currently, this version is optimized for high-precision individual conversions. Bulk conversion features are planned for our next update.</p>
+                
+                <p><strong>Q: What is the best format for transparency?</strong><br>
+                A: If your image has a transparent background, you should use PNG or WEBP, as the JPG format does not support transparency.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/image-converter.js"></script>
+</body>
+</html>

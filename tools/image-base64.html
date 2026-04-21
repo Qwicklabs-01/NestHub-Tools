@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Base64 Image Encoder - Convert Photos to Data URI Online | NestHub</title>
+    <meta name="description" content="Convert your images to Base64 strings for free online. Generate perfectly formatted Data URIs for CSS, HTML, and JavaScript. Fast, secure, and client-side processing.">
+    <meta name="keywords" content="image to base64, png to data uri, jpg to base64, image to code, embed image in css, base64 image encoder online, free developer tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/image-base64.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .encoder-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .upload-section {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            aspect-ratio: 1/1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            cursor: pointer;
+            text-align: center;
+            background: var(--bg-secondary);
+        }
+        #preview-img { max-width: 100%; max-height: 100%; box-shadow: var(--shadow-soft); display: none; }
+
+        .tabs { display: flex; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); overflow-x: auto; }
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .tab-btn.active { color: var(--accent-primary); border-bottom: 2px solid var(--accent-primary); }
+
+        .output-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            min-height: 250px;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            border: 1px solid #333;
+        }
+        
+        .stats-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .stat-item {
+            padding: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Base64 Image Encoder</h1>
+            <p>Embed your photos directly into your code. Convert PNG, JPG, and SVG to professional Data URIs instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="encoder-container">
+                <div class="main-layout">
+                    <div class="left-col">
+                        <div class="upload-section" id="drop-zone" onclick="document.getElementById('img-input').click()">
+                            <input type="file" id="img-input" accept="image/*" style="display:none;">
+                            <div id="upload-msg">
+                                <i class="fas fa-image fa-3x" style="opacity:0.2; margin-bottom:15px; display:block;"></i>
+                                <p>Select Your Image</p>
+                            </div>
+                            <img id="preview-img">
+                        </div>
+
+                        <div class="stats-strip" id="stats-area" style="display:none;">
+                            <div class="stat-item"><span>Original:</span> <b id="size-orig">0 KB</b></div>
+                            <div class="stat-item"><span>Base64:</span> <b id="size-b64">0 KB</b></div>
+                        </div>
+                    </div>
+
+                    <div class="right-col">
+                        <div id="output-area" style="display:none;">
+                            <div class="tabs">
+                                <button class="tab-btn active" data-format="uri">Data URI</button>
+                                <button class="tab-btn" data-format="raw">Raw Base64</button>
+                                <button class="tab-btn" data-format="img">IMG Tag</button>
+                                <button class="tab-btn" data-format="css">CSS Snippet</button>
+                                <button class="tab-btn" data-format="scss">SCSS Var</button>
+                            </div>
+                            <div class="output-box" id="b64-output">
+                                <!-- Code injected here -->
+                            </div>
+                            <button id="btn-copy" class="btn-large" style="width:100%; padding:15px; background:var(--accent-primary); color:white; border:none; margin-top:15px; border-radius:8px; font-weight:700; cursor:pointer;">
+                                <i class="fas fa-copy"></i> Copy to Clipboard
+                            </button>
+                        </div>
+                        <div id="placeholder-msg" style="height:350px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border-color); border-radius:8px; opacity:0.3; background:var(--bg-secondary);">
+                            <p>Upload an image to see the encoded result</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is professional Base64 Image Encoding?</h2>
+            <p>Base64 Image Encoding is a technical method used to represent binary image data as a string of printable ASCII characters. This transformation allows developers to include images directly within a document's source code (HTML, CSS, or JavaScript) using a **Data URI**. Instead of the browser making a separate network request to fetch an image file from a server, it reads the pixel data directly from the code, allowing for "Zero-Latency" rendering of small assets like icons, logos, and UI markers.</p>
+            
+            <p>The NestHub Base64 Image Encoder is a high-performance utility designed for the modern web architect. It goes beyond simple string conversion by providing pre-formatted snippets for every technical use case—whether you're styling a high-speed landing page with CSS background images or embedding a logo into a portable single-file HTML document. As with all NestHub components, the encoder is 100% client-side, ensuring your proprietary visual assets are **never uploaded to a remote server**.</p>
+
+            <h2>Why Developers Embed Images with Base64</h2>
+            <p>While large photographs should still be hosted externally, Base64 encoding provides strategic advantages for specific elements within a website's resource tree:</p>
+            
+            <ul>
+                <li><strong>Eliminating HTTP Requests:</strong> Every external image requires a new handshake between the browser and the server. For 20 small icons, this adds up. Base64 combines them into the initial HTML/CSS download.</li>
+                <li><strong>Portable Single-File Sites:</strong> Create completely self-contained landing pages or email templates that don't rely on external CDN hosting for their visuals.</li>
+                <li><strong>Prevention of Flash of Unstyled Content (FOUC):</strong> By embedding your logo in the CSS, you ensure it appears the moment the first frame is painted, providing a more professional "premium" user experience.</li>
+                <li><strong>Cache Synchronization:</strong> When the image is inside the CSS or JS file, it is cached alongside the code, ensuring they are always in sync and eliminating "Missing Asset" errors.</li>
+                <li><strong>Asset Security:</strong> Since the conversion happens locally, your secure internal mockups or draft assets are never exposed to the wider internet during the encoding process.</li>
+            </ul>
+
+            <h2>How to Use the Base64 Image Tool</h2>
+            <p>The workflow is optimized for speed. First, upload your image (PNG, SVG, and WEBP are the most popular choices for embedding). Our tool will instantly display a **Preview** and calculate both the **Original Size** and the **Base64 Size**. Second, select your **Output Format**. We provide multiple professional snippets:</p>
+            
+            <ul>
+                <li><strong>Data URI:</strong> The complete source string starting with `data:image/...`.</li>
+                <li><strong>IMG Tag:</strong> A ready-to-paste `<img src="...">` tag for your HTML templates.</li>
+                <li><strong>CSS Snippet:</strong> An optimized `background-image: url(...)` declaration for your global stylesheet.</li>
+                <li><strong>SCSS/LESS Variable:</strong> A formatted variable declaration (e.g. `$logo-base64: "..."`) for usage in modern pre-processors.</li>
+            </ul>
+
+            <h2>Performance Considerations and Best Practices</h2>
+            <p>Professional developers understand that Base64 encoding increases the raw file size by approximately 33%. NestHub provides real-time statistics so you can make informed decisions. We generally recommend Base64 for assets under **5-10 KB**. Using our tool to optimize your site's delivery is part of a comprehensive SEO and performance audit. It represents the "Digital Sovereignty" that every developer needs to maintain high-quality, high-performance web products. Encode your assets today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Will Base64 images slow down my SEO?</strong><br>
+                A: If used for all images, yes. If used for small icons and UI elements, it actually improves SEO by decreasing your total "Request Count" and improving your Core Web Vitals.</p>
+                
+                <p><strong>Q: Does the tool support SVG?</strong><br>
+                A: Yes. Encoding SVGs as Base64 is a very common practice for maintainable CSS background icons. We recommend using our "SVG Optimizer" (Batch 5) before encoding for minimum file size.</p>
+                
+                <p><strong>Q: Why is the Base64 string so much larger?</strong><br>
+                A: Base64 uses only 6 bits for every 8 bits of original data. This overhead is what results in the ~33% increase in character count.</p>
+                
+                <p><strong>Q: Is this tool free and secure?</strong><br>
+                A: Yes. All processing is 100% front-end. We do not store your images, and we do not use your data for AI training or analytics.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/image-base64.js"></script>
+</body>
+</html>

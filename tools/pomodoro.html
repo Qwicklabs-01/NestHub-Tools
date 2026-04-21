@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Pomodoro Timer - Professional Focus and Break Manager | NestHub</title>
+    <meta name="description" content="Boost your productivity with our free online Pomodoro timer. Manage focus sessions and breaks effectively with customizable intervals and browser notifications.">
+    <meta name="keywords" content="pomodoro timer online, productivity tool, focus timer, study timer, 25 minute timer, time management tool, free productivity aid">
+    <link rel="canonical" href="https://multitool.example.com/tools/pomodoro.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .pomo-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            box-shadow: var(--shadow-soft);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .timer-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 10px solid var(--bg-secondary);
+            margin: 0 auto 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle, var(--bg-secondary) 60%, transparent 100%);
+        }
+        .timer-display { font-size: 5rem; font-weight: 800; color: var(--accent-primary); font-variant-numeric: tabular-nums; }
+        
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .mode-btn {
+            padding: 10px 25px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .mode-btn.active { background: var(--accent-primary); color: white; border-color: var(--accent-primary); }
+
+        .controls { display: flex; gap: 20px; justify-content: center; }
+        .ctrl-btn {
+            width: 60px; height: 60px; border-radius: 50%; border: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; transition: transform 0.2s ease;
+        }
+        .btn-start { background: var(--accent-primary); color: white; }
+        .btn-reset { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .ctrl-btn:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Pomodoro Focus Timer</h1>
+            <p>Master your time and eliminate distractions. Use the scientifically-backed Pomodoro technique to achieve deep focus and consistent productivity.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="pomo-container">
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-time="1500" data-mode="focus">Work Focus</button>
+                    <button class="mode-btn" data-time="300" data-mode="short">Short Break</button>
+                    <button class="mode-btn" data-time="900" data-mode="long">Long Break</button>
+                </div>
+
+                <div class="timer-circle">
+                    <div class="timer-display" id="time-left">25:00</div>
+                </div>
+
+                <div class="controls">
+                    <button class="ctrl-btn btn-reset" id="reset-timer" title="Reset"><i class="fas fa-sync-alt"></i></button>
+                    <button class="ctrl-btn btn-start" id="start-timer" title="Start/Pause"><i class="fas fa-play"></i></button>
+                    <button class="ctrl-btn btn-reset" id="toggle-notif" title="Enable Notifications"><i class="fas fa-bell"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Pomodoro Technique?</h2>
+            <p>The Pomodoro Technique is a world-renowned time management method developed by Francesco Cirillo in the late 1980s. It uses a timer to break work into intervals, traditionally 25 minutes in length, separated by short breaks. Each interval is known as a "pomodoro," from the Italian word for "tomato," after the tomato-shaped kitchen timer that Cirillo used as a university student. This technique is designed to provide the brain with short, high-intensity bursts of focus followed by restorative recovery periods, preventing the mental fatigue and burnout common in long, unstructured work sessions.</p>
+            
+            <p>The NestHub Pomodoro Timer is a professional-grade productivity utility designed for deep work. It combines a minimalist, aesthetic interface with high-performance notification logic to keep you on track without adding to your digital clutter. Because it operates **entirely in your local browser**, your work sessions and time-tracking data remain 100% private. It is a secure, premium, and free environment to help you master your productivity.</p>
+
+            <h2>Scientific Benefits of Time-Boxed Focus</h2>
+            <p>Implementing a structured timer into your workflow offers several neurologically-backed advantages:</p>
+            
+            <ul>
+                <li><strong>Combatting Procrastination:</strong> By committing to just 25 minutes of work, the "Barrier to Entry" for a task is significantly lowered. It is much easier to start a task when you know a break is guaranteed in the near future.</li>
+                <li><strong>The Zeigarnik Effect:</strong> Short breaks allow the brain to process information in the background (diffuse mode), often leading to "Eureka" moments and creative breakthroughs once you return to the task.</li>
+                <li><strong>Managing Distractions:</strong> When a distraction arises during a session, the Pomodoro core principle is to "Inform, Negotiate, and Call Back." The timer creates a boundary that protects your "Flow State."</li>
+                <li><strong>Sustained Energy:</strong> Regular breaks prevent the physical and mental cumulative fatigue that occurs during 4-hour "Crunches." You will find that your output at the end of the day is as high as it was at the beginning.</li>
+            </ul>
+
+            <h2>How to Use the Focus Manager Tool</h2>
+            <p>Achieving peak performance is a simple cycle. First, select your mode using the **Mode Selector**. Use "Work Focus" for your deep-work sessions (25 minutes). After four sessions, treat yourself to a "Long Break" (15 minutes). Second, click the **Play** button to begin. Our tool will dynamically update the page title in your browser tab, allowing you to see your remaining time even if you are working in another window.</p>
+            
+            <p>Third, enable **Notifications**. When the timer reaches zero, NestHub will fire a system-level notification and a subtle audio tone, ensuring you never miss a break even if you are deep in thought. Finally, use the **Reset** button if you are interrupted or need to restart your session. For best results, we recommend pairing this tool with a "To-Do" list (found elsewhere in our suite) to pre-plan your intervals before you start. This combination of goal-setting and time-boxing is the professional standard for elite productivity.</p>
+
+            <h2>Your Privacy and Productivity Sovereign</h2>
+            <p>NestHub provides this utility to help the global community of students, developers, and knowledge workers achieve more with less stress. We believe that your productivity data should belong to you, which is why our timer requires no login and logs no data. It is a premium, free tool designed to simplify your journey toward professional excellence. Start your first session today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Why 25 minutes?</strong><br>
+                A: 25 minutes is the "Sweet Spot" identified by research—long enough to achieve a flow state, but short enough to remain manageable for the brain's focus reserves.</p>
+                
+                <p><strong>Q: Do I lose my progress if I close the tab?</strong><br>
+                A: To maintain maximum privacy, session data is not stored on a server. However, because our tool is lightweight, we recommend pinning the tab during your work day.</p>
+                
+                <p><strong>Q: Is there a sound alert?</strong><br>
+                A: Yes. When the timer finishes, a professional "Zen" chime will play. You must interact with the page (click) at least once for the browser to allow the audio to trigger.</p>
+                
+                <p><strong>Q: Can I change the session lengths?</strong><br>
+                A: The default 25/5/15 intervals are the standard Pomodoro settings. We are working on a custom setting feature for our next update!</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/pomodoro.js"></script>
+</body>
+</html>

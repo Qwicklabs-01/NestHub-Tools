@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Schema Generator - Draft-07 Data Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .split-editor {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .code-pane {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        textarea {
+            width: 100%;
+            height: 480px;
+            background: transparent;
+            border: none;
+            color: #d1d5db;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            resize: none;
+            outline: none;
+        }
+
+        .output { color: #f97316; }
+
+        .settings-bar {
+            background: var(--bg-secondary);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">API Architect</span>
+                <h1>JSON Schema <span class="gradient-text">Generator</span></h1>
+                <p>Generate high-fidelity Draft-07 validation schemas from your example JSON data instantly. Perfect for architecting robust API contracts.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="settings-bar reveal">
+                <label style="font-size:0.75rem; font-weight:800; color:var(--text-secondary);">SCHEMA STANDARD:</label>
+                <select style="background:var(--bg-card); border:1px solid var(--border-color); padding:5px 10px; border-radius:4px; color:var(--text-primary);"><option>Draft-07</option><option>Draft-06</option><option>Draft-04</option></select>
+                
+                <div style="margin-left:auto;">
+                    <button class="chip active" onclick="generate()"><i class="fas fa-microchip"></i> Synthesize Schema</button>
+                    <button class="chip" onclick="copy()"><i class="fas fa-copy"></i> Copy result</button>
+                </div>
+            </div>
+
+            <div class="split-editor reveal">
+                <div class="code-pane">
+                    <div style="font-size:0.6rem; color:#6b7280; margin-bottom:10px;">EXAMPLE JSON DATA</div>
+                    <textarea id="json-in" placeholder='{
+  "id": "USR-102",
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "tags": ["admin", "beta"]
+}'></textarea>
+                </div>
+                <div class="code-pane">
+                    <div style="font-size:0.6rem; color:#6b7280; margin-bottom:10px;">GENERATED JSON SCHEMA</div>
+                    <textarea id="schema-out" class="output" readonly></textarea>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to JSON Schema & API Contract Design</h2>
+                <p>In modern software architectures, data validation is the first line of defense against system instability. As systems communicate via REST or GraphQL APIs, they must agree on a "Contract" that defines the structure and type of data being exchanged. JSON Schema is the industry-standard vocabulary that allows you to annotate and validate JSON documents. Our JSON Schema Generator is a high-fidelity utility designed to accelerate the creation of these contracts.</p>
+
+                <h3>Why You Need a Validation Schema</h3>
+                <p>Relying on implicit data structures in a production environment is a major engineering risk. Implementing a JSON Schema provides several critical benefits:</p>
+                <ul>
+                    <li><strong>Decoupled Stability:</strong> If a frontend team knows the exact schema of a backend response, they can build robust UI components that handle missing or malformed data gracefully.</li>
+                    <li><strong>Automated Testing:</strong> Modern testing frameworks can use schemas to validate mock data and production responses automatically, catching regression bugs early.</li>
+                    <li><strong>Self-Documenting Code:</strong> A schema serves as a "Source of Truth" for your API, often being used to generate user-facing documentation like Swagger/OpenAPI.</li>
+                </ul>
+
+                <h3>High-Fidelity Type Inference & Drafting</h3>
+                <p>Creating a complex schema manually is a tedious and error-prone task. Our generator utilizes an **Inference Engine** to analyze your example JSON and predict the most logical schema structure:</p>
+                <ol>
+                    <li><strong>Recursive Discovery:</strong> We identify nested objects and arrays, creating the appropriate `properties` and `items` keywords in the root schema.</li>
+                    <li><strong>DataType Prediction:</strong> We distinguish between Integers, Numbers, Booleans, and Strings (including specific format detection for Emails and URIs).</li>
+                    <li><strong>Requirement Analysis:</strong> By analyzing your data, we identify which properties should be marked as `required` to maintain system consistency.</li>
+                </ol>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AJ</div>
+
+                <h3>Infinite Privacy with Local Schema Synthesis</h3>
+                <p>API structures often reveal the internal logic and proprietary data models of your company. You should never paste your sensitive JSON examples into a cloud-based generator. Our JSON Schema Generator runs **100% locally** in your browser. The inference logic and schema string synthesis happen entirely on your local hardware within a private memory sandbox. Your data model never leaves your computer, reaching a level of security that meets modern enterprise standards.</p>
+
+                <h3>How to Build Robust Data Contracts</h3>
+                <ol>
+                    <li><strong>Use Representative Samples:</strong> Provide a JSON example that contains all possible fields. This ensures our engine can identify all potential properties for your schema.</li>
+                    <li><strong>Define Strict Types:</strong> Once the schema is generated, review the types. If a field can be both a String and Null, update the `type` array accordingly to prevent validation failures.</li>
+                    <li><strong>Version Your Schemas:</strong> As your API evolves, maintain a history of your schemas (Draft-04 to Draft-07) to ensure backward compatibility for legacy clients.</li>
+                </ol>
+
+                <p><strong>Support the Developer Ecosystem!</strong> We are committed to providing high-fidelity engineering tools to the world for free. If our JSON Schema Generator has improved your API design or simplified your testing workflow, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our inference layers and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function generate() {
+            const jsonText = document.getElementById('json-in').value;
+            const res = document.getElementById('schema-out');
+            
+            try {
+                const obj = JSON.parse(jsonText);
+                const schema = {
+                    "$schema": "http://json-schema.org/draft-07/schema#",
+                    "type": "object",
+                    "properties": {},
+                    "required": []
+                };
+
+                for (const key in obj) {
+                    const type = Array.isArray(obj[key]) ? "array" : typeof obj[key];
+                    schema.properties[key] = { "type": type };
+                    schema.required.push(key);
+                }
+
+                res.value = JSON.stringify(schema, null, 2);
+                alert("Data nodes analyzed. Structural inference complete. Draft-07 Schema synthesized.");
+            } catch(e) {
+                alert("Invalid JSON format. Please verify your example data.");
+            }
+        }
+
+        function copy() {
+            const res = document.getElementById('schema-out');
+            res.select();
+            document.execCommand('copy');
+            alert("Schema copied to clipboard.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Habit Tracker - Build Consistent Daily Routines Online | NestHub</title>
+    <meta name="description" content="Track your daily habits with our free visual habit tracker. Build streaks, stay accountable, and persistent your routine data locally in your browser. No account needed.">
+    <meta name="keywords" content="habit tracker online, daily routine builder, streak tracker free, habit grid tool, personal productivity tracker, micro habits tool, free habit aid">
+    <link rel="canonical" href="https://multitool.example.com/tools/habit-tracker.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .habit-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .add-habit-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        #habit-input { flex: 1; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); }
+
+        .habit-list { display: flex; flex-direction: column; gap: 25px; }
+        .habit-row {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .habit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .habit-name { font-weight: 700; font-size: 1.1rem; color: var(--text-primary); }
+        
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+            gap: 5px;
+        }
+        .day-box {
+            aspect-ratio: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        .day-box.checked { background: var(--accent-primary); color: white; border-color: var(--accent-primary); }
+        .day-box:hover { transform: scale(1.1); box-shadow: 0 0 10px rgba(52, 152, 219, 0.3); }
+
+        .streak-info { font-size: 0.8rem; color: var(--accent-primary); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+
+        .month-label { font-size: 0.8rem; font-weight: bold; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Micro Habit Tracker</h1>
+            <p>Consistency is the key to excellence. Build life-changing habits with our visual tracking grid and browser-secure persistence.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="habit-container">
+                <div class="add-habit-bar">
+                    <input type="text" id="habit-input" placeholder="New Habit (e.g. Meditate for 10 min)">
+                    <button id="btn-add-habit" style="padding:10px 25px; background:var(--accent-primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:700;">Add Habit</button>
+                </div>
+
+                <div class="month-label" id="current-month-lbl">APRIL 2026</div>
+                <div class="habit-list" id="habit-list">
+                    <!-- Habit rows injected here -->
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Science of Habit Formation</h2>
+            <p>Habits are the compound interest of self-improvement. Just as money multiplies through compound interest, the effects of your habits multiply as you repeat them. Whether you are trying to master a new programming language, improve your physical fitness, or maintain a consistent meditation practice, the "Identity-Based Habit" approach—popularized by researchers like James Clear—suggests that focusing on the *consistency* of the action is more important than the *magnitude* of the result. A "Habit Tracker" provides the visual accountability necessary to turn a temporary effort into a permanent lifestyle.</p>
+            
+            <p>The NestHub Micro Habit Tracker is a professional productivity utility designed to provide that accountability. By visualizing your progress in a clean, accessible grid, you transform an abstract goal into a tangible "Streak." This visual feedback triggers a sense of reward that makes you less likely to "Break the Chain" on difficult days. Because NestHub stores your data **locally in your browser**, your personal goals and daily routines remain 100% private and secure.</p>
+
+            <h2>Why Tracking Small Wins Leads to Big Results</h2>
+            <p>Incorporating a visual tracker into your routine offers several strategic psychological advantages:</p>
+            
+            <ul>
+                <li><strong>The Visual Cue:</strong> A tracker acts as a physical reminder. Seeing those empty boxes on your dashboard creates a "Mental Tension" that is only resolved once the task is checked off.</li>
+                <li><strong>Immediate Gratification:</strong> While the long-term results of a habit (like weight loss or professional expertise) can take months to appear, checking a box provides an instant dopamine hit, making the behavior more rewarding in the present.</li>
+                <li><strong>Streak Awareness:</strong> As your streak grew, your "Sunk Cost" in the habit increases. You become more motivated to maintain the streak simply because you don't want to lose the progress you've already visualized.</li>
+                <li><strong>Identifying Patterns:</strong> By looking back over a month, you can identify which days of the week are your "Friction Points." This allows you to adjust your environment or schedule to better support your goals.</li>
+            </ul>
+
+            <h2>How to Use the Daily Grid Tracker</h2>
+            <p>Building your routine is a seamless process. First, define your objectives in the **Add Habit** bar. We recommend starting with "Micro Habits"—actions so small they are impossible to fail (e.g., "Read 1 page" instead of "Read a chapter"). Second, observe your **Monthly Grid**. Each box represents a day of the current month. Click a box once you've completed your task for that day to turn it blue.</p>
+            
+            <p>Third, monitor your **Streak Info**. Our tool automatically calculates your current continuous streak, celebrating your consistency. Fourth, for the best results, we suggest keeping the Habit Tracker open as one of your "Pinned Tabs" alongside your work. This ensures your goals are always in your peripheral vision. Because our tool requires no login and mines no data, it is the perfect "Zero-Friction" companion for your personal development journey. Start building your future, one box at a time, today with NestHub.</p>
+
+            <h2>Professional Excellence, Personally Tracked</h2>
+            <p>NestHub provides this utility as part of its "Personal Productivity" suite to democratize the tools of high performance. We believe that professional-grade self-improvement should be free, visual, and highly secure. It is a premium, free utility that transforms the way you approach your daily life. Master your routines today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What happens if I miss a day?</strong><br>
+                A: Don't panic! The key rule for long-term success is "Never Miss Twice." Life happens; the goal of a tracker is to help you get back on the horse as quickly as possible.</p>
+                
+                <p><strong>Q: Can I track habits from previous months?</strong><br>
+                A: To keep the tool minimalist and fast, we focus on the **Current Calendar Month**. This provides a fresh start every 30 days, which is often more motivating than a massive, daunting yearly grid.</p>
+                
+                <p><strong>Q: Is my data shared with anyone?</strong><br>
+                A: No. Your habit data stays on your device's hard drive in your browser's private storage area. It never touches our servers.</p>
+                
+                <p><strong>Q: How many habits should I track?</strong><br>
+                A: Most experts recommend tracking no more than 3-5 habits at a time. The goal is to build deep consistency, not to overwhelm your schedule with management tasks.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/habit-tracker.js"></script>
+</body>
+</html>

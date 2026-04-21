@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Loan Comparison Tool - Compare Interest Rates & Terms | NestHub</title>
+    <meta name="description" content="Compare two loans side-by-side with our free professional tool. Analyze monthly payments, interest savings, and total cost of borrowing for mortgages, auto loans, and personal credit.">
+    <meta name="keywords" content="loan comparison tool, compare mortgage rates, interest savings calculator, side-by-side loan check, refinance calculator, loan term comparison">
+    <link rel="canonical" href="https://multitool.example.com/tools/loan-compare.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .compare-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            position: relative;
+        }
+        @media (max-width: 800px) { .comparison-grid { grid-template-columns: 1fr; } }
+        
+        .comparison-grid::after {
+            content: "VS";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            z-index: 2;
+        }
+        @media (max-width: 800px) { .comparison-grid::after { display: none; } }
+
+        .loan-pane {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+        }
+        .pane-header {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--text-primary);
+        }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: bold; margin-bottom: 5px; opacity: 0.7; }
+        .input-wrapper { position: relative; }
+        .input-wrapper span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-weight: bold; font-size: 0.9rem; }
+        .input-wrapper input {
+            width: 100%;
+            padding: 10px 10px 10px 30px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .pane-results {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--border-color);
+        }
+        .res-line { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; }
+        .res-line b { color: var(--accent-primary); }
+
+        .savings-hero {
+            background: #2ecc7122;
+            border: 2px solid #2ecc71;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            display: none;
+        }
+        .savings-hero .val { font-size: 2.5rem; font-weight: 800; color: #27ae60; display: block; }
+        .savings-hero .lbl { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Loan Comparison Tool</h1>
+            <p>Optimize your borrowing. Compare two loan scenarios side-by-side to find the lowest interest and monthly payments.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="compare-container">
+                <div class="comparison-grid">
+                    <!-- Loan A -->
+                    <div class="loan-pane" id="pane-a">
+                        <div class="pane-header">Loan Scenario A</div>
+                        <div class="input-group">
+                            <label>Loan Amount</label>
+                            <div class="input-wrapper"><span>$</span><input type="number" id="amt-a" value="300000"></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Interest Rate (%)</label>
+                            <div class="input-wrapper" style="padding-left:0;"><input type="number" id="rate-a" value="7.0" style="padding-left:15px;"></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Term (Years)</label>
+                            <div class="input-wrapper" style="padding-left:0;"><input type="number" id="term-a" value="30" style="padding-left:15px;"></div>
+                        </div>
+                        <div class="pane-results">
+                            <div class="res-line"><span>Monthly Payment:</span> <b id="pay-a">$0</b></div>
+                            <div class="res-line"><span>Total Interest:</span> <b id="int-a">$0</b></div>
+                            <div class="res-line"><span>Total Cost:</span> <b id="cost-a">$0</b></div>
+                        </div>
+                    </div>
+
+                    <!-- Loan B -->
+                    <div class="loan-pane" id="pane-b">
+                        <div class="pane-header" style="color:#2ecc71;">Loan Scenario B</div>
+                        <div class="input-group">
+                            <label>Loan Amount</label>
+                            <div class="input-wrapper"><span>$</span><input type="number" id="amt-b" value="300000"></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Interest Rate (%)</label>
+                            <div class="input-wrapper" style="padding-left:0;"><input type="number" id="rate-b" value="6.5" style="padding-left:15px;"></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Term (Years)</label>
+                            <div class="input-wrapper" style="padding-left:0;"><input type="number" id="term-b" value="30" style="padding-left:15px;"></div>
+                        </div>
+                        <div class="pane-results">
+                            <div class="res-line"><span>Monthly Payment:</span> <b id="pay-b">$0</b></div>
+                            <div class="res-line"><span>Total Interest:</span> <b id="int-b">$0</b></div>
+                            <div class="res-line"><span>Total Cost:</span> <b id="cost-b">$0</b></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="savings-hero" id="savings-hero">
+                    <span class="lbl" id="savings-lbl">Potential Interest Savings</span>
+                    <span class="val" id="savings-val">$35,400</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>Why Use a Loan Comparison Tool?</h2>
+            <p>Choosing a loan is one of the most critical financial decisions an individual or business will ever make. Whether you are shopping for a mortgage, an auto loan, or a personal line of credit, the raw numbers—interest rates, terms, and principals—can be deceptively complex. Small differences in an annual percentage rate (APR) can balloon into thousands of dollars of difference over the life of the loan. A **Loan Comparison Tool** allows you to strip away the marketing jargon and perform a side-by-side technical analysis of two different borrowing scenarios.</p>
+            
+            <p>The NestHub Loan Comparison utility is a professional-grade environment designed for precision fiscal benchmarking. By modeling two scenarios simultaneously, you can instantly see which deal provides the lowest monthly burden and which provides the most significant long-term savings. Our tool operates **entirely in your browser**, ensuring that your private loan quotes and financial strategies are never transmitted to a server, providing you with total digital sovereignty.</p>
+
+            <h2>Analyzing Interest Savings and Cash Flow</h2>
+            <p>Our tool identifies the two most important levers in any debt agreement: Monthly Cash Flow and Lifetime Cost.</p>
+            
+            <ul>
+                <li><strong>Monthly Payment Comparison:</strong> A lower interest rate usually results in more "Room in your Budget" every month. Our tool highlights the difference so you can decide if the extra cash flow is worth any potential trade-offs in fees or term length.</li>
+                <li><strong>Total Interest Savings:</strong> This is the most vital metric for long-term wealth building. By comparing a 15-year mortgage against a 30-year mortgage, for example, you can visually see the massive reduction in interest paid to the bank, even if the monthly payment is higher.</li>
+                <li><strong>The Refinance Benchmark:</strong> Use this tool to compare your *current* loan against a *new* refinance offer. If the "Total Cost" of the new scenario (including any closing costs you add to the principal) is lower than your current path, you have a data-driven reason to proceed.</li>
+            </ul>
+
+            <h2>How to Benchmark Your Loan Options</h2>
+            <p>Comparing is a seamless process. First, fill out **Scenario A** with your baseline data (or current loan). Second, fill out **Scenario B** with the alternative offer. Third, review the **Pane Results** for each side. Our tool instantly calculates the "Total Interest" which represents the true "price" of the money you are borrowing.</p>
+            
+            <p>Finally, look at the **Savings Hero** section at the bottom. This dynamic block automatically identifies the "Cheaper" loan and calculates the exact dollar amount you will save by choosing it. For best results, ensure you include any loan origination fees or "Points" in your principal amount to get a true 1:1 comparison. Professionals use these side-by-side metrics to walk into bank meetings with the data needed to negotiate better terms.</p>
+
+            <h2>Financial Decision Making for the Modern Era</h2>
+            <p>NestHub provides this utility to democratize the power of financial auditing. We believe that everyone should have the ability to run "What-If" scenarios without the need for complex spreadsheets or high-fee financial advisors. It is a premium, free tool designed to simplify your journey toward financial freedom. Optimize your borrowing strategy today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Should I choose the lowest monthly payment?</strong><br>
+                A: Not necessarily. Often, the loan with the lowest monthly payment has a longer term, meaning you will pay significantly more in total interest over time. Check the "Total Cost" field to see the big picture.</p>
+                
+                <p><strong>Q: Does this work for credit cards?</strong><br>
+                A: Yes. For high-interest debt like credit cards, use the tool to compare your current high interest against a lower-interest consolidation loan to see how much faster you could be debt-free.</p>
+                
+                <p><strong>Q: Can I compare a 15-year vs a 30-year loan?</strong><br>
+                A: Absolutely. This is the most common use case. You will quickly see that while Scenario A (30yr) is cheaper per month, Scenario B (15yr) saves a fortune in total interest.</p>
+                
+                <p><strong>Q: What if the loan amounts are different?</strong><br>
+                A: The tool supports different principal amounts for each scenario, which is helpful if one lender is offering a larger loan than another.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/loan-compare.js"></script>
+</body>
+</html>

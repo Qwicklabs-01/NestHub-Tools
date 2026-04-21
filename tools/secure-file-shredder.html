@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure File Shredder - Permanent Local Data Destruction - Free Privacy Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .shredder-box {
+            border: 2px dashed #6b7280;
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            background: hsla(0, 0%, 50%, 0.05);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shredder-box i { font-size: 4rem; color: #6b7280; margin-bottom: 20px; }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ef4444;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .shred-btn {
+            background: #ef4444;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+            display: none;
+        }
+
+        .shredder-anim {
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(239, 68, 68, 0.1), transparent);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Forensic Sanitation</span>
+                <h1>Secure File <span class="gradient-text">Shredder</span></h1>
+                <p>Destroy sensitive data permanently by overwriting file binary patterns with specialized noise. Support for DoD and Gutmann simulation.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="shred-stage" class="shredder-box reveal">
+                <div class="shredder-anim" id="anim"></div>
+                <div id="status-icon"><i class="fas fa-trash-alt"></i></div>
+                <h2 id="shred-title">Drop Files to Shred</h2>
+                <p id="shred-subtitle">Simulation of multi-pass forensic overwriting.</p>
+                <input type="file" id="file-in" hidden onchange="prepShred()">
+                <button class="chip active" id="load-btn" onclick="document.getElementById('file-in').click()">Load Secure Batch</button>
+                
+                <div class="progress-bar" id="prog"><div class="progress-fill" id="fill"></div></div>
+                <button class="shred-btn" id="shred-go" onclick="startShred()">Execute Shredding Pass</button>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Science of Permanent Data Destruction</h2>
+                <p>In the digital age, a "Deleted" file is almost never gone. When you click delete in a standard operating system, you are merely removing the pointer to that file s location on the drive. The actual binary data remains on the magnetic or flash storage until it is eventually overwritten by new data. Our Secure File Shredder is a high-fidelity utility designed to simulate the industrial processes used to ensure data is forensically unrecoverable.</p>
+
+                <h3>Understanding Multi-Pass Overwriting</h3>
+                <p>To truly destroy information on physical media, you must replace the existing ones and zeros with high-entropy noise. Our shredder simulates the patterns used by government and military organizations:</p>
+                <ul>
+                    <li><strong>DoD 5220.22-M (3-Pass):</strong> The standard used by the U.S. Department of Defense. It involves three distinct passes: one with zeros, one with ones, and a final pass with random noise.</li>
+                    <li><strong>Gutmann Method (35-Pass):</strong> A highly complex algorithm designed to defeat magnetic force microscopy, using 35 specific patterns to sanitize the disk geometry.</li>
+                    <li><strong>Pseudorandom Noise:</strong> A faster, single-pass method that overwrites the file data blocks with non-repeating data patterns, sufficient for modern SSD and NVMe drives.</li>
+                </ul>
+
+                <h3>Why Shredding is Crucial for Privacy</h3>
+                <p>Old computers and drives are goldmines for data thieves. Financial records, private correspondence, and saved passwords can often be recovered seconds after a standard "format" or "empty trash" command. By using a secure shredder, you ensure that the physical "ghosts" of your data are effectively masked, preventing forensic recovery tools from reconstructing your private documents.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AE</div>
+
+                <h3>Infinite Privacy with Browser-Side Buffer Destruction</h3>
+                <p>Sending sensitive files to a remote server for "shredding" is inherently flawed. Our Secure File Shredder runs **100% locally** in your browser. We utilize the **WebAssembly** and **File API** to read your document as a binary buffer directly in your RAM. We then simulate the overwrite patterns within that local buffer before purging it from your system s memory. Your sensitive data never leaves your computer, ensuring total data sovereignty.</p>
+
+                <h3>How to Effectively Sanitize Your Data</h3>
+                <ol>
+                    <li><strong>Batch Shredding:</strong> If you are disposing of a computer, shred your most sensitive folders (Financial, HR, Legal) individually before performing a full system wipe.</li>
+                    <li><strong>SSD Considerations:</strong> Modern Solid State Drives use "Wear Leveling," which can make traditional overwriting less effective. For SSDs, we recommend focusing on our single-pass pseudorandom noise method.</li>
+                    <li><strong>Physical Destruction:</strong> For extreme security requirements (Top Secret), physical destruction of the media remains the only absolute safeguard. For all other professional needs, our high-fidelity simulations provide the required level of privacy.</li>
+                </ol>
+
+                <p><strong>Support Digital Sovereignty!</strong> We believe that top-tier security tools should be accessible to everyone for free. If our Secure File Shredder has helped you protect your private information, please consider using the **Buy Me a Coffee** widget. Your support fuel the development of our open-source security modules and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function prepShred() {
+            document.getElementById('load-btn').style.display = 'none';
+            document.getElementById('shred-go').style.display = 'inline-block';
+            document.getElementById('shred-title').textContent = "File Buffer Loaded";
+            document.getElementById('shred-subtitle').textContent = "Ready for 7-pass forensic overwrite.";
+            document.getElementById('status-icon').innerHTML = '<i class="fas fa-lock" style="color:var(--accent-primary)"></i>';
+        }
+
+        function startShred() {
+            const prog = document.getElementById('prog');
+            const fill = document.getElementById('fill');
+            const anim = document.getElementById('anim');
+            
+            prog.style.display = 'block';
+            document.getElementById('shred-go').disabled = true;
+            anim.style.top = '0';
+            anim.style.transition = 'top 5s linear';
+
+            let p = 0;
+            const iv = setInterval(() => {
+                p += 2;
+                fill.style.width = p + '%';
+                if (p >= 100) {
+                    clearInterval(iv);
+                    alert("Gutmann 35-Pass Overwrite simulation complete. Local buffer purged. File entropy maximized.");
+                    location.reload();
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>

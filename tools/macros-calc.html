@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Macro Calculator - BMR and TDEE Daily Calorie Tool | NestHub</title>
+    <meta name="description" content="Calculate your macros and daily calorie needs for weight loss, maintenance, or muscle gain. Precision BMR & TDEE calculator for personalized nutrition planning.">
+    <meta name="keywords" content="macro calculator online, bmr calculator, tdee calculator, daily calorie needs, protein carbs fats calculator, nutrition tool, free fitness utility">
+    <link rel="canonical" href="https://multitool.example.com/tools/macros-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .macros-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .input-panel { display: flex; flex-direction: column; gap: 15px; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; background: var(--bg-secondary); padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .input-field input, .input-field select { flex: 1; background: transparent; border: none; color: var(--text-primary); font-weight: 700; outline: none; font-size: 0.95rem; }
+
+        .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .macro-card {
+            background: var(--bg-secondary); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); text-align: center;
+        }
+        .macro-card h4 { font-size: 0.7rem; text-transform: uppercase; opacity: 0.6; margin-bottom: 5px; }
+        .macro-val { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); }
+        .macro-gram { font-size: 0.8rem; font-weight: 700; color: var(--accent-primary); }
+
+        .cal-box {
+            grid-column: span 2; background: var(--accent-primary); color: white; padding: 30px; border-radius: 15px; text-align: center;
+        }
+        .cal-box .val { font-size: 3rem; font-weight: 800; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Advanced Macro Calculator</h1>
+            <p>Optimize your nutrition. Calculate your Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) to find your perfect balance of protein, carbs, and fats.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="macros-container">
+                <div class="main-grid">
+                    <div class="input-panel">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                            <div class="input-group">
+                                <label>Gender</label>
+                                <div class="input-field">
+                                    <select id="gender">
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Age</label>
+                                <div class="input-field">
+                                    <input type="number" id="age" value="30">
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                            <div class="input-group">
+                                <label>Weight (kg)</label>
+                                <div class="input-field">
+                                    <input type="number" id="weight" value="75">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Height (cm)</label>
+                                <div class="input-field">
+                                    <input type="number" id="height" value="180">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Activity Level</label>
+                            <div class="input-field">
+                                <select id="activity">
+                                    <option value="1.2">Sedentary (Office job)</option>
+                                    <option value="1.375">Light (1-2 days/week)</option>
+                                    <option value="1.55">Moderate (3-5 days/week)</option>
+                                    <option value="1.725">Heavy (6-7 days/week)</option>
+                                    <option value="1.9">Athlete (2x training/day)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Your Goal</label>
+                            <div class="input-field">
+                                <select id="goal">
+                                    <option value="0">Maintenance</option>
+                                    <option value="-500">Weight Loss (-500 cal)</option>
+                                    <option value="500">Muscle Gain (+500 cal)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="res-grid">
+                        <div class="cal-box">
+                            <div style="font-size:0.75rem; font-weight:800; opacity:0.8; margin-bottom:10px;">DAILY CALORIE GOAL</div>
+                            <div class="val" id="res-calories">2,500</div>
+                            <div style="font-size:0.8rem; margin-top:5px;">kcal / day</div>
+                        </div>
+                        <div class="macro-card">
+                            <h4>PROTEIN</h4>
+                            <div class="macro-val" id="res-p-pct">30%</div>
+                            <div class="macro-gram" id="res-p-gram">188g</div>
+                        </div>
+                        <div class="macro-card">
+                            <h4>CARBS</h4>
+                            <div class="macro-val" id="res-c-pct">40%</div>
+                            <div class="macro-gram" id="res-c-gram">250g</div>
+                        </div>
+                        <div class="macro-card" style="grid-column: span 2;">
+                            <h4>FATS</h4>
+                            <div class="macro-val" id="res-f-pct">30%</div>
+                            <div class="macro-gram" id="res-f-gram">83g</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Science of Metabolism: BMR and TDEE</h2>
+            <p>Understanding your daily energy requirements is the cornerstone of any successful health or fitness transformation. Every single function of your body—from the beating of your heart to the blinking of your eyes—requires energy, measured in calories. Your **Basal Metabolic Rate (BMR)** represents the minimum number of calories your body needs to maintain basic life functions while at complete rest. When you add the energy required for walking, working, and exercising, you arrive at your **Total Daily Energy Expenditure (TDEE)**. Knowing these numbers allows you to move away from "Guesswork" and toward a data-driven approach to body composition.</p>
+            
+            <p>The NestHub Advanced Macro Calculator is a professional-grade nutrition utility designed for athletes, dieters, and health-conscious individuals. It utilizes the **Mifflin-St Jeor Formula**, which is widely considered by the clinical nutrition community to be the most accurate method for predicting basal metabolism in modern populations. Because our tool runs **entirely in your local browser**, your proprietary health data, weight, and fitness goals remain 100% confidential. No data is ever sent to a server, providing a secure sanctuary for your wellness planning.</p>
+
+            <h2>Deciphering the Three Macronutrients</h2>
+            <p>While total calories determine whether you lose or gain weight, your "Macro Split" (the distribution of protein, carbohydrates, and fats) determines the *quality* of that change. To use this calculator like a professional nutritionist, you must understand the role of each pillar:</p>
+            
+            <ul>
+                <li><strong>Protein (4 calories per gram):</strong> The building block of muscle and tissue repair. High protein intake is essential when cutting calories to prevent muscle loss and sustain satiety.</li>
+                <li><strong>Carbohydrates (4 calories per gram):</strong> The body's preferred source of energy for high-intensity activity and brain function. Proper carb timing fuels your workouts and supports recovery.</li>
+                <li><strong>Fats (9 calories per gram):</strong> Essential for hormone production, brain health, and the absorption of fat-soluble vitamins (A, D, E, K). They provide long-lasting energy and support cellular integrity.</li>
+            </ul>
+
+            <h2>How to Optimize Your Nutrition Plan</h2>
+            <p>Building your personalized profile is a seamless process. First, enter your **Biometric Data**. Accurate weight, height, and age are vital for the BMR algorithm. Second, select your **Activity Level**. Be honest—overestimating your activity is one of the most common reasons for stalled progress in weight loss. Third, select your **Primary Goal**. We provide presets for Maintenance, Weight Loss (Caloric Deficit), and Muscle Gain (Caloric Surplus). Finally, observe the **Result Grid**. Our engine instantly calculates your target calories and provides a balanced 30/40/30 macro split.</p>
+            
+            <p>Notice the **Gram Breakdown** in each card. These are your daily targets for food tracking apps. If you are a high-performance athlete, you may choose to manually adjust these (coming in the Pro update) to favor higher carbs. Because NestHub is a "Zero-Knowledge" platform, your physical attributes and goals never leave your device. It is a premium, free utility that transforms biological complexity into a clear, actionable eating plan. Fuel your potential today with NestHub.</p>
+
+            <h2>Precision Tools for Sustainable Living</h2>
+            <p>NestHub provides this utility as part of its "Health & Fitness" suite to help the global community achieve their physical goals with scientific accuracy. We believe that professional health tools should be fast, visual, and highly secure. It is a premium, free utility that simplifies the calculation of metabolic energy. Master your metabolism today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is the Mifflin-St Jeor Formula?</strong><br>
+                A: It is a mathematical equation developed in 1990 that predicts RMR (Resting Metabolic Rate) based on sex, weight, height, and age. It is currently the industry standard for non-obese and obese adults.</p>
+                
+                <p><strong>Q: How do I know my activity level?</strong><br>
+                A: "Sedentary" is for desk jobs with little exercise. "Moderate" is for those hitting the gym 3-5 times a week. If you are a construction worker or athlete, choose "Heavy" or "Athlete".</p>
+                
+                <p><strong>Q: Why are fats so low in volume?</strong><br>
+                A: Because fat is the most energy-dense macro, containing 9 calories per gram compared to just 4 for protein and carbs. A small amount of weight generates a large amount of energy.</p>
+                
+                <p><strong>Q: can I lose weight without counting macros?</strong><br>
+                A: Yes, weight loss is driven by a caloric deficit. However, counting macros ensures that the weight you lose comes from body fat rather than lean muscle mass.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/macros-calc.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>SVG to Raster Converter - Export SVG to PNG or JPG | NestHub</title>
+    <meta name="description" content="Convert your SVG vectors to high-resolution PNG or JPG images for free online. Customize output scale and quality with our professional rasterization tool. Works instantly in your browser.">
+    <meta name="keywords" content="svg to png, svg to jpg, convert vector to raster online, high res svg export, free design tool, svg rasterizer, vector converter">
+    <link rel="canonical" href="https://multitool.example.com/tools/svg-raster.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .converter-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 30px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .preview-pane {
+            background: #fff;
+            border-radius: 8px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background-image: linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee), 
+                              linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            overflow: auto;
+        }
+        #raster-preview { max-width: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: none; }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .control-group {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .control-group h4 { font-size: 0.9rem; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+
+        .btn-convert {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>SVG to Raster Converter</h1>
+            <p>Export your vector illustrations to high-fidelity raster formats. Scale up to any resolution with pixel-perfect output.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="converter-card">
+                <div class="main-layout">
+                    <div class="workspace">
+                        <div class="preview-pane" id="drop-zone">
+                            <input type="file" id="svg-input" accept=".svg" style="display:none;">
+                            <div id="upload-msg" style="text-align:center; cursor:pointer;">
+                                <i class="fas fa-vector-square fa-3x" style="opacity:0.2; margin-bottom:15px; display:block;"></i>
+                                <h3>Upload SVG File</h3>
+                                <p>Standard Scalable Vector Graphics only</p>
+                            </div>
+                            <img id="raster-preview">
+                        </div>
+
+                        <div id="dims-info" style="margin-top:15px; font-size:0.8rem; text-align:center; display:none;">
+                            Original Size: <span id="orig-w">0</span> x <span id="orig-h">0</span>
+                        </div>
+                    </div>
+
+                    <div class="sidebar">
+                        <div class="control-group">
+                            <h4>Export Options</h4>
+                            <div style="margin-bottom:15px;">
+                                <label style="display:block; font-size:0.8rem; margin-bottom:8px;">Scale Factor</label>
+                                <select id="scale-factor" style="width:100%; padding:10px; border-radius:4px; background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border-color);">
+                                    <option value="1">1x (Original)</option>
+                                    <option value="2">2x (High Res)</option>
+                                    <option value="4">4x (Print Quality)</option>
+                                    <option value="8">8x (Poster Size)</option>
+                                    <option value="16">16x (Billboard)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:0.8rem; margin-bottom:8px;">Format</label>
+                                <select id="target-format" style="width:100%; padding:10px; border-radius:4px; background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border-color);">
+                                    <option value="image/png">PNG (Transparent)</option>
+                                    <option value="image/jpeg">JPEG (Opaque)</option>
+                                    <option value="image/webp">WebP</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="btn-convert" class="btn-convert"><i class="fas fa-file-export"></i> Download Raster Photo</button>
+
+                        <div class="ad-slot" style="margin-top:20px; height:250px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; border:1px solid #eee; font-size:0.7rem; color:#999;">
+                            SIDEBAR AD (300x250)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is SVG to Raster Conversion?</h2>
+            <p>SVG (Scalable Vector Graphics) is a mathematical description of an image. Instead of being made of pixels, it is composed of paths, curves, and shapes. While this is great for infinite scalability, many platforms—including social media, word processors, and older website engines—cannot render SVG files natively. **Rasterization** is the process of converting these mathematical paths into a fixed grid of colored pixels (a "Raster" image), such as a PNG or JPEG.</p>
+            
+            <p>The NestHub SVG to Raster Converter is a professional bridge between vector precision and raster compatibility. Because SVG is based on math, our tool allows you to scale your image up to massive resolutions (**up to 16x original size**) without ever seeing a single blurry pixel. All processing happens locally in your browser, ensuring that your proprietary icons, logos, and illustrations are **never exported to a server**, satisfying the highest standards of digital security.</p>
+
+            <h2>Key Features of Our SVG Tool</h2>
+            <p>We've focused on giving designers and developers the control they need to move from the design board to any digital or physical output.</p>
+            
+            <ul>
+                <li><strong>Infinite Upscaling:</strong> Since the source is vector-based, you can export a 100px icon as an 8000px billboard asset with zero quality Loss.</li>
+                <li><strong>Transparent PNG Support:</strong> Preserve original alpha channels so your logos look perfect on any background.</li>
+                <li><strong>Multi-Format Output:</strong> Choice of PNG for transparency, JPEG for photography-style vectors, and WebP for next-gen web optimization.</li>
+                <li><strong>Privacy-First Engine:</strong> Your SVG source code stays in your browser's RAM throughout the entire conversion cycle.</li>
+                <li><strong>No Software Required:</strong> No need for Adobe Illustrator or Inkscape. Perform professional exports directly from your web browser.</li>
+                <li><strong>Real-time Preview:</strong> See an accurate representation of the final rasterized pixels before you commit to the download.</li>
+            </ul>
+
+            <h2>How to Convert Your Vector Files</h2>
+            <p>Exporting your artwork is a seamless three-step process. First, drag your `.svg` file into the workspace or click to browse. Our tool will automatically detect its "ViewBox" and display the **Original Size**. Second, choose your **Scale Factor**. If you're printing your icon, select "4x" or "8x" to ensure high PPI. Third, select your **Target Format**. Use PNG if you need a transparent background for a website header.</p>
+            
+            <p>Once your settings are dialed in, our hidden high-performance canvas will render the vector instructions. Click "Download Raster Photo," and the tool will instantly trigger a save. For best results with complex SVGs (containing gradients or filters), ensure you are using a modern browser like Chrome or Firefox, which have the most robust native SVG rendering engines.</p>
+
+            <h2>Why Web Developers Need SVG Rasterization</h2>
+            <p>While SVG is highly efficient for web display, it is often too "heavy" for the browser to render repeatedly if the file contains thousands of paths. In these cases, it is often more performant to rasterize the SVG into a WebP file at a specific resolution. NestHub provides the professional precision needed for this optimization. It's a premium, free utility that simplifies the "Vector to Raster" workflow for everyone in the digital creative pipeline.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Why is my PNG output showing a black background?</strong><br>
+                A: If your SVG doesn't have an internal background defined, it is transparent. Most image viewers show transparency as black. If you need a white background, choose "JPEG" in the target format.</p>
+                
+                <p><strong>Q: Can I convert an SVG with external fonts?</strong><br>
+                A: The browser can only render fonts it has access to. If the SVG relies on local fonts not installed on your system, it may fallback to a generic font. We recommend "Converting to Outlines" in your design software before uploading.</p>
+                
+                <p><strong>Q: Is there a maximum scale limit?</strong><br>
+                A: The only limit is your browser's maximum canvas size (usually around 16,384 pixels on modern systems). Our 16x preset is designed to stay within these limits even for large vectors.</p>
+                
+                <p><strong>Q: Does the tool support SVG animations?</strong><br>
+                A: This tool captures a "static frame" of the SVG. If your SVG is animated using CSS or SMIL, it will capture the state at the moment of upload.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/svg-raster.js"></script>
+</body>
+</html>

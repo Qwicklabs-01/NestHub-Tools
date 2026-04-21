@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>QR Code Generator - Free Online QR Creator | NestHub</title>
+    <meta name="description" content="Generate custom QR codes for URLs, WiFi, and VCards for free online. Use our professional QR generator with custom colors and instant download options.">
+    <meta name="keywords" content="qr code generator, online qr creator, create qr code free, wifi qr code, vcard qr, free marketing tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/qr-generator.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .qr-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        @media (max-width: 768px) {
+            .qr-container { grid-template-columns: 1fr; }
+        }
+        
+        .qr-settings {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .input-group label { font-weight: 600; font-size: 0.9rem; }
+        .input-group input, .input-group select, .input-group textarea {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            outline: none;
+        }
+        
+        .qr-display-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+        #qrcode {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .download-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .download-btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>QR Code Generator</h1>
+            <p>Create professional, customizable QR codes for links, WiFi, and business cards instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="qr-container">
+                <div class="qr-settings">
+                    <div class="input-group">
+                        <label>Content Type</label>
+                        <select id="qr-type">
+                            <option value="url">URL / Website Link</option>
+                            <option value="text">Plain Text</option>
+                            <option value="wifi">WiFi Network</option>
+                            <option value="vcard">VCard (Business Card)</option>
+                        </select>
+                    </div>
+
+                    <div id="content-url" class="input-group qr-input-group">
+                        <label>Target URL</label>
+                        <input type="url" id="qr-url" placeholder="https://example.com" value="https://multitool.example.com">
+                    </div>
+
+                    <div id="content-text" class="input-group qr-input-group" style="display:none;">
+                        <label>Text Content</label>
+                        <textarea id="qr-text" placeholder="Enter your text here..."></textarea>
+                    </div>
+
+                    <div id="content-wifi" class="input-group qr-input-group" style="display:none;">
+                        <label>SSID (Network Name)</label>
+                        <input type="text" id="wifi-ssid" placeholder="Home WiFi">
+                        <label>Password</label>
+                        <input type="password" id="wifi-pass" placeholder="Password">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <div class="input-group">
+                            <label>Foreground Color</label>
+                            <input type="color" id="qr-color-dark" value="#000000">
+                        </div>
+                        <div class="input-group">
+                            <label>Background Color</label>
+                            <input type="color" id="qr-color-light" value="#ffffff">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-display-area">
+                    <div id="qrcode"></div>
+                    <button id="btn-download" class="download-btn">Download PNG</button>
+                    <p style="margin-top:15px; font-size:0.8rem; color:var(--text-secondary);">Scannable on all devices</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a QR Code Generator?</h2>
+            <p>A QR Code (Quick Response Code) Generator is a technology that encodes data into a visual matrix of black squares on a white background (or custom colors). Originally created for the automotive industry in Japan, QR codes have become a universal tool for bridging the gap between the physical and digital worlds. From restaurant menus to digital business cards, then enable users to access information with a single scan from their smartphone camera.</p>
+            
+            <p>The NestHub QR Code Generator is a professional utility that allows you to create high-quality, scannable codes without the need for an account or subscription. Unlike many "free" QR generators that create dynamic codes that eventually expire or redirect through advertisement tracking links, our tool creates **static, permanent QR codes**. This means your code will work forever and respects the privacy of your users.</p>
+
+            <h2>Key Features of Our QR Tool</h2>
+            <p>Our generator is designed to meet the needs of both casual users and marketing professionals, providing a suite of customization options that ensure your code matches your brand or project aesthetic.</p>
+            
+            <ul>
+                <li><strong>Multiple Data Types:</strong> Generate codes for URLs, raw text, WiFi configuration (scan to connect), and VCards (scan to add contact).</li>
+                <li><strong>Full Aesthetic Control:</strong> Customize the foreground and background colors to match your brand's palette while maintaining scannability.</li>
+                <li><strong>Instant Generation:</strong> See your changes reflected in real-time as you type or adjust colors. No "Generate" button required.</li>
+                <li><strong>High Resolution Export:</strong> Download your code as a clean PNG image, ready for use on websites, social media, or printed materials.</li>
+                <li><strong>Private and Secure:</strong> Since all encoding happens in your browser, your URLs and WiFi passwords are never sent to our servers.</li>
+            </ul>
+
+            <h2>How to Use the Online QR Generator</h2>
+            <p>Creating your custom code takes only a few seconds. First, select your "Content Type" from the dropdown menu. If you choose **URL**, simply enter the website address. If you choose **WiFi**, you can provide the network name and password so that guests can join your network just by scanning the code.</p>
+            
+            <p>Next, use the color pickers to customize the appearance. We recommend maintaining a high contrast between the dark and light colors to ensure that older phone cameras can read the code effectively. Once you are satisfied with the design, click the "Download PNG" button to save the image to your device. You can then print this code on business cards, posters, or include it in your digital presentations.</p>
+
+            <h2>Why Static QR Codes are Better</h2>
+            <p>Many online services promote "Dynamic" QR codes which allow you to change the URL later. However, these codes work by routing your users through a tracking server. If that company goes out of business or you stop paying their subscription fee, your QR code stops working. NestHub provides **Static QR Codes** for free. The data is encoded directly into the pixels of the image. As long as the image exists, the code will work, and no third-party can track your users through the scan.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Will my QR code ever expire?</strong><br>
+                A: No. Because our codes are static, the information is hardcoded into the image. They will work indefinitely.</p>
+                
+                <p><strong>Q: Can I put my logo inside the QR code?</strong><br>
+                A: This version focused on speed and compatibility. High-end design features like logo overlays are coming in our marketing tools batch.</p>
+                
+                <p><strong>Q: Does the background color have to be white?</strong><br>
+                A: Not at all! You can choose any color, but ensure there is a clear contrast (dark vs. light) so scanners can distinguish the patterns.</p>
+                
+                <p><strong>Q: What is a VCard QR code?</strong><br>
+                A: A VCard QR code encodes contact information (Name, Phone, Email). When someone scans it, their phone will automatically prompt them to "Add to Contacts."</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- QR Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/qr-generator.js"></script>
+</body>
+</html>

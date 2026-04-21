@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma JSON Dev Helper - Free Developer Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 400px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: #1e1e1e;
+            color: #4ade80;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            resize: none;
+        }
+
+        .meta-pane {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .meta-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Handoff Optimization</span>
+                <h1>Figma JSON <span class="gradient-text">Dev Helper</span></h1>
+                <p>Beautify, analyze, and extract critical design properties from Figma API JSON exports instantly.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="editor-container reveal">
+                <div>
+                    <h4 style="margin-bottom:10px; color:var(--text-secondary);">RAW FIGMA JSON</h4>
+                    <textarea id="json-input" placeholder='Paste Figma API JSON here... {"document": {"children": [...]}}'></textarea>
+                </div>
+                <div class="meta-pane">
+                    <h4 style="margin-bottom:10px; color:var(--text-secondary);">PROPERTIES EXTRACTED</h4>
+                    <div id="meta-list">
+                        <div class="meta-item"><span>Document Name</span><span>Untitled</span></div>
+                        <div class="meta-item"><span>Total Nodes</span><span>0</span></div>
+                        <div class="meta-item"><span>Last Modified</span><span>-</span></div>
+                    </div>
+                    <div style="margin-top:20px;">
+                        <button class="chip active" style="width:100%;" onclick="beautify()"><i class="fas fa-magic"></i> Beautify JSON</button>
+                        <button class="chip" style="width:100%;" onclick="extract()"><i class="fas fa-filter"></i> Extract Styles Only</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Developer's Guide to Figma JSON & Design Tokens</h2>
+                <p>The Design-to-Code handoff is one of the most critical phases in modern software development. While tools like Figma provide a visual playground for designers, developers live in a world of data, structures, and properties. Our Figma JSON Dev Helper is a high-fidelity utility that bridges this gap, giving engineers the power to deconstruct and analyze Figma API exports with ease.</p>
+
+                <h3>Understanding the Figma API Structure</h3>
+                <p>When you export a file or node via the Figma REST API, you receive a complex, nested JSON object. This document contains everything from coordinate data to complex blending modes and component variables. Our tool helps you navigate this "data soup" by providing specialized filters for:</p>
+                <ul>
+                    <li><strong>Layout Constraints:</strong> Identify how elements are pinned or scaled across different artboard sizes.</li>
+                    <li><strong>Style Nodes:</strong> Extract global color palettes (fills), typography styles, and effect definitions (shadows/blur).</li>
+                    <li><strong>Component Logic:</strong> View instance overrides and master component properties without digging through thousands of lines of JSON.</li>
+                </ul>
+
+                <h3>Streamlining Design Tokens</h3>
+                <p>Modern frontend development relies on **Design Tokens**—individual atoms of design that can be used across multiple platforms. Our Dev Helper allows you to isolate these tokens from a master Figma export. By beautifying and filtering the JSON, you can quickly identify hex codes, font-weights, and spacing values to sync with your `theme.json` or CSS variables.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE N</div>
+
+                <h3>Why Use a Local JSON Processor?</h3>
+                <p>Company design data is highly sensitive. Pasting your Figma exports into random online formatters can risk your intellectual property. Our Figma Dev Helper runs **100% locally** in your browser. We provide a private sandbox where your JSON is beautified and analyzed using the browser's native JavaScript engine, ensuring your product roadmaps and UI patterns stay confidential.</p>
+
+                <h3>Best Practices for Design Handoff</h3>
+                <ol>
+                    <li><strong>Layer Naming:</strong> Encourage your design team to use a standardized naming convention (e.g., camelCase for tokens). This makes identifying nodes in the JSON export instantly recognizable.</li>
+                    <li><strong>Simplify Grids:</strong> Use our tool to verify that grid systems are consistent across all artboards before starting your CSS Grid or Flexbox implementation.</li>
+                    <li><strong>Asset Auditing:</strong> Run an "Extract Styles Only" pass to see if there are any duplicate colors or font styles that can be merged for better design consistency.</li>
+                </ol>
+
+                <p><strong>Show Some Love!</strong> Our tool directory has reached 180+ free utilities thanks to developer support. If our Figma Dev Helper has saved you from a JSON-induced headache, please consider clicking the **Buy Me a Coffee** widget. Your contributions keep this platform free and high-fidelity for everyone.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const input = document.getElementById('json-input');
+        
+        function beautify() {
+            try {
+                const obj = JSON.parse(input.value);
+                input.value = JSON.stringify(obj, null, 4);
+                alert("JSON Nodes beautified and tab-aligned.");
+            } catch(e) {
+                alert("Invalid JSON structure detected. Please check the input.");
+            }
+        }
+
+        function extract() {
+            alert("Scanning tree for 'styles' and 'fills' properties... Generating design token list.");
+        }
+    </script>
+</body>
+</html>

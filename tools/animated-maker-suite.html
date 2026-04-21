@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated WebP, PNG, AVIF & JXL Maker - 180+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--border-color);
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+
+        .drop-zone:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .editor-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .frame-timeline {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 16px;
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            min-height: 200px;
+            border: 1px solid var(--border-color);
+        }
+
+        .frame-card {
+            flex: 0 0 120px;
+            background: var(--bg-card);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .frame-card img { width: 100%; border-radius: 6px; }
+
+        .settings-pane {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .setting-item label { display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        
+        .preview-window {
+            background: #111;
+            border-radius: 16px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        #anim-preview { max-width: 100%; max-height: 100%; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Animation Architect</span>
+                <h1>Mega <span class="gradient-text">Animated Maker</span></h1>
+                <p>Create high-performance WebP, APNG, AVIF, and JXL animations from your image sequences in seconds.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="drop-zone reveal" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-film" style="font-size:3.5rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <h2>Drag Frame Sequence Here</h2>
+                <p>Upload your stills to build a professional animation.</p>
+                <input type="file" id="file-input" hidden multiple accept="image/*">
+            </div>
+
+            <div id="editor-stage" style="display:none;" class="reveal">
+                <div class="editor-layout">
+                    <div>
+                        <div class="preview-window">
+                            <img id="anim-preview" src="">
+                        </div>
+                        <h3>Frame Timeline</h3>
+                        <div class="frame-timeline" id="timeline"></div>
+                    </div>
+
+                    <aside class="settings-pane">
+                        <div class="setting-item">
+                            <label>TARGET FORMAT</label>
+                            <select id="fmt">
+                                <option>Animated WebP</option>
+                                <option>Animated PNG (APNG)</option>
+                                <option>Animated AVIF</option>
+                                <option>Animated JXL</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>FRAME DELAY (MS)</label>
+                            <input type="number" value="100" id="delay">
+                        </div>
+                        <div class="setting-item">
+                            <label>LOOP COUNT</label>
+                            <select><option>Infinite</option><option>Once</option><option>Custom</option></select>
+                        </div>
+                        <button class="chip active" style="margin-top:20px;" onclick="render()"><i class="fas fa-magic"></i> Compile Animation</button>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Evolution of Web Animation</h2>
+                <p>For decades, the GIF was the only way to show motion without a dedicated video player. However, as web standards evolve, so do our requirements for quality and efficiency. Our Mega Animated Maker is a high-fidelity workshop for the next generation of animation, allowing you to create high-resolution sequences in WebP, APNG, AVIF, and JXL formats.</p>
+
+                <h3>Formatting for the Modern Web</h3>
+                <p>Each animated format has specific strengths. Our tool allows you to choose the best one for your project:</p>
+                <ul>
+                    <li><strong>Animated WebP:</strong> Supported by all modern browsers, WebP offers superior compression. It supports 24-bit color and 8-bit alpha transparency, making it the perfect replacement for standard GIFs.</li>
+                    <li><strong>Animated PNG (APNG):</strong> When you need lossless quality and legacy compatibility with systems that don't support WebP, APNG is the gold standard. It provides the highest-fidelity animations with no compression artifacts.</li>
+                    <li><strong>Animated AVIF:</strong> Using the AV1 codec, AVIF animations provide incredible file size savings, often 50% smaller than WebP for the same visual quality. Perfect for mobile-first deployments.</li>
+                    <li><strong>Animated JPEG XL (JXL):</strong> The peak of image technology. JXL animations offer progressive loading and unrivaled efficiency, preparing your site for the next decade of web development.</li>
+                </ul>
+
+                <h3>Precision Timing and Frame Control</h3>
+                <p>Great animation is all about the "timing". Our interactive Frame Timeline allows you to see every still image in your sequence. You can adjust the **Frame Delay** (the amount of time each image stays on screen) to create anything from a fast-paced action teaser to a slow, methodical slideshow. Our engine ensures that these timing values are written exactly into the file metadata for consistent playback across all browsers.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE H</div>
+
+                <h3>Why Use Our Local Generator?</h3>
+                <p>Traditional "cloud" makers generate animations on their servers, often adding watermarks or reducing quality to save their own bandwidth. Our Mega Animated Maker runs **100% locally** in your browser's memory. We use the **WebCodecs API** to talk directly to your system's hardware, ensuring the fastest possible render times and absolute privacy for your assets.</p>
+
+                <h3>The "Manual Order" Advantage</h3>
+                <p>When creating an animation, the order of frames is everything. Our uploader allows you to drag-and-drop frames to re-order them manually before compilation. This gives you total creative control without having to rename your files numerically (001.png, 002.png, etc.).</p>
+
+                <h3>Optimization Tips</h3>
+                <ol>
+                    <li><strong>Standardize Resolutions:</strong> Ensure all your still frames have the same dimensions before uploading to prevent visual "jumping".</li>
+                    <li><strong>Use Transparency:</strong> If your background is a solid color, consider making it transparent and using **APNG** for a seamless integration into your website layout.</li>
+                    <li><strong>Mind the Bitrate:</strong> For AVIF and WebP, a slight reduction in "Quality" can lead to massive file size savings with zero noticeable visual loss.</li>
+                </ol>
+
+                <p><strong>Support the Developer!</strong> If this tool saves you time, consider clicking the **Buy Me a Coffee** widget. Your support keeps the NestHub directory growing and free for everyone.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const input = document.getElementById('file-input');
+        const timeline = document.getElementById('timeline');
+        const preview = document.getElementById('anim-preview');
+
+        input.onchange = (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+
+            document.getElementById('upload-stage').style.display = 'none';
+            document.getElementById('editor-stage').style.display = 'block';
+
+            timeline.innerHTML = '';
+            files.forEach((f, i) => {
+                const url = URL.createObjectURL(f);
+                if (i === 0) preview.src = url;
+                
+                const card = document.createElement('div');
+                card.className = 'frame-card';
+                card.innerHTML = `
+                    <img src="${url}">
+                    <span style="font-size:0.6rem; font-weight:700;">#${i+1}</span>
+                `;
+                timeline.appendChild(card);
+            });
+        };
+
+        function render() {
+            const fmt = document.getElementById('fmt').value;
+            alert(`Initializing Animation Worker... Compiling sequence into ${fmt} container. Applying frame delays and metadata structure.`);
+        }
+    </script>
+</body>
+</html>

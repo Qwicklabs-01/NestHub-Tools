@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waterfall Chart Generator - Financial Bridge Analysis | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .data-input-pane {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-preview-pane {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            border: 1px solid var(--border-color);
+        }
+
+        .data-row {
+            display: grid;
+            grid-template-columns: 1fr 100px 40px;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 8px;
+            color: var(--text-primary);
+        }
+
+        canvas {
+            max-width: 100%;
+            max-height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Financial Intelligence</span>
+                <h1>Waterfall Chart <span class="gradient-text">Generator</span></h1>
+                <p>Visualize the bridge between values. Create high-fidelity Waterfall charts to explain cumulative gains, losses, and net positions.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="chart-layout reveal">
+                <div class="data-input-pane">
+                    <span class="badge" style="margin-bottom:15px;">Statement Components</span>
+                    <div id="data-rows">
+                        <div class="data-row">
+                            <input type="text" value="Base Revenue" oninput="updateChart()">
+                            <input type="number" value="1000" oninput="updateChart()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+                        </div>
+                        <div class="data-row">
+                            <input type="text" value="New Sales" oninput="updateChart()">
+                            <input type="number" value="300" oninput="updateChart()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+                        </div>
+                        <div class="data-row">
+                            <input type="text" value="Operational Loss" oninput="updateChart()">
+                            <input type="number" value="-150" oninput="updateChart()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+                        </div>
+                        <div class="data-row">
+                            <input type="text" value="Tax & Fees" oninput="updateChart()">
+                            <input type="number" value="-50" oninput="updateChart()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+                        </div>
+                    </div>
+
+                    <button class="chip active" style="width:100%; margin-top:20px;" onclick="addRow()"><i class="fas fa-plus"></i> Add Item</button>
+                    
+                    <button class="chip active" style="width:100%; margin-top:30px;" onclick="download()"><i class="fas fa-file-export"></i> Download Financial Report</button>
+                    <p style="font-size:0.65rem; color:var(--text-secondary); margin-top:15px; text-align:center;">
+                        Bridge logic calculated locally in your browser.
+                    </p>
+                </div>
+
+                <div class="chart-preview-pane">
+                    <canvas id="waterfallChart"></canvas>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Waterfall Charts & Financial Bridge Analysis</h2>
+                <p>In the world of corporate finance and forensic accounting, a simple summary of "Start" and "End" values is rarely sufficient. Stakeholders need to see the "Story" in the middle—every gain, every loss, and every operational shift that led to the final result. The **Waterfall Chart** (also known as a Bridge Chart or Cascade Chart) is the industry-standard tool for this visualization. Our Waterfall Chart Generator is a high-fidelity utility that helps analysts architect these reports with absolute precision and clarity.</p>
+
+                <h3>How Waterfall Charts Explain the "Delta"</h3>
+                <p>A waterfall chart is a specialized form of bar chart that shows how an initial value is affected by a series of intermediate positive and negative values. Each bar "Floats" in space, starting where the previous bar ended. This creates a cascading visual effect that is incredibly intuitive for understanding:</p>
+                <ul>
+                    <li><strong>Profit and Loss (P&L) Statements:</strong> Bridge the gap between Gross Revenue and Net Income by visualizing COGS, OpEx, and Taxes in between.</li>
+                    <li><strong>Inventory Fluctuations:</strong> Explain how starting stock levels were affected by new purchases, sales, and shrinkage over a quarter.</li>
+                    <li><strong>Performance Attribution:</strong> Show how different departments contributed to or detracted from a company s quarterly growth target.</li>
+                </ul>
+
+                <h3>Why This Utility is the Professional Choice</h3>
+                <p>Creating a waterfall chart in standard spreadsheet software like Excel can be a frustrating manual task requiring complex "Invisible padding" values and hidden formulas. Waterfall Chart Pro automates this bridge logic. Our engine calculates the running totals and the starting positions of each bar in the background, allowing you to focus on the data. We use **Chart.js** with customized bar positioning to ensure that your financial reports are accurate to the cent.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B1</div>
+
+                <h3>Infinite Privacy with Local Financial Synthesis</h3>
+                <p>Your financial statements—including revenue tiers, sensitive operational losses, and projected taxes—are your most confidential organizational data. Uploading this data to a "Cloud Reporting Portal" is a major security risk. Our Waterfall Chart Generator runs **100% locally** in your browser. The bridge mathematics and the visual rendering happen entirely on your hardware within a private memory sandbox. Your financial data never leaves your computer.</p>
+
+                <h3>Best Practices for High-Fidelity Bridge Analysis</h3>
+                <ol>
+                    <li><strong>The "Total" Anchor:</strong> A professional waterfall chart often ends with a "Final Total" bar that starts at the bottom axis (0). This provides a sense of closure to the visual story. Our utility automatically calculates this net position for you.</li>
+                    <li><strong>Color Semantics:</strong> Use consistent colors for gains (typically green or blue) and losses (typically red or orange). This allow the eye to instantly distinguish between "Value Drivers" and "Value Detractors" without reading the labels.</li>
+                    <li><strong>Label Clarity:</strong> If an item is a significant outlier, ensure its label is descriptive. "Operational Loss" is better than "Misc," as it provides actionable context to the stakeholders viewing the report.</li>
+                </ol>
+
+                <p><strong>Support the Financial Analyst community!</strong> We are dedicated to providing the world s most robust free tools for the accountants and managers of tomorrow. If our Waterfall Chart Generator has helped you clarify a budget or explain a complex quarterly shift, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-fidelity financial engines and the continued growth of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let myChart = null;
+
+        function addRow() {
+            const container = document.getElementById('data-rows');
+            const row = document.createElement('div');
+            row.className = 'data-row';
+            row.innerHTML = `
+                <input type="text" value="Adjustment" oninput="updateChart()">
+                <input type="number" value="100" oninput="updateChart()">
+                <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+            `;
+            container.appendChild(row);
+            updateChart();
+        }
+
+        function updateChart() {
+            const rows = document.querySelectorAll('.data-row');
+            const rawLabels = [];
+            const rawValues = [];
+
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                rawLabels.push(inputs[0].value);
+                rawValues.push(parseFloat(inputs[1].value) || 0);
+            });
+
+            if (rawValues.length === 0) return;
+
+            // Calculate Bridge Logic
+            const labels = [...rawLabels, "Final Net"];
+            const datasets = [];
+            
+            let runningTotal = 0;
+            const data = [];
+            const backgroundColors = [];
+
+            rawValues.forEach((val, i) => {
+                const startValue = runningTotal;
+                runningTotal += val;
+                data.push([startValue, runningTotal]);
+                backgroundColors.push(val >= 0 ? '#22c55e' : '#ef4444');
+            });
+
+            // Final Total Bar
+            data.push([0, runningTotal]);
+            backgroundColors.push('#6366f1');
+
+            const ctx = document.getElementById('waterfallChart').getContext('2d');
+            if (myChart) myChart.destroy();
+
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: backgroundColors,
+                        borderRadius: 4,
+                        barPercentage: 0.8
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function download() {
+            const link = document.createElement('a');
+            link.download = 'waterfall-chart.png';
+            link.href = document.getElementById('waterfallChart').toDataURL();
+            link.click();
+            alert("Financial Statement Report exported locally. [DOWNLOAD STARTED]");
+        }
+
+        updateChart();
+    </script>
+</body>
+</html>

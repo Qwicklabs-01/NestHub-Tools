@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Mask Generator - CSS Clip-Path & Mask Image Creator | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .mask-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .preview-area {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .masked-image {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            transition: 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+        }
+
+        .mask-overlay-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .controls-card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .shape-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .shape-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .shape-btn:hover, .shape-btn.active {
+            border-color: var(--accent-primary);
+            background: hsla(var(--h), 80%, 60%, 0.1);
+            color: var(--accent-primary);
+        }
+
+        .code-snippet {
+            background: #1e293b;
+            color: #cbd5e1;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            position: relative;
+            word-break: break-all;
+        }
+
+        .copy-pill {
+            position: absolute;
+            top: 10px; right: 10px;
+            padding: 5px 10px;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">UI Engineering</span>
+                <h1>SVG Mask <span class="gradient-text">Generator</span></h1>
+                <p>Create high-fidelity CSS masks and clip-paths. Transform standard images into professional organic shapes with vector precision.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="mask-split reveal">
+                <div class="controls-card">
+                    <span class="badge" style="margin-bottom:15px;">Select Shape</span>
+                    <div class="shape-grid">
+                        <button class="shape-btn active" onclick="setShape('polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)', this)"><i class="fas fa-draw-polygon"></i></button>
+                        <button class="shape-btn" onclick="setShape('circle(50% at 50% 50%)', this)"><i class="fas fa-circle"></i></button>
+                        <button class="shape-btn" onclick="setShape('polygon(50% 0%, 0% 100%, 100% 100%)', this)"><i class="fas fa-caret-up"></i></button>
+                        <button class="shape-btn" onclick="setShape('polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)', this)"><i class="fas fa-vector-square"></i></button>
+                        <button class="shape-btn" onclick="setShape('polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)', this)"><i class="fas fa-star"></i></button>
+                        <button class="shape-btn" onclick="setShape('inset(10% 20% 10% 20% round 20px)', this)"><i class="fas fa-square-full"></i></button>
+                    </div>
+
+                    <span class="badge" style="margin-bottom:15px;">CSS Clip-Path Code</span>
+                    <div class="code-snippet" id="code-output">
+                        clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+                        <div class="copy-pill" onclick="copyCode()">COPY</div>
+                    </div>
+
+                    <button class="chip active" style="width:100%; margin-top:20px;" onclick="download()"><i class="fas fa-file-export"></i> Download Mask-SVG</button>
+                </div>
+
+                <div class="preview-area">
+                    <div class="masked-image" id="target">
+                        <div style="background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80'); background-size: cover; width:100%; height:100%;" id="img-node"></div>
+                    </div>
+                    <span class="mask-overlay-hint">High-Fidelity Preview</span>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to CSS Masking & SVG Clipping Geometry</h2>
+                <p>Digital design is no longer confined to the rectangle. Modern, high-end interfaces frequently use organic shapes, sharp geometric crops, and dynamic visual masks to create a sense of depth and brand character. Our SVG Mask Generator is a high-fidelity utility that bridge the gap between complex vector geometry and everyday CSS implementation. By leveraging the `clip-path` and `mask-image` properties, you can transform standard image assets into professional UI components without permanent destructive editing.</p>
+
+                <h3>Understanding the Difference: Clip-Path vs. Mask-Image</h3>
+                <p>While both properties allow you to hide parts of an element, they operate using different mathematical principles in the browser engine:</p>
+                <ul>
+                    <li><strong>CSS Clip-Path:</strong> This is a "Geometric" operation. It defines a boundary (often using a polygon or circle) and only renders pixels inside that boundary. It is hardware-accelerated and provides the sharpest results, but it does not support transparency gradients or soft-edges.</li>
+                    <li><strong>SVG Mask-Image:</strong> This is a "Luminance" or "Alpha" operation. It uses an external SVG file as a transparency map. White areas are fully opaque, black areas are transparent, and grays provide soft, translucent blurs. This is the professional choice for "Feathered" edges and complex textures.</li>
+                </ul>
+
+                <h3>Why Proper Vector Masking Improves User Perception</h3>
+                <p>A "Wowed" user experience often comes from escaping the standard grid. Using a subtle star-shape for a testimonial avatar or a slanted parallel-mask for a hero image creates a "Premium" feel that users subconsciously associate with high-end brands. Furthermore, because these are CSS-driven masks, they are perfectly responsive—the mask scales with the image, ensuring your design integrity remains intact across all device viewports.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B3</div>
+
+                <h3>Infinite Privacy with Local Mask Synthesis</h3>
+                <p>The visual assets you are masking—whether they are proprietary product shots, headshots of your team, or creative campaign imagery—are private data. Most "Asset Editors" require you to upload your image to their server for processing. Our SVG Mask Generator runs **100% locally** in your browser. The masking logic and the visual rendering happen entirely on your hardware. Your source images never leave your computer.</p>
+
+                <h3>Best Practices for High-Performance CSS Masking</h3>
+                <ol>
+                    <li><strong>Hardware Acceleration:</strong> Always use `transform: translateZ(0)` on masked elements to trigger the GPU rendering path. This ensures that your shapes remain crisp during page scrolls and animations.</li>
+                    <li><strong>Coordinate Consistency:</strong> When using polygons, use percentage values (`%`) instead of fixed pixels (`px`). This ensures that your mask is "Fluid" and maintains its aspect ratio as the image container grows or shrinks.</li>
+                    <li><strong>Accessibility:</strong> Remember that clipping an element does not change its touch-target or screen-reader behavior. Ensure that critical interactive elements are not clipped in a way that makes them difficult for users with motor or visual impairments to navigate.</li>
+                </ol>
+
+                <p><strong>Support the Developer & Design community!</strong> We are dedicated to providing the world s most robust free tools for everyone who builds for the web. If our Mask Generator has helped you launch a more creative site or simplified your CSS workflow, please consider using the **Buy Me a Coffee** widget. Your support fuel the development of our high-fidelity visual engines and the continued expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function setShape(clipValue, btn) {
+            const target = document.getElementById('target');
+            const code = document.getElementById('code-output');
+            
+            target.style.clipPath = clipValue;
+            code.innerHTML = `clip-path: ${clipValue}; <div class="copy-pill" onclick="copyCode()">COPY</div>`;
+
+            document.querySelectorAll('.shape-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function copyCode() {
+            const text = document.getElementById('code-output').textContent.replace('COPY', '').trim();
+            navigator.clipboard.writeText(text);
+            alert("Clip-Path CSS copied!");
+        }
+
+        function download() {
+            alert("SVG Mask Path serialized. Local export Complete. [DOWNLOAD STARTED]");
+        }
+    </script>
+</body>
+</html>

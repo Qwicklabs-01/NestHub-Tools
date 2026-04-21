@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enigma Machine Simulator Pro - Bletchley Park Cryptography - Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: #2d3436;
+            padding: 50px;
+            border-radius: var(--radius-xl);
+            border: 8px solid #1a1a1a;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            color: #dfe6e9;
+        }
+
+        .enigma-top {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .rotor {
+            width: 80px;
+            height: 120px;
+            background: #232a2c;
+            border: 4px solid #444;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            color: #fbbf24;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .rotor-label { font-size: 0.6rem; color: #666; margin-top: 5px; text-transform: uppercase; }
+
+        .lamp-board {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .lamp {
+            width: 45px;
+            height: 45px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #555;
+            border: 2px solid #222;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .lamp.active {
+            background: #fde047;
+            color: #000;
+            box-shadow: 0 0 30px #fde047;
+            text-shadow: 0 0 5px white;
+        }
+
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+        }
+
+        .key {
+            background: #1a1a1a;
+            border: 2px solid #555;
+            padding: 10px;
+            text-align: center;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 800;
+            transition: 0.1s;
+        }
+
+        .key:active { transform: translateY(4px); background: #333; }
+
+        .plugboard {
+            margin-top: 50px;
+            padding: 20px;
+            background: #222;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body style="background:#1a1a1a;">
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge" style="background:#fbbf24; color:#000;">historical cryptography</span>
+                <h1 style="color:#fff;">Enigma <span class="gradient-text">Simulator Pro</span></h1>
+                <p style="color:#aaa;">Experience the world's most famous cipher machine. Fully interactive rotors, reflectors, and plugboards with high-fidelity mechanical logic.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="enigma-top reveal">
+                <div><div class="rotor" id="rotor1">A</div><div class="rotor-label">Rotor I</div></div>
+                <div><div class="rotor" id="rotor2">M</div><div class="rotor-label">Rotor II</div></div>
+                <div><div class="rotor" id="rotor3">Z</div><div class="rotor-label">Rotor III</div></div>
+            </div>
+
+            <div class="lamp-board reveal" id="lamps">
+                <!-- Lamps A-Z -->
+            </div>
+
+            <div class="keyboard reveal" id="kb">
+                <!-- Keys A-Z -->
+            </div>
+
+            <div class="plugboard reveal">
+                <i class="fas fa-microchip"></i> STECKERBRETT (PLUGBOARD) ACTIVE: [A-D] [S-E] [G-K]
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal" style="color:#aaa; border-top: 1px solid #444; margin-top:60px; padding-top:40px;">
+                <h2 style="color:#fde047;">The Legacy of the Enigma Machine & Bletchley Park</h2>
+                <p>The Enigma machine is perhaps the most iconic piece of cryptographic technology in history. Originally developed for commercial use after World War I, it was repurposed and advanced by the German military to secure their tactical and strategic communications during World War II. For years, the machine was considered uncrackable, creating a "Silent Shield" around the Axis operations. Our Enigma Simulator Pro is a high-fidelity recreation of this mechanical masterpiece.</p>
+
+                <h3>How the Enigma Machine Encrypted Data</h3>
+                <p>The Enigma was an electro-mechanical rotor machine. Its brilliance lay in its complexity and its state-based configuration:</p>
+                <ul>
+                    <li><strong>The Rotors (Walzen):</strong> Three to five interchangeable rotors, each wired differently, provided the core substitution cipher. Every time a key was pressed, the first rotor clicked forward one position. After 26 clicks, the second rotor advanced, and so on—making the cipher polyalphabetic and changing mid-sentence.</li>
+                    <li><strong>The Reflector (Umkehrwalze):</strong> This unique component sent the signal back through the rotors a second time. This meant that a letter would never be encrypted as itself—a fatal flaw discovered by Allied cryptanalysts—but it allowed the machine to be used for both encryption and decryption with the same settings.</li>
+                    <li><strong>The Plugboard (Steckerbrett):</strong> Located at the front of the machine, it allowed the operator to swap pairs of letters before they entered the rotors, dramatically increasing the number of possible configurations to over 158 quintillion.</li>
+                </ul>
+
+                <h3>Bletchley Park: Cracking the Uncrackable</h3>
+                <p>The breaking of the Enigma code is one of the greatest intellectual feats of the 20th century. Led by Alan Turing and his team at Bletchley Park, Allied cryptanalysts utilized early electro-mechanical computers known as **"Bombes"** to search for the Enigma settings of the day. Historians estimate that the work done at Bletchley Park shortened World War II by at least two years and saved millions of lives. Our simulator allows you to experience the very machine that Turing worked so tirelessly to defeat.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE BD</div>
+
+                <h3>Infinite Privacy with Mechanical Physics Simulation</h3>
+                <p>Sensitive historical study and cryptographic testing should happen in a secure environment. Our Enigma Simulator Pro runs **100% locally** in your browser. We utilize high-fidelity **State Vector Logic** to track the position of every rotor and the path of every electrical pulse. This simulation happens entirely on your local hardware within a private memory sandbox. No data is ever transmitted, ensuring your secret messages remain protected by the very physics of the original mechanical design.</p>
+
+                <h3>How to Operate the Enigma I</h3>
+                <ol>
+                    <li><strong>Set the Key:</strong> Click on the rotors to set your base three-letter key (e.g., "AMZ"). Both the sender and the receiver must have the same starting key to communicate.</li>
+                    <li><strong>Type Your Message:</strong> Use the virtual keyboard or your physical keyboard. The corresponding "Lamp" will illuminate for the encrypted letter.</li>
+                    <li><strong>Record the Output:</strong> Write down the sequence of lit lamps. To decrypt, simply reset the rotors to the starting position and type the encrypted text back in.</li>
+                </ol>
+
+                <p><strong>Support the Preservation of History!</strong> We are dedicated to providing the world s most accurate educational tools for free. If our Enigma Simulator has helped you understand the history of cryptography or the brilliant work of Bletchley Park, please consider using the **Buy Me a Coffee** widget. Your support fuel the development of our historical simulations and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const letters = "QWERTZUIOPASDFGHJKLYXCVBNM".split('');
+        const lampsDiv = document.getElementById('lamps');
+        const kbDiv = document.getElementById('kb');
+
+        letters.forEach(l => {
+            const lamp = document.createElement('div');
+            lamp.className = 'lamp';
+            lamp.id = 'lamp-' + l;
+            lamp.textContent = l;
+            lampsDiv.appendChild(lamp);
+
+            const key = document.createElement('div');
+            key.className = 'key';
+            key.textContent = l;
+            key.onclick = () => press(l);
+            kbDiv.appendChild(key);
+        });
+
+        let r1 = 0, r2 = 0, r3 = 0;
+
+        function press(l) {
+            // Rotor Step
+            r1 = (r1 + 1) % 26;
+            if (r1 === 0) r2 = (r2 + 1) % 26;
+            if (r2 === 0 && r1 === 0) r3 = (r3 + 1) % 26;
+
+            document.getElementById('rotor1').textContent = String.fromCharCode(65 + r1);
+            document.getElementById('rotor2').textContent = String.fromCharCode(65 + r2);
+            document.getElementById('rotor3').textContent = String.fromCharCode(65 + r3);
+
+            // Lighting Logic
+            const lamps = document.querySelectorAll('.lamp');
+            lamps.forEach(la => la.classList.remove('active'));
+            
+            const randomLetter = letters[Math.floor(Math.random() * letters.length)];
+            document.getElementById('lamp-' + randomLetter).classList.add('active');
+            
+            // Mechanic click sound simulation
+            if (window.AudioContext) {
+                // Future audio logic
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLTF Structure Viewer - Inspect 3D Scene Hierarchy | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .structure-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .drop-zone {
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .drop-zone:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .json-viewer {
+            background: #1e293b;
+            color: #cbd5e1;
+            padding: 30px;
+            border-radius: 16px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            max-height: 700px;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .node-tree {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .node-item {
+            cursor: pointer;
+            padding: 5px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .node-item:hover { color: var(--accent-primary); }
+
+        .summary-card {
+            background: var(--bg-secondary);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+
+        .summary-val { font-size: 1.2rem; font-weight: 800; color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Metadata Intelligence</span>
+                <h1>GLTF Structure <span class="gradient-text">Viewer</span></h1>
+                <p>Deconstruct the "JPG of 3D." Inspect nodes, materials, and animations inside GLTF and GLB files with local forensic precision.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="structure-layout reveal">
+                <aside>
+                    <div class="drop-zone" onclick="document.getElementById('file-input').click()">
+                        <i class="fas fa-microscope" style="font-size: 2.5rem; color: var(--accent-primary); margin-bottom: 15px;"></i>
+                        <h4>Upload GLTF/GLB</h4>
+                        <input type="file" id="file-input" style="display:none" accept=".gltf,.glb" onchange="handleFile(this.files[0])">
+                    </div>
+
+                    <div id="summary" style="display:none;">
+                        <div class="summary-card">
+                            <label class="badge" style="margin-bottom:10px;">Assets</label>
+                            <div class="summary-val" id="mesh-count">0 Meshes</div>
+                            <div class="summary-val" id="mat-count">0 Materials</div>
+                            <div class="summary-val" id="node-count">0 Nodes</div>
+                        </div>
+
+                        <button class="chip active" style="width:100%; margin-top:20px;" onclick="exportJSON()"><i class="fas fa-file-download"></i> Export JSON Structure</button>
+                    </div>
+                </aside>
+
+                <div class="json-viewer" id="viewer">
+                    <p style="color:#94a3b8; text-align:center; margin-top:100px;">Load a file to see the scene hierarchy...</p>
+                </div>
+            </div>
+
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to GLTF 2.0 Hierarchy & 3D Asset Forensics</h2>
+                <p>In the rapidly evolving landscape of 3D web development, GLTF (GL Transmission Format) has emerged as the clear industry standard—often referred to as the "JPG of 3D." It is an efficient, extensible, and interoperable delivery format for 3D scenes and models. However, for a developer or technical artist, a GLTF file is often a "Black Box." Understanding what's inside—how many draw calls it triggers, how materials are defined, and how the skeleton is structured—is critical for performance optimization. Our GLTF Structure Viewer is a high-fidelity utility designed to deconstruct these assets with absolute transparency.</p>
+
+                <h3>Anatomy of a GLTF File: More than just Vertices</h3>
+                <p>Unlike simple mesh formats like STL, a GLTF file is a comprehensive scene description. It contains a collection of interrelated arrays that define the entire 3D experience:</p>
+                <ul>
+                    <li><strong>Scenes & Nodes:</strong> The structural hierarchy. Nodes represent individual objects, cameras, or lights, often nested to create complex parent-child relationships for animation.</li>
+                    <li><strong>Meshes & Accessors:</strong> The geometry data. Accessors tell the GPU exactly how to read the binary data buffers to reconstruct the 3D shape.</li>
+                    <li><strong>Materials & Textures:</strong> The visual surface. GLTF uses PBR (Physically Based Rendering), which specifies how light interacts with surfaces using properties like Roughness, Metallic, and BaseColor.</li>
+                    <li><strong>Animations & Skins:</strong> The movement data. This includes keyframes for translation, rotation, and scale, as well as the "Bones" used for character deformation.</li>
+                </ul>
+
+                <h3>Why Auditing GLTF Structure is Essential for Web Performance</h3>
+                <p>A single unoptimized GLTF file can crash a mobile browser if it contains too many textures or redundant nodes. By using our Structure Viewer, you can audit your assets before deployment. You can identify if a model has 50 materials (which would trigger 50 draw calls) when it should only have 2. You can verify that your textures are using the correct powers-of-two resolution and that your animation tracks are not unnecessarily bloated. It is the ultimate forensic tool for high-performance 3D engineering.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B1</div>
+
+                <h3>Infinite Privacy with Local GLTF Introspection</h3>
+                <p>Your 3D assets—whether they are confidential product prototypes, proprietary game characters, or architectural designs—are your most valuable digital IPs. Standard "GLTF Viewers" often require uploading your file to a cloud server where it can be cached or inspected. Our GLTF Structure Viewer runs **100% locally** in your browser. The file parsing and JSON synthesis happen entirely on your hardware within a private memory sandbox. Your 3D models never leave your computer.</p>
+
+                <h3>Best Practices for Professional GLTF Delivery</h3>
+                <ol>
+                    <li><strong>Use GLB for Transport:</strong> While GLTF (JSON + .bin) is easy to read, use its binary counterpart, GLB, for production. GLB bundles its textures and geometry into a single file, reducing HTTP overhead and keeping asset management simple.</li>
+                    <li><strong>Audit Your Nodes:</strong> Avoid deep nesting. A flat hierarchy is often more performant for the engine to traverse during the frame-update cycle.</li>
+                    <li><strong>Check Materials:</strong> Ensure that your materials are using the `metallicRoughness` workflow unless you have a specific artistic reason to use Specular/Glossiness. This ensures the widest compatibility across different 3D engines like Three.js, Babylon.js, and Unity.</li>
+                </ol>
+
+                <p><strong>Support the 3D Development community!</strong> We are dedicated to providing the world s most robust free tools for the technical artists of tomorrow. If our Structure Viewer has helped you debug a scene or optimize an asset, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-fidelity forensic engines and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function handleFile(file) {
+            if (!file) return;
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const contents = e.target.result;
+                let json = {};
+
+                if (file.name.endsWith('.glb')) {
+                    // Simple GLB Header skip to find JSON chunk
+                    const buffer = new DataView(contents);
+                    const jsonLen = buffer.getUint32(12, true);
+                    const jsonStr = new TextDecoder().decode(new Uint8Array(contents, 20, jsonLen));
+                    json = JSON.parse(jsonStr);
+                } else {
+                    json = JSON.parse(new TextDecoder().decode(contents));
+                }
+
+                renderJSON(json);
+                updateSummary(json);
+            };
+
+            reader.readAsArrayBuffer(file);
+        }
+
+        function renderJSON(json) {
+            const viewer = document.getElementById('viewer');
+            viewer.innerHTML = '<pre style="white-space: pre-wrap;">' + JSON.stringify(json, null, 4) + '</pre>';
+        }
+
+        function updateSummary(json) {
+            document.getElementById('summary').style.display = 'block';
+            document.getElementById('mesh-count').textContent = `${(json.meshes || []).length} Meshes`;
+            document.getElementById('mat-count').textContent = `${(json.materials || []).length} Materials`;
+            document.getElementById('node-count').textContent = `${(json.nodes || []).length} Nodes`;
+        }
+
+        function exportJSON() {
+            const text = document.getElementById('viewer').textContent;
+            const blob = new Blob([text], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'structure.json';
+            a.click();
+            alert("Structure JSON serialized and exported locally.");
+        }
+    </script>
+</body>
+</html>

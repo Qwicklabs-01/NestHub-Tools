@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Post Formatter - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .editor-section {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .preview-section {
+            background: #fff;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 20px;
+            color: #000;
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
+        }
+
+        .dark-mode .preview-section {
+            background: #1d2226;
+            border-color: #38434f;
+            color: #fff;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .format-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .format-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+        }
+
+        .linkedin-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .avatar { width: 48px; height: 48px; background: #e0e0e0; border-radius: 4px; }
+        .user-meta h4 { font-size: 14px; margin: 0; }
+        .user-meta p { font-size: 12px; color: #666; margin: 0; }
+
+        .linkedin-content {
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Engagement Tool</span>
+                <h1>LinkedIn <span class="gradient-text">Formatter</span></h1>
+                <p>Generate 𝗯𝗼𝗹𝗱 and 𝘪𝘵𝘢𝘭𝘪𝘤 text for your LinkedIn posts using unicode magic.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="editor-section reveal">
+                <div class="toolbar">
+                    <button class="format-btn" onclick="transform('bold')"><b>B</b> Bold</button>
+                    <button class="format-btn" onclick="transform('italic')"><i>I</i> Italic</button>
+                    <button class="format-btn" onclick="transform('script')">𝒮 Script</button>
+                    <button class="format-btn" onclick="clearFormat()">Clear</button>
+                </div>
+                <textarea id="main-editor" placeholder="Type your post here..."></textarea>
+                <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+                    <button class="chip active" onclick="copyEverything()"><i class="fas fa-copy"></i> Copy Prepared Post</button>
+                </div>
+            </div>
+
+            <div class="preview-section reveal">
+                <div class="linkedin-header">
+                    <div class="avatar"></div>
+                    <div class="user-meta">
+                        <h4>Professional Profile</h4>
+                        <p>Influencer & Creator • 1h • <i class="fas fa-globe-americas"></i></p>
+                    </div>
+                </div>
+                <div class="linkedin-content" id="output-preview">Type something to see how it looks on LinkedIn...</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const editor = document.getElementById('main-editor');
+        const preview = document.getElementById('output-preview');
+
+        const map = {
+            bold: {
+                a:'𝗮', b:'𝗯', c:'𝗰', d:'𝗱', e:'𝗲', f:'𝗳', g:'𝗴', h:'𝗵', i:'𝗶', j:'𝗷', k:'𝗸', l:'𝗹', m:'𝗺', n:'𝗻', o:'𝗼', p:'𝗽', q:'𝗾', r:'𝗿', s:'𝘀', t:'𝘁', u:'𝘂', v:'𝘃', w:'𝘄', x:'𝘅', y:'𝘆', z:'𝘇',
+                A:'𝗔', B:'𝗕', C:'𝗖', D:'𝗗', E:'𝗘', F:'𝗙', G:'𝗚', H:'𝗛', I:'𝗜', J:'𝗝', K:'𝗞', L:'𝗟', M:'𝗠', N:'𝗡', O:'𝗢', P:'𝗣', Q:'𝗤', R:'𝗥', S:'𝗦', T:'𝗧', U:'𝗨', V:'𝗩', W:'𝗪', X:'𝗫', Y:'𝗬', Z:'𝗭',
+                '0':'𝟬', '1':'𝟭', '2':'𝟮', '3':'𝟯', '4':'𝟰', '5':'𝟱', '6':'𝟲', '7':'𝟳', '8':'𝟴', '9':'𝟵'
+            },
+            italic: {
+                a:'𝘢', b:'𝘣', c:'𝘤', d:'𝘥', e:'𝘦', f:'𝘧', g:'𝘨', h:'𝘩', i:'𝘪', j:'𝘫', k:'𝘬', l:'𝘭', m:'𝘮', n:'𝘯', o:'𝘰', p:'𝘱', q:'𝘲', r:'𝘳', s:'𝘴', t:'𝘵', u:'𝘶', v:'𝘷', w:'𝘸', x:'𝘹', y:'𝘺', z:'𝘻',
+                A:'𝘈', B:'𝘉', C:'𝘊', D:'𝘋', E:'𝘌', F:'𝘍', G:'𝘎', H:'𝘏', I:'𝘐', J:'𝘑', K:'𝘒', L:'𝘓', M:'𝘔', N:'𝘕', O:'𝘖', P:'𝘗', Q:'𝘘', R:'𝘙', S:'𝘚', T:'𝘛', U:'𝘜', V:'𝘝', W:'𝘞', X:'𝘟', Y:'𝘠', Z:'𝘡'
+            },
+            script: {
+                a:'𝒶', b:'𝒷', c:'𝒸', d:'𝒹', e:'ℯ', f:'𝒻', g:'ℊ', h:'𝒽', i:'𝒾', j:'𝒿', k:'𝓀', l:'𝓁', m:'𝓂', n:'𝓃', o:'ℴ', p:'𝓅', q:'𝓆', r:'𝓇', s:'𝓈', t:'𝓉', u:'𝓊', v:'𝓋', w:'𝓌', x:'𝓍', y:'𝓎', z:'𝓏'
+            }
+        };
+
+        function transform(type) {
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            if (start === end) return;
+
+            const text = editor.value.substring(start, end);
+            let transformed = '';
+            
+            for (let char of text) {
+                transformed += map[type][char] || char;
+            }
+
+            editor.value = editor.value.substring(0, start) + transformed + editor.value.substring(end);
+            updatePreview();
+        }
+
+        function updatePreview() {
+            preview.textContent = editor.value || "Type something to see how it looks on LinkedIn...";
+        }
+
+        function copyEverything() {
+            editor.select();
+            document.execCommand('copy');
+            alert("Copied to clipboard!");
+        }
+
+        editor.addEventListener('input', updatePreview);
+    </script>
+</body>
+</html>

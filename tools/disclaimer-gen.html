@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Disclaimer Generator - Protect Your Blog or Website | NestHub</title>
+    <meta name="description" content="Generate a professional legal disclaimer for your website. Protect yourself from liability regarding affiliate links, financial advice, or health content. Free and private.">
+    <meta name="keywords" content="disclaimer generator, legal disclaimer tool, medical disclaimer builder, financial advice waiver, affiliate disclosure generator, free legal policy builder">
+    <link rel="canonical" href="https://multitool.example.com/tools/disclaimer-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .disclaimer-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .form-section { margin-bottom: 35px; background: var(--bg-secondary); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
+        
+        .input-box label { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; opacity: 0.6; }
+        .input-box input, .input-box select { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); }
+
+        .type-grid { margin-top: 25px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        @media (max-width: 600px) { .type-grid { grid-template-columns: 1fr; } }
+        .check-box { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; padding: 12px; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color); cursor: pointer; transition: 0.3s; }
+        .check-box:hover { border-color: var(--accent-primary); }
+        .inner-check { accent-color: var(--accent-primary); width: 18px; height: 18px; }
+
+        .preview-pane { 
+            display: none; background: #fff; color: #444; padding: 60px; border: 1px solid #ddd; margin-top: 40px; border-radius: 4px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; font-size: 1rem;
+        }
+        .preview-pane h2 { color: #111; text-align: center; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 30px; letter-spacing: 1px; }
+        .preview-pane h3 { margin-top: 30px; color: #222; font-size: 1.1rem; }
+
+        .actions { display: none; margin-top: 30px; justify-content: center; gap: 15px; }
+
+        @media print {
+            body * { visibility: hidden; }
+            .preview-pane, .preview-pane * { visibility: visible; }
+            .preview-pane { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional Disclaimer Generator</h1>
+            <p>Limit your liability. Generate a high-quality, specific legal disclaimer for your website or professional service. Cover affiliate links, professional advice, and general informational purposes.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="disclaimer-container">
+                <div class="form-section">
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label>Website / Entity Name</label>
+                            <input type="text" id="ent-name" placeholder="Acme Finance Blog">
+                        </div>
+                        <div class="input-box">
+                            <label>Website URL</label>
+                            <input type="text" id="ent-url" placeholder="https://example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="type-grid">
+                        <label class="check-box"><input type="checkbox" id="type-affiliate" class="inner-check"> Affiliate Disclosure</label>
+                        <label class="check-box"><input type="checkbox" id="type-finance" class="inner-check"> Not Financial Advice</label>
+                        <label class="check-box"><input type="checkbox" id="type-health" class="inner-check"> Not Medical Advice</label>
+                        <label class="check-box"><input type="checkbox" id="type-legal" class="inner-check"> Not Legal Advice</label>
+                        <label class="check-box"><input type="checkbox" id="type-error" class="inner-check"> Errors & Omissions</label>
+                        <label class="check-box"><input type="checkbox" id="type-opinion" class="inner-check"> Personal Opinions</label>
+                    </div>
+                </div>
+
+                <div style="text-align:center;">
+                    <button class="btn-wiz primary" id="btn-generate" style="padding:15px 40px; background:var(--accent-primary); color:white; border:none; border-radius:30px; cursor:pointer; font-weight:800; font-size:1.1rem;">GENERATE DISCLAIMER</button>
+                    <p style="font-size:0.65rem; color:#e74c3c; margin-top:15px; font-weight:700;">
+                        <i class="fas fa-shield-alt"></i> DISCLAIMER: This tool is for informational purposes. Consult an attorney for your specific situation.
+                    </p>
+                </div>
+
+                <div class="preview-pane" id="preview-pane">
+                    <!-- Dynamic disclaimer injected here -->
+                </div>
+
+                <div class="actions" id="actions-bar">
+                    <button id="btn-copy" style="background:var(--bg-secondary); border:1px solid var(--border-color); padding:10px 25px; border-radius:8px; cursor:pointer;"><i class="fas fa-copy"></i> Copy Text</button>
+                    <button id="btn-print" style="background:var(--accent-primary); color:white; border:none; padding:10px 25px; border-radius:8px; cursor:pointer;"><i class="fas fa-print"></i> Print / PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Role of Disclaimers in Digital Content</h2>
+            <p>In the modern data economy, the phrase "Information is Power" has never been more accurate. However, with power comes significant responsibility and potential liability. As a content creator, blogger, or professional service provider, the information you publish can influence the decisions and actions of your readers. If a reader acts on your "Financial Tips" and loses capital, or follows your "Health Guide" and suffers an injury, you could potentially face legal scrutiny if you haven't clearly defined the nature of your content. A legal disclaimer is a professional "Shield" that establishes the boundaries of your responsibility. it informs the user that the content is for general informational purposes and that they should seek professional advice before making high-stakes decisions.</p>
+            
+            <p>The NestHub Professional Disclaimer Generator is a high-precision document utility designed for creators and professionals. It allows you to generate a standardized, airtight disclaimer tailored to your specific niche in seconds. Because our tool utilizes **Local Browser Logic**, your proprietary site names, specific disclosure needs, and business details remain 100% private. No data is ever transmitted to a server, providing a secure sanctuary for your risk management preparation.</p>
+
+            <h2>Understanding Specific Disclosure Brackets</h2>
+            <p>To use this generator like a professional risk manager, you should understand the specific categories of protection we offer:</p>
+            
+            <ul>
+                <li><strong>Professional Advice Waivers (Financial, Medical, Legal):</strong> These are the most critical disclosures. They state that the author is not acting as the reader's professional advisor and that the content is not a substitute for specialized consultations.</li>
+                <li><strong>Affiliate Disclosure:</strong> Required by the FTC and similar global bodies. It informs users that you may receive a commission if they purchase a product through one of your links, maintaining transparency and trust.</li>
+                <li><strong>Errors & Omissions:</strong> A standard clause that protects you from unintentional mistakes in your content. It states that while you strive for accuracy, you are not liable for any outdated or incorrect data points.</li>
+                <li><strong>Opinion Disclosures:</strong> Useful for employees or guest writers, ensuring that the views expressed are their own and do not necessarily represent the views of the entire organization or entity.</li>
+            </ul>
+
+            <h2>How to Protect Your Platform</h2>
+            <p>Drafting your legal shield is a seamless process. First, enter your **Website or Entity Name**. Ensure this matches the branding on your site. Second, select your **Disclaimer Types**. Be comprehensive—if you talk about money and health while using affiliate links, check all three boxes. Third, click **GENERATE DISCLAIMER**. Our engine instantly interpolates your site data into a professional legal template. Fourth, observe the **Preview Pane**. We use clean, modern typography to ensure the disclaimer is both readable and professional.</p>
+            
+            <p>Utilize the **Direct Output Streams**. You can click **Print / PDF** to generate a clean, signature-ready version or **Copy Text** to paste the disclaimer directly into your site's footer or dedicated legal page. Because NestHub is a "Zero-Knowledge" platform, your site's structure and liability profile are never tracked or saved. It is a premium, free utility that transforms complex legal concepts into clear, protective transparency. Secure your liability today with NestHub.</p>
+
+            <h2>Integrity and Security for Global Creators</h2>
+            <p>NestHub provides this utility as part of its "Legal & Contract" suite to help the global community publish with confidence. We believe that professional-grade protection tools should be fast, visual, and altamente secure. It is a premium, free utility that simplifies the fortification of Every single post in your archive. Define your boundaries today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does this replace a full Terms of Service?</strong><br>
+                A: No. A disclaimer is a specific protection against liability. A Terms of Service (TOS) is a broader contract governing the entire use of your site. We recommend using both for maximum protection.</p>
+                
+                <p><strong>Q: can I use this for my YouTube channel?</strong><br>
+                A: Yes. You can generate the text and paste it into your video descriptions to provide clear professional advice waivers to your viewers.</p>
+                
+                <p><strong>Q: Is the Affiliate Disclosure required by law?</strong><br>
+                A: Yes, in many jurisdictions (like the USA under FTC guidelines), failing to disclose a financial relationship with a brand you are recommending can lead to significant fines.</p>
+                
+                <p><strong>Q: can I customize the text further?</strong><br>
+                A: Once you copy the text to your word processor, you can add any specific details unique to your niche or country-specific legal requirements.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/disclaimer-gen.js"></script>
+</body>
+</html>

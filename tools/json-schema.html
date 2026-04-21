@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>JSON Schema Validator - Validate JSON Against Custom Schemas | NestHub</title>
+    <meta name="description" content="Free online JSON Schema validator. Validate your JSON data against custom schemas in real-time. Secure, local, and privacy-first developer tool for data integrity.">
+    <meta name="keywords" content="json schema validator, validate json online, json data integrity, schema checker, developer json tool, recursive json validator, free coding tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/json-schema.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .validator-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+        .pane-label { font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between; }
+        textarea {
+            width: 100%;
+            height: 450px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            resize: none;
+            color: var(--text-primary);
+        }
+
+        .status-bar {
+            background: var(--bg-secondary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+        }
+        .status-badge { padding: 4px 12px; border-radius: 12px; font-weight: 700; font-size: 0.8rem; }
+        .status-valid { background: #2ecc71; color: white; }
+        .status-invalid { background: #e74c3c; color: white; }
+
+        .error-list {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e74c3c11;
+            border: 1px solid #e74c3c44;
+            border-radius: 8px;
+            display: none;
+        }
+        .error-item { margin-bottom: 10px; font-size: 0.85rem; color: #e74c3c; font-family: monospace; }
+        .error-path { font-weight: bold; margin-right: 10px; color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>JSON Schema Validator</h1>
+            <p>Ensure your data integrity. Validate your JSON objects against custom schemas in a secure, local environment instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="validator-container">
+                <div class="status-bar">
+                    <div style="font-weight:700;">Validation Status: <span id="val-status" class="status-badge status-valid">VALID</span></div>
+                    <button id="btn-validate" class="btn-wiz primary" style="padding:8px 20px; background:var(--accent-primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:800;">Run Validation</button>
+                </div>
+
+                <div class="main-layout">
+                    <div class="schema-pane">
+                        <div class="pane-label">JSON SCHEMA</div>
+                        <textarea id="schema-input" placeholder='{
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "age": { "type": "number" }
+  },
+  "required": ["name"]
+}'></textarea>
+                    </div>
+                    <div class="data-pane">
+                        <div class="pane-label">JSON DATA (INSTANCE)</div>
+                        <textarea id="data-input" placeholder='{
+  "name": "John Doe",
+  "age": 30
+}'></textarea>
+                    </div>
+                </div>
+
+                <div class="error-list" id="error-list">
+                    <h4 style="margin-bottom:15px; color:#e74c3c;">Validation Errors</h4>
+                    <div id="error-items"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is JSON Schema Validation?</h2>
+            <p>JSON Schema is a vocabulary that allows you to annotate and validate JSON documents. It provides a standardized way to describe the shape of your data, including the types of properties, required fields, and value constraints. In a modern data environment where APIs constantly exchange information between disparate systems, JSON Schema Validation is the "Quality Control" layer that ensures only perfectly formatted data enters your database or application logic.</p>
+            
+            <p>The NestHub JSON Schema Validator is a professional-grade development utility designed for API engineers and data scientists. It provides a real-time environment to test your data against your definitions. Unlike other online validators that might transmit your sensitive payload data to a server, NestHub is **100% Client-Side**. No data is ever logged or stored, providing a "Zero-Knowledge" environment for your private data structures and business logic definitions.</p>
+
+            <h2>Core Concepts of Data Integrity</h2>
+            <p>Using a Schema Validator helps you implement several industry-standard data practices:</p>
+            
+            <ul>
+                <li><strong>Type Consistency:</strong> Ensure that "Price" is always a number and "Email" is always a string. This prevents runtime errors in your application code.</li>
+                <li><strong>Required Fields:</strong> Define the "Minimum Viable Data" for an object. For example, a "User" object might always require a "username" and "email" to be valid.</li>
+                <li><strong>Enumerated Values (Enums):</strong> Limit a field's value to a specific set (e.g., "Status" can only be "Pending", "Active", or "Closed").</li>
+                <li><strong>Numeric Constraints:</strong> Use `minimum` and `maximum` to ensure that data like "Stock Quantity" can never be a negative number.</li>
+            </ul>
+
+            <h2>How to Validate Your JSON Data</h2>
+            <p>Ensuring data quality is a seamless process. First, define your **JSON Schema** in the left-hand pane. Our tool supports the standard `type`, `properties`, and `required` keywords found in most modern specifications. Second, paste your **JSON Data** (the instance) into the right-hand pane. Third, click **Run Validation**. Our engine recursively scans your data against the schema definitions.</p>
+            
+            <p>If the data is valid, a green "VALID" badge will appear. If there are discrepancies, a red "INVALID" badge will trigger, and the **Error List** will appear at the bottom. The error list provides specific paths (e.g., `user.address.zip`) and descriptions of why the validation failed (e.g., "Expected string, found number"). This "Path-Based" error reporting is vital for quickly debugging complex, nested data structures in production environments. Finally, you can safely clear the editors. Your schemas and payloads never touch our backend, maintaining your total digital sovereignty.</p>
+
+            <h2>Developer Sovereignty and Data Performance</h2>
+            <p>NestHub provides this utility to help the global engineering community build more resilient software. We believe that professional data tools should be intuitive, fast, and highly secure. It is a premium, free utility that simplifies the complexity of data modeling. Validate your infrastructure today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is this validator compatible with OpenAPI?</strong><br>
+                A: Yes. OpenAPI uses a version of JSON Schema to define request and response bodies. You can paste those specific schemas here to validate your sample payloads.</p>
+                
+                <p><strong>Q: What happens if I have a syntax error in my JSON?</strong><br>
+                A: Our tool first checks for valid JSON syntax. If your JSON is not well-formed (e.g., a missing comma), it will highlight the line error before attempting the schema validation.</p>
+                
+                <p><strong>Q: Does it support remote '$ref' keys?</strong><br>
+                A: For security and offline reliability, this tool focuses on self-contained schemas. External `$ref` links to other URLs are currently not supported to maintain maximum privacy.</p>
+                
+                <p><strong>Q: Can I use this for production data?</strong><br>
+                A: Absolutely. Because the validation runs in your local browser's memory, it is a secure environment for even the most sensitive production JSON payloads.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/json-schema.js"></script>
+</body>
+</html>

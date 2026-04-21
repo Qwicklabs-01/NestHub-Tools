@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Terms of Service Generator - Create Professional Site Terms | NestHub</title>
+    <meta name="description" content="Generate a professional Terms of Service (TOS) agreement for your website or app. Define user rights, limitations of liability, and governing laws. Free and private.">
+    <meta name="keywords" content="terms of service generator, website terms builder, tos generator, professional site terms, legal contract tool, free tos utility, terms and conditions generator">
+    <link rel="canonical" href="https://multitool.example.com/tools/tos-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .tos-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .form-section { margin-bottom: 35px; background: var(--bg-secondary); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
+        
+        .input-box label { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; opacity: 0.6; }
+        .input-box input, .input-box select { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); }
+
+        .checkbox-grid { margin-top: 25px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        @media (max-width: 600px) { .checkbox-grid { grid-template-columns: 1fr; } }
+        .check-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; padding: 12px; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color); cursor: pointer; transition: 0.3s; }
+        .check-item input { accent-color: var(--accent-primary); width: 18px; height: 18px; }
+
+        .tos-preview { 
+            display: none; background: #fff; color: #333; padding: 60px; border: 1px solid #ddd; margin-top: 40px; border-radius: 4px;
+            font-family: Arial, Helvetica, sans-serif; line-height: 1.6; font-size: 0.95rem;
+        }
+        .tos-preview h2 { border-bottom: 1px solid #333; padding-bottom: 20px; margin-bottom: 30px; text-align: center; color: #000; }
+        .tos-preview h3 { margin-top: 25px; color: #000; font-size: 1.1rem; }
+
+        .actions { display: none; margin-top: 30px; justify-content: center; gap: 15px; }
+
+        @media print {
+            body * { visibility: hidden; }
+            .tos-preview, .tos-preview * { visibility: visible; }
+            .tos-preview { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Terms of Service Generator</h1>
+            <p>Govern your digital space. Generate a professional Terms of Service (TOS) agreement for your website or application. Establish user rules, protect your IP, and define your legal jurisdiction.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="tos-container">
+                <div class="form-section">
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label>Website / App Name</label>
+                            <input type="text" id="app-name" placeholder="Acme App">
+                        </div>
+                        <div class="input-box">
+                            <label>Website URL</label>
+                            <input type="text" id="app-url" placeholder="https://example.com">
+                        </div>
+                    </div>
+                    <div class="form-grid" style="margin-top:20px;">
+                        <div class="input-box">
+                            <label>Governing Law (State/Country)</label>
+                            <input type="text" id="gov-law" placeholder="New York">
+                        </div>
+                        <div class="input-box">
+                            <label>Contact Email</label>
+                            <input type="email" id="app-email" placeholder="legal@example.com">
+                        </div>
+                    </div>
+
+                    <div class="checkbox-grid">
+                        <label class="check-item"><input type="checkbox" id="user-age"> Minimum Age 18+</label>
+                        <label class="check-item"><input type="checkbox" id="user-accounts"> Account Creation Required</label>
+                        <label class="check-item"><input type="checkbox" id="user-content"> User-Generated Content</label>
+                        <label class="check-item"><input type="checkbox" id="user-termination"> Right to Terminate Users</label>
+                    </div>
+                </div>
+
+                <div style="text-align:center;">
+                    <button class="btn-wiz primary" id="btn-generate" style="padding:15px 40px; background:var(--accent-primary); color:white; border:none; border-radius:30px; cursor:pointer; font-weight:800; font-size:1.1rem;">GENERATE TERMS</button>
+                    <p style="font-size:0.65rem; color:#e74c3c; margin-top:15px; font-weight:700;">
+                        <i class="fas fa-gavel"></i> PROFESSIONAL REVIEW IS RECOMMENDED. This is a general template.
+                    </p>
+                </div>
+
+                <div class="tos-preview" id="tos-preview">
+                    <!-- Dynamic TOS content -->
+                </div>
+
+                <div class="actions" id="actions-bar">
+                    <button id="btn-copy" style="background:var(--bg-secondary); border:1px solid var(--border-color); padding:10px 25px; border-radius:8px; cursor:pointer;"><i class="fas fa-copy"></i> Copy Text</button>
+                    <button id="btn-print" style="background:var(--accent-primary); color:white; border:none; padding:10px 25px; border-radius:8px; cursor:pointer;"><i class="fas fa-print"></i> Save / Print PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Social Contract of the Web</h2>
+            <p>Every digital service, whether a simple informational blog or a complex social network, exists based on a "Social Contract" between the provider and the user. The Terms of Service (TOS), often referred to as Terms and Conditions, is the legal manifestation of this contract. It establishes the "Ground Rules" for using your platform, defining what behavior is acceptable, who owns the content, and how disputes are resolved. Without a clear TOS, your platform is legally vulnerable—you might find yourself unable to terminate a malicious user, or held liable for content posted by others. A professional TOS provides the predictable legal framework required to scale any digital enterprise with confidence.</p>
+            
+            <p>The NestHub Professional Terms of Service Generator is a high-precision document utility designed for webmasters and app developers. It allows you to generate a standardized, airtight agreement tailored to your platform's specific functionality in seconds. Because our tool utilizes **Local Browser Logic**, your proprietary app details, company identifiers, and contact information remain 100% private. No data is ever transmitted to a server, providing a secure sanctuary for your legal drafting.</p>
+
+            <h2>Core Sections of a Professional TOS</h2>
+            <p>To use this generator like a professional product manager, you should understand the essential sections we include in Every generated document:</p>
+            
+            <ul>
+                <li><strong>Acceptance of Terms:</strong> This clause establishes that by using the site, the user agrees to be bound by the rules. It is the "Anchor" of the entire agreement.</li>
+                <li><strong>User Eligibility:</strong> Defining age requirements or jurisdictional restrictions ensures that your service is being used by the intended audience, which is critical for compliance with laws like COPPA (Children's Online Privacy Protection Act).</li>
+                <li><strong>Intellectual Property (IP):</strong> Clearly stating that the code, design, and content of the site belong to you (the provider) prevents unauthorized scraping or reproduction of your hard work.</li>
+                <li><strong>Limitation of Liability:</strong> Perhaps the most important section for risk management. it states that you are not liable for any damages (financial or otherwise) that might occur from using the service.</li>
+                <li><strong>Termination Clause:</strong> This provides you with the unilateral right to block access to users who violate the terms, protecting the integrity of your community.</li>
+            </ul>
+
+            <h2>How to Draft Your Terms</h2>
+            <p>Creating your foundational agreement is a seamless process. First, identify your **Website and Company Details**. Second, complete the **Functionality Questionnaire**. If you allow users to post comments (User-Generated Content) or require logins (Account Creation), check the corresponding boxes. Third, select your **Governing Law**. This should typically be the location of your primary business registration. Fourth, click **GENERATE TERMS**. Our engine instantly assembles a professional document based on your inputs.</p>
+            
+            <p>Utilize the **Direct Output Streams**. You can click **Save / Print PDF** to generate a clean, standalone document or **Copy Text** to paste the terms directly into your site's navigation. Because NestHub is a "Zero-Knowledge" platform, your site's architecture and user rules are never tracked or saved. It is a premium, free utility that provides full transparency over your digital relationships. Establish your rules today with NestHub.</p>
+
+            <h2>Integrity and Governance for the Global Internet</h2>
+            <p>NestHub provides this utility as part of its "Legal & Contract" suite to help the global community build a more structured and safe web. We believe that professional-grade governance tools should be fast, visual, and altamente secure. It is a premium, free utility that simplifies the regulation of Every single click on your platform. Govern your vision today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Can I use this for an E-commerce store?</strong><br>
+                A: This generator covers the general use of a website. For E-commerce, you should also add specific "Terms of Sale" covering refunds, shipping, and payment processing.</p>
+                
+                <p><strong>Q: Does the user have to "Check a Box" to agree?</strong><br>
+                A: While "Browse-wrap" agreements (footer links) are common, the most legally sound method is "Click-wrap," where users must check a box agreeing to the TOS before creating an account.</p>
+                
+                <p><strong>Q: How do changes to the terms work?</strong><br>
+                A: Our generated text includes a "Changes to Terms" clause. Usually, you should notify active users via email or a site banner whenever significant updates are made.</p>
+                
+                <p><strong>Q: is "Governing Law" really important?</strong><br>
+                A: Yes. If a dispute arises, this clause ensures you aren't forced to defend a lawsuit in a foreign country or a distant state with laws you aren't familiar with.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/tos-gen.js"></script>
+</body>
+</html>

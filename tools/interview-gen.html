@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Interview Question Generator - Mock Interview Practice Tool | NestHub</title>
+    <meta name="description" content="Prepare for your next job interview with our free question generator. Get professional behavioral and technical questions for software engineering, sales, and management.">
+    <meta name="keywords" content="interview question generator, mock interview tool, practice job questions, star method guide, behavioral interview practice, software engineer interview prep, free career tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/interview-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .interview-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            height: 700px;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        @media (max-width: 850px) { .interview-container { grid-template-columns: 1fr; height: auto; } }
+
+        .category-sidebar { background: var(--bg-secondary); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .sidebar-header { padding: 25px; border-bottom: 1px solid var(--border-color); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .cat-list { list-style: none; padding: 0; }
+        .cat-item { padding: 15px 25px; cursor: pointer; border-bottom: 1px solid var(--border-color); transition: all 0.2s; display: flex; align-items: center; gap: 12px; }
+        .cat-item:hover { background: var(--bg-card); }
+        .cat-item.active { background: #3498db11; border-left: 4px solid var(--accent-primary); }
+        .cat-item icon { width: 25px; text-align: center; }
+
+        .question-pane { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px; text-align: center; background: var(--bg-card); position: relative; }
+        .question-card { max-width: 600px; animation: fadeInUp 0.5s ease; }
+        .q-label { font-size: 0.8rem; font-weight: 800; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 15px; }
+        .q-text { font-size: 1.8rem; font-weight: 700; color: var(--text-primary); line-height: 1.4; margin-bottom: 40px; min-height: 150px; }
+
+        .star-tip {
+            position: absolute; bottom: 30px; left: 30px; right: 30px; background: var(--bg-secondary); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);
+            font-size: 0.8rem; text-align: left; opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Interview Question Generator</h1>
+            <p>Master your narrative. Practice with high-impact behavioral and technical questions tailored to your field of excellence and prepare winning answers.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="interview-container">
+                <aside class="category-sidebar">
+                    <div class="sidebar-header">JOB CATEGORIES</div>
+                    <ul class="cat-list">
+                        <li class="cat-item active" data-cat="behavioral"><i class="fas fa-users"></i> Behavioral / HR</li>
+                        <li class="cat-item" data-cat="engineering"><i class="fas fa-code"></i> Engineering</li>
+                        <li class="cat-item" data-cat="sales"><i class="fas fa-chart-line"></i> Sales & Marketing</li>
+                        <li class="cat-item" data-cat="management"><i class="fas fa-tie"></i> Management</li>
+                        <li class="cat-item" data-cat="difficult"><i class="fas fa-fire"></i> Tough Questions</li>
+                    </ul>
+                </aside>
+
+                <div class="question-pane">
+                    <div class="question-card" id="question-card">
+                        <div class="q-label" id="q-category">Behavioral / HR</div>
+                        <div class="q-text" id="q-display">Tell me about a time you had to handle a conflict within your team.</div>
+                        <button class="btn-wiz primary" id="btn-next" style="padding:15px 40px; background:var(--accent-primary); color:white; border:none; border-radius:30px; cursor:pointer; font-weight:800; box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);">NEXT QUESTION</button>
+                    </div>
+
+                    <div class="star-tip">
+                        <strong><i class="fas fa-lightbulb"></i> Pro-Tip: The STAR Method</strong><br>
+                        Respond using <b>S</b>ituation, <b>T</b>ask, <b>A</b>ction, and <b>R</b>esult. This ensures your answer remains structured and demonstrates your measurable impact.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The psychology of the Job Interview</h2>
+            <p>A job interview is more than just a resume verification; it is a high-stakes performance that determines the trajectory of your professional life. While technical skills are the "Price of Entry," the ability to communicate your value, demonstrate emotional intelligence, and articulate your problem-solving process is what actually secures the offer. For most candidates, the primary obstacle isn't a lack of experience, but rather a lack of "Retrieval Fluency"—the ability to quickly access relevant memories and stories when put on the spot by a hiring manager or executive team.</p>
+            
+            <p>The NestHub Interview Question Generator is a professional-grade mock interview utility designed for career excellence. It provides a curated library of high-impact questions across the most competitive industries, including Software Engineering, Sales, and Corporate Management. By practicing with randomized prompts, you can desensitize yourself to the pressure of the interview environment and refine your narrative until it is polished and persuasive. Because NestHub runs **entirely in your local browser**, your career preparation remains 100% private. No data is ever sent to a server, providing a secure sanctuary for your professional growth.</p>
+
+            <h2>Mastering the Behavioral Interview</h2>
+            <p>To use this practice tool like a top-tier candidate, you must understand the "Behavioral" interviewing philosophy. This approach is based on the premise that "Past behavior is the best predictor of future performance." Instead of asking theoretical questions, interviewers ask for specific examples of how you handled challenges in the past. Our tool emphasizes these behavioral prompts because they are the most difficult to answer without prior preparation.</p>
+            
+            <ul>
+                <li><strong>Conflict Resolution:</strong> Questions about team disagreements test your empathy and negotiation skills.</li>
+                <li><strong>Handling Failure:</strong> Questions about mistakes measure your resilience and ability to learn from setbacks.</li>
+                <li><strong>Prioritization:</strong> In fast-paced roles, your ability to manage competing deadlines is a vital marker of senior-level competence.</li>
+                <li><strong>Adaptability:</strong> Rapidly changing environments require professionals who can pivot without losing productivity.</li>
+            </ul>
+
+            <h2>How to Practice with the Interview Engine</h2>
+            <p>Preparing for your session is a seamless process. First, select your **Job Category** from the sidebar. Whether you are a full-stack developer or a regional sales director, we have tailored sets for your specific field. Second, click **Next Question** to generate a new prompt. We recommend reading the question out loud and answering it as if you were in the room with the interviewer. Third, apply the **STAR Method** provided in our pro-tip panel. By framing your answer around Situation, Task, Action, and Result, you ensure that every story you tell is impactful and data-driven.</p>
+            
+            <p>Fourth, record your practice sessions if possible. Hearing your own tone and pace is the fastest way to identify "Filler Words" and improve your verbal confidence. Finally, use the tool for "Speed Drills"—try to outline the key points of an answer in under 15 seconds. Because NestHub is a "Zero-Knowledge" platform, your career search strategies and practice notes are never stored or sold. Secure your next role with confidence today with NestHub.</p>
+
+            <h2>Empowering Your Professional Journey</h2>
+            <p>NestHub provides this utility as part of its "HR & Management Utilities" suite to help the global workforce achieve their highest potential. We believe that professional-grade career tools should be fast, visual, and highly secure. It is a premium, free utility that transforms the stress of interviewing into a systematic, winning routine. Master your interview today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: How many questions should I practice?</strong><br>
+                A: Most professionals find that preparing "5 Core Stories" (Failure, Conflict, Success, Leadership, Innovation) allows them to answer roughly 80% of behavioral questions using the STAR method.</p>
+                
+                <p><strong>Q: can I use this for university admissions?</strong><br>
+                A: Yes. The behavioral and "Difficult" question categories are highly relevant for MBA or post-graduate interviews that focus on character and leadership potential.</p>
+                
+                <p><strong>Q: Should I memorize my answers?</strong><br>
+                A: No. Memorized answers feel "Robot-like." Use this tool to memorize your *bullet points* and the *structure* of your stories so you can deliver them naturally and authentically.</p>
+                
+                <p><strong>Q: Why are some questions so weird?</strong><br>
+                A: The "Tough Questions" category includes "Curveballs" used by tech companies like Google and Apple to test your critical thinking and poise under pressure.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/interview-gen.js"></script>
+</body>
+</html>

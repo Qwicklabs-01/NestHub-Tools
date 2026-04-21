@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Mortgage Calculator - Professional Home Loan Payment Estimator | NestHub</title>
+    <meta name="description" content="Calculate your monthly mortgage payments for free with our professional home loan calculator. Estimates principal, interest, taxes, and insurance with an interactive breakdown chart.">
+    <meta name="keywords" content="mortgage calculator, home loan estimator, monthly payment calculator, mortgage interest calculator, amortization calculator, real estate tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/mortgage-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        .calc-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 50px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 600px) { .input-grid { grid-template-columns: 1fr; } }
+        
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-secondary); }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrapper span {
+            position: absolute;
+            left: 15px;
+            color: var(--text-secondary);
+            font-weight: 700;
+        }
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 15px 12px 35px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .results-pane {
+            text-align: center;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+        .main-result { margin-bottom: 30px; }
+        .main-result .val { font-size: 2.5rem; font-weight: 800; color: var(--accent-primary); display: block; }
+        .main-result .lbl { font-size: 0.9rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .chart-box {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 30px;
+        }
+        
+        .mini-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+        }
+        .mini-stat-item {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .mini-stat-item b { display: block; font-size: 1.1rem; color: var(--text-primary); }
+        .mini-stat-item span { font-size: 0.75rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Mortgage Payment Calculator</h1>
+            <p>Get a professional breakdown of your monthly home costs. Estimate your total payment including taxes and insurance instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="calc-container">
+                <div class="main-layout">
+                    <div class="inputs">
+                        <h3 style="margin-bottom:25px; border-bottom:1px solid var(--border-color); padding-bottom:10px;">Loan Information</h3>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label>Home Price</label>
+                                <div class="input-wrapper">
+                                    <span>$</span>
+                                    <input type="number" id="home-price" value="400000">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Down Payment</label>
+                                <div class="input-wrapper">
+                                    <span>$</span>
+                                    <input type="number" id="down-payment" value="80000">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Interest Rate (%)</label>
+                                <div class="input-wrapper" style="padding-left:0;">
+                                    <input type="number" id="interest-rate" value="6.5" step="0.1" style="padding-left:15px;">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Loan Term (Years)</label>
+                                <select id="loan-term" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary);">
+                                    <option value="30">30 Years Fixed</option>
+                                    <option value="20">20 Years Fixed</option>
+                                    <option value="15">15 Years Fixed</option>
+                                    <option value="10">10 Years Fixed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h3 style="margin:25px 0; border-bottom:1px solid var(--border-color); padding-bottom:10px;">Ongoing Costs</h3>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label>Property Tax (%, Annual)</label>
+                                <div class="input-wrapper" style="padding-left:0;">
+                                    <input type="number" id="tax-rate" value="1.2" step="0.1" style="padding-left:15px;">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Home Insurance ($/Year)</label>
+                                <div class="input-wrapper">
+                                    <span>$</span>
+                                    <input type="number" id="insurance" value="1200">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-pane">
+                        <div class="main-result">
+                            <span class="val" id="monthly-payment">$2,122</span>
+                            <span class="lbl">Monthly Payment</span>
+                        </div>
+
+                        <div class="chart-box">
+                            <canvas id="paymentChart"></canvas>
+                        </div>
+
+                        <div class="mini-stats">
+                            <div class="mini-stat-item">
+                                <span id="res-total-principal">$320,000</span>
+                                <span>Total Principal</span>
+                            </div>
+                            <div class="mini-stat-item">
+                                <span id="res-total-interest">$415,200</span>
+                                <span>Total Interest</span>
+                            </div>
+                            <div class="mini-stat-item">
+                                <span id="res-tax-monthly">$400</span>
+                                <span>Monthly Tax</span>
+                            </div>
+                            <div class="mini-stat-item">
+                                <span id="res-ins-monthly">$100</span>
+                                <span>Monthly Ins.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>Understanding Your Mortgage Payment</h2>
+            <p>A mortgage payment is the monthly recurring cost of borrowing money to purchase a home. While many first-time buyers focus solely on the "Principal and Interest," a true professional estimate must include the "PITI" components: Principal, Interest, Taxes, and Insurance. Calculating these accurately is essential for determining your true "Debt-to-Income" (DTI) ratio and ensuring that your dream home doesn't become a financial burden.</p>
+            
+            <p>The NestHub Mortgage Calculator provides a high-fidelity environment for financial planning. It uses industry-standard amortization formulas to break down your long-term debt into digestible monthly segments. Because all calculations are performed **locally in your browser**, your private financial details—including your targeted home price and down payment—are never transmitted to any server. It is a secure, private, and premium utility for the modern real estate market.</p>
+
+            <h2>Key Components of a Home Loan</h2>
+            <p>To get the most out of our calculator, it's important to understand the variables at play:</p>
+            
+            <ul>
+                <li><strong>Principal:</strong> The actual amount of money you are borrowing. As you make payments, your equity in the home increases and the principal balance decreases.</li>
+                <li><strong>Interest Rate:</strong> The cost of borrowing the principal, expressed as an annual percentage. Even a 0.5% change in interest rate can result in tens of thousands of dollars of difference over a 30-year term.</li>
+                <li><strong>Down Payment:</strong> The upfront cash you pay toward the home's purchase price. A higher down payment (typically 20%) can help you avoid Private Mortgage Insurance (PMI).</li>
+                <li><strong>Property Taxes:</strong> Assessed by your local government, these are often collected as part of your monthly mortgage payment and held in an escrow account.</li>
+                <li><strong>Homeowner's Insurance:</strong> Required by lenders to protect the asset against damage from fire, storms, and other hazards.</li>
+            </ul>
+
+            <h2>How to Use the Mortgage Estimator</h2>
+            <p>Planning your purchase is a simple process. First, enter the **Home Price** and your available **Down Payment**. Our tool will instantly calculate the total loan amount. Second, provide the current **Interest Rate** and select your **Loan Term**. A 30-year term is standard for lower monthly payments, while a 15-year term allows you to pay off the debt faster and save significantly on interest.</p>
+            
+            <p>Third, input your estimated **Property Tax** rate and annual **Insurance** cost. Once these values are entered, our interactive **Payment Chart** will visualize exactly where each dollar of your monthly payment is going. This breakdown is vital for budgeting, as it highlights how much of your payment is going toward actual house "ownership" versus taxes and borrowing costs. Finally, review the **Total Interest** statistic to understand the full lifetime cost of your loan—information that helps you decide if a larger down payment or a shorter term is right for your financial goals.</p>
+
+            <h2>Financial Sovereignty and Professional Planning</h2>
+            <p>NestHub provides this calculator as part of its "Real Estate & Finance Suite" to empower users with the data they need to make life-changing decisions. We believe that professional-grade financial tools should be accessible to everyone without the need for account signups or data tracking. Use our calculator to benchmark different loan options, compare lender offers, and walk into your next real estate meeting with total confidence. Calculate your future today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is a "Fixed" mortgage?</strong><br>
+                A: In a fixed-rate mortgage, your interest rate remains the same for the entire life of the loan, ensuring your monthly Principal & Interest payment never changes.</p>
+                
+                <p><strong>Q: Does this include PMI (Private Mortgage Insurance)?</strong><br>
+                A: Not by default. PMI is usually required if your down payment is less than 20%. You can add this estimated cost to the "Insurance" field for a more conservative estimate.</p>
+                
+                <p><strong>Q: Why is my first payment mostly interest?</strong><br>
+                A: This is due to "Amortization." In the early years of a loan, interest is calculated based on the large remaining balance. As the balance drops, more of your payment goes toward the principal.</p>
+                
+                <p><strong>Q: Can I use this for rental property?</strong><br>
+                A: Yes. Simply adjust the tax and insurance rates to reflect commercial or investment property standards in your area.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/mortgage-calc.js"></script>
+</body>
+</html>

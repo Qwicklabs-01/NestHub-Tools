@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>URL Parser & Builder - Deconstruct and Edit Links Online | NestHub</title>
+    <meta name="description" content="Free online URL parser. Deconstruct your links into protocol, host, path, and query parameters. Securely edit and rebuild URLs without manual encoding errors.">
+    <meta name="keywords" content="url parser, link debugger, query param editor, decode url online, reconstruct link, url parts explorer, free developer tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/url-parser.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .parser-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .raw-input-bar { margin-bottom: 30px; }
+        .raw-input-bar label { display: block; font-size: 0.8rem; font-weight: bold; margin-bottom: 8px; opacity: 0.7; }
+        #url-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+        .component-grid { display: flex; flex-direction: column; gap: 15px; }
+        .comp-item {
+            display: flex;
+            align-items: center;
+            background: var(--bg-secondary);
+            padding: 12px 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        .comp-lbl { width: 100px; font-size: 0.7rem; font-weight: bold; color: var(--text-secondary); text-transform: uppercase; }
+        .comp-val { flex: 1; font-family: 'Fira Code', monospace; font-size: 0.9rem; color: var(--accent-primary); overflow: hidden; text-overflow: ellipsis; }
+
+        .params-editor {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+        .param-row {
+            display: grid;
+            grid-template-columns: 100px 1fr 40px;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .param-row input {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+        .btn-add-param {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: none;
+            border: 1px dashed var(--border-color);
+            color: var(--text-secondary);
+            width: 100%;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .reconstructed-box {
+            margin-top: 40px;
+            padding: 25px;
+            background: #2ecc7122;
+            border: 2px solid #2ecc71;
+            border-radius: 12px;
+            position: relative;
+        }
+        .reconstructed-box h4 { font-size: 0.8rem; margin-bottom: 10px; opacity: 0.7; }
+        #result-url { word-break: break-all; font-family: 'Fira Code', monospace; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>URL Parser & Builder</h1>
+            <p>Deconstruct complex links into their core components. Edit query parameters safely and rebuild perfect URLs instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="parser-container">
+                <div class="raw-input-bar">
+                    <label>Paste Original URL</label>
+                    <input type="text" id="url-input" placeholder="https://example.com/path?query=value#hash">
+                </div>
+
+                <div class="main-layout">
+                    <div class="components-pane">
+                        <div style="font-size:0.8rem; font-weight:bold; margin-bottom:15px; color:var(--text-secondary);">STRUCTURE COMPONENTS</div>
+                        <div class="component-grid">
+                            <div class="comp-item"><span class="comp-lbl">Protocol</span><span class="comp-val" id="val-protocol">https:</span></div>
+                            <div class="comp-item"><span class="comp-lbl">Hostname</span><span class="comp-val" id="val-host">example.com</span></div>
+                            <div class="comp-item"><span class="comp-lbl">Pathname</span><span class="comp-val" id="val-path">/path</span></div>
+                            <div class="comp-item"><span class="comp-lbl">Hash</span><span class="comp-val" id="val-hash">#hash</span></div>
+                        </div>
+                    </div>
+
+                    <div class="editor-pane">
+                        <div style="font-size:0.8rem; font-weight:bold; margin-bottom:15px; color:var(--text-secondary);">QUERY PARAMETERS</div>
+                        <div class="params-editor" id="params-list">
+                            <!-- Param rows injected here -->
+                        </div>
+                        <button class="btn-add-param" id="btn-add-param"><i class="fas fa-plus"></i> Add New Parameter</button>
+                    </div>
+                </div>
+
+                <div class="reconstructed-box">
+                    <h4>RECONSTRUCTED URL</h4>
+                    <div id="result-url">https://example.com/path?query=value#hash</div>
+                    <button id="btn-copy" style="position:absolute; right:20px; top:20px; background:none; border:none; color:var(--accent-primary); cursor:pointer;"><i class="fas fa-copy fa-lg"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a URL Parser?</h2>
+            <p>A URL Parser is a technical utility that takes a "Uniform Resource Locator" (the address of a resource on the internet) and breaks it down into its constituent parts based on global networking standards (RFC 3986). While a URL looks like a single string of text, it is actually a complex hierarchical structure containing the protocol (e.g., https), the domain name, the port, the directory path, query parameters for data transmission, and a fragment identifier for internal page navigation.</p>
+            
+            <p>The NestHub URL Parser & Builder is a professional development tool designed to make these structures visible and editable. For marketers managing tracking links (UTM parameters) or developers debugging API endpoints, manually editing long, encoded URLs is prone to "Encoding Errors" (like missing `&` signs or unescaped spaces). Our tool provides a clean, visual interface to manage these components individually and rebuilds the final link using standard **WHATWG URL logic**, ensuring 100% browser compatibility.</p>
+
+            <h2>Anatomy of an Internet Address</h2>
+            <p>Understanding the layers of a link helps you build better software and more effective marketing campaigns:</p>
+            
+            <ul>
+                <li><strong>Protocol (Scheme):</strong> Tells the browser how to communicate. `https` is the secure standard, while `mailto` or `tel` trigger specific system applications.</li>
+                <li><strong>Hostname:</strong> The human-readable address of the server (e.g., multitool.com). Our parser correctly identifies subdomains and top-level domains.</li>
+                <li><strong>Pathname:</strong> The specific location of the resource on the server, often mimicking a folder structure.</li>
+                <li><strong>Query Parameters:</strong> The dynamic data sent to the page or server. These are identified by the `?` and separated by `&`. This is the most edited part of any URL.</li>
+                <li><strong>Fragment (Hash):</strong> Identified by the `#`, this tells the browser to scroll to a specific `id` on the page. It is never sent to the server.</li>
+            </ul>
+
+            <h2>How to Decode and Rebuild Your Links</h2>
+            <p>Optimizing a tracking link or debugging an API path is a seamless process. First, paste your raw URL into the **Original URL** bar. Our tool will instantly perform a "Deep Parse," identifying the protocol, domain, and path. Second, use the **Query Parameter Editor** to review the data being sent. If a link has complex UTM tags (source, medium, campaign), our tool breaks them into individual fields. You can edit existing values or click "+" to add a new tracking parameter.</p>
+            
+            <p>Third, observe the **Reconstructed URL** box. As you edit the individual parts, the final link is updated in real-time. Our tool automatically handles "URL Encoding," transforming spaces into `%20` or plus signs, ensuring the link doesn't break when pasted into an email or browser address bar. Finally, click the copy icon to move your perfectly formatted link into your project. Because all this happens **locally in your browser**, your private API keys and internal staging links are never transmitted to our servers.</p>
+
+            <h2>The Professional Standard in Link Management</h2>
+            <p>NestHub provides this utility to help eliminate the most common "broken link" errors in digital marketing and development. We believe that professional link management should be intuitive, visual, and highly secure. It is a premium, free utility that ensures your digital infrastructure is as polished as your creative content. Simplify your connectivity today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is URL Encoding?</strong><br>
+                A: URLs can only contain a limited set of characters (the US-ASCII alphabet). Special characters like spaces or emojis must be "Percent-Encoded" (e.g., %20) to be valid. Our tool handles this for you automatically.</p>
+                
+                <p><strong>Q: Can I parse a URL without a protocol?</strong><br>
+                A: Standard browser parsers require a protocol. If you paste `google.com`, our tool will intelligently assume `https://` to allow for parsing.</p>
+                
+                <p><strong>Q: Does this tool store the links I paste?</strong><br>
+                A: No. Like all NestHub utilities, the data is processed entirely in your browser's RAM and is purged the moment you close the tab.</p>
+                
+                <p><strong>Q: Why do some characters become percent signs?</strong><br>
+                A: These are "Reserved Characters." Symbols like `&`, `=`, and `?` have special meanings in a URL. If they appear in your data, they must be encoded so the browser doesn't confuse them with the URL's structure.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/url-parser.js"></script>
+</body>
+</html>

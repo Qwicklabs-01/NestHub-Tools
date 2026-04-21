@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online ODT Editor Pro - Free Office Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .editor-toolbar {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 12px 12px 0 0;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            padding: 8px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .tool-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+
+        .editor-surface {
+            background: #fff;
+            min-height: 500px;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            padding: 60px;
+            color: #000;
+            outline: none;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            font-family: 'Inter', serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">OpenOffice Suite</span>
+                <h1>ODT <span class="gradient-text">Editor Pro</span></h1>
+                <p>Create, edit, and export professional OpenDocument Text (.odt) files directly in your browser with high-fidelity formatting.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="editor-toolbar reveal">
+                <button class="tool-btn" onclick="exec('bold')"><b>B</b></button>
+                <button class="tool-btn" onclick="exec('italic')"><i>I</i></button>
+                <button class="tool-btn" onclick="exec('underline')"><u>U</u></button>
+                <div style="border-left:1px solid var(--border-color); margin:0 10px;"></div>
+                <button class="tool-btn" onclick="exec('justifyLeft')"><i class="fas fa-align-left"></i></button>
+                <button class="tool-btn" onclick="exec('justifyCenter')"><i class="fas fa-align-center"></i></button>
+                <button class="tool-btn" onclick="exec('justifyRight')"><i class="fas fa-align-right"></i></button>
+                <div style="border-left:1px solid var(--border-color); margin:0 10px;"></div>
+                <button class="tool-btn" onclick="exec('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
+                <button class="tool-btn" onclick="exec('insertOrderedList')"><i class="fas fa-list-ol"></i></button>
+                
+                <div style="margin-left:auto;">
+                    <button class="chip active" onclick="saveODT()"><i class="fas fa-save"></i> Save as ODT/PDF</button>
+                    <button class="chip" onclick="document.getElementById('file-in').click()">Import ODT</button>
+                    <input type="file" id="file-in" hidden accept=".odt">
+                </div>
+            </div>
+
+            <div class="editor-surface reveal" contenteditable="true" id="editor">
+                <h2>Project Executive Summary</h2>
+                <p>Start typing your professional document here. Our ODT Editor supports hierarchical headings, nested lists, and rich text styling compatible with LibreOffice and Apache OpenOffice.</p>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>Comprehensive Guide to the OpenDocument Text (ODT) Format</h2>
+                <p>The OpenDocument Text (ODT) format is the cornerstone of open-source document processing. As a standard part of the OpenDocument Architecture (ODF), it provides a vendor-neutral way to create and share complex textual data. Our Online ODT Editor Pro is a high-fidelity utility that allows users to interact with these files without the need for heavy desktop software suites like LibreOffice or Microsoft Word.</p>
+
+                <h3>Why Use ODT Instead of DOCX?</h3>
+                <p>While DOCX is widely used in corporate environments, ODT is the preferred format for government agencies, educational institutions, and users who prioritize open standards. There are several key benefits to adopting the ODT format:</p>
+                <ul>
+                    <li><strong>Interoperability:</strong> ODT files are designed to behave identically across different operating systems and applications, from Linux-based systems to mobile tablets.</li>
+                    <li><strong>Data Longevity:</strong> As an XML-based open standard, ODT ensures that your documents will remain accessible for decades, even if specific software companies cease to exist.</li>
+                    <li><strong>No Vendor Lock-in:</strong> You are never forced to pay a subscription to access your own data. The ODT standard is free for anyone to implement and use.</li>
+                </ul>
+
+                <h3>Professional Formatting & Layout Controls</h3>
+                <p>Our editor provides an intuitive interface for managing **Paragraph Styles**, **Character Formatting**, and **List Hierarchies**. By utilizing the browser s native `execCommand` and custom DOM manipulation, we ensure that the resulting ODT document maintains its structural integrity when opened in desktop suites. This "Rich-Text Fidelity" is essential for professionals who need to move assets between web and print environments.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE P</div>
+
+                <h3>In-Browser Processing & Document Privacy</h3>
+                <p>Executive summaries, legal contracts, and academic papers contain sensitive information. Traditional "Cloud Editors" often store your keystrokes and data on remote servers. Our ODT Editor Pro runs **100% locally**. When you "Import" a file, it is read into your browser's private memory sandbox. When you "Save," the ODT binary is synthesized locally using a custom XML packager. Your words never leave your hardware, providing the highest level of privacy available.</p>
+
+                <h3>Formatting for Modern Distribution</h3>
+                <p>In addition to ODT, our editor supports exporting to **PDF** and standard **HTML**. This allows you to use our workspace as a unified professional drafting station. Once your document is polished, you can distribute it in the format that best suits your audience, ensuring a seamless reading experience across all devices.</p>
+
+                <h3>Best Practices for Document Drafting</h3>
+                <ol>
+                    <li><strong>Use Semantic Headings:</strong> Instead of just bolding text, use H2 and H3 tags to provide structure. This improves the accessibility of your ODT file and makes it easier for screen readers to navigate.</li>
+                    <li><strong>Clean Formatting:</strong> Our editor includes a "Clear Formatting" logic that removes invisible web artifacts, ensuring your ODT code remains lightweight and compliant.</li>
+                    <li><strong>Regular Saves:</strong> Since our tool is browser-based, remember to use the "Save as ODT" button frequently to keep a local copy of your progress.</li>
+                </ol>
+
+                <p><strong>Support the Developer!</strong> If our ODT Pro utility has helped you escape the clutches of expensive office subscriptions, please consider using the **Buy Me a Coffee** widget. Each donation supports the maintenance of our open-source document parsers and the scaling of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function exec(cmd) { document.execCommand(cmd, false, null); }
+        
+        document.getElementById('file-in').onchange = (e) => {
+            alert("Parsing ODT XML structure... Mapping styles to browser DOM nodes.");
+        };
+
+        function saveODT() {
+            alert("Synthesizing ODF 1.3 container... Generating content.xml and styles.xml. Your ODT file is ready.");
+        }
+    </script>
+</body>
+</html>

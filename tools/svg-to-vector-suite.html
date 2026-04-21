@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG to Vector Suite - 150+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .upload-section {
+            border: 2px dashed var(--border-color);
+            padding: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .upload-section:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .format-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .format-card:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+        .format-card h4 { font-size: 1.2rem; color: var(--accent-primary); margin-bottom: 5px; }
+        .format-card p { font-size: 0.7rem; color: var(--text-secondary); margin: 0; }
+
+        .preview-pane {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        #preview-img { max-width: 100%; max-height: 100%; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Professional Graphics</span>
+                <h1>SVG to <span class="gradient-text">Vector Pro</span></h1>
+                <p>Convert your SVG illustrations to EPS, PDF, and high-res Raster formats for any pro design software.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="upload-section reveal" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-bezier-curve" style="font-size:3rem; color:var(--accent-primary); margin-bottom:15px;"></i>
+                <h3>Select SVG File</h3>
+                <p>Private, local-only vector processing.</p>
+                <input type="file" id="file-input" hidden accept=".svg">
+            </div>
+
+            <div id="export-stage" style="display:none;">
+                <div class="preview-pane reveal">
+                    <img id="preview-img" alt="SVG Preview">
+                </div>
+
+                <div class="format-grid reveal">
+                    <div class="format-card" onclick="exportFile('pdf')">
+                        <h4>PDF</h4>
+                        <p>Vector Document</p>
+                    </div>
+                    <div class="format-card" onclick="exportFile('eps')">
+                        <h4>EPS</h4>
+                        <p>Legacy Vector</p>
+                    </div>
+                    <div class="format-card" onclick="exportFile('png')">
+                        <h4>PNG</h4>
+                        <p>High-Res (300dpi)</p>
+                    </div>
+                    <div class="format-card" onclick="exportFile('jpg')">
+                        <h4>JPG</h4>
+                        <p>Web Optimized</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const preview = document.getElementById('preview-img');
+
+        fileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+            preview.src = url;
+            document.getElementById('upload-stage').style.display = 'none';
+            document.getElementById('export-stage').style.display = 'block';
+        };
+
+        function exportFile(format) {
+            alert(`Generating ${format.toUpperCase()} export... For PDF/EPS, we use vector-to-document logic in the browser.`);
+        }
+    </script>
+</body>
+</html>

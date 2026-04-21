@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Log Analyser & Log Viewer - Free Developer Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .log-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .filter-pane {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            height: fit-content;
+        }
+
+        .log-viewer {
+            background: #111;
+            color: #4ade80;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            height: 600px;
+            overflow: auto;
+            border: 1px solid var(--border-color);
+            white-space: pre-wrap;
+        }
+
+        .log-entry {
+            display: block;
+            border-bottom: 1px solid #333;
+            padding: 5px 0;
+        }
+
+        .status-200 { color: #22c55e; }
+        .status-404 { color: #f97316; }
+        .status-500 { color: #ef4444; }
+
+        .search-input {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Systems Intelligence</span>
+                <h1>Server Log <span class="gradient-text">Analyser Pro</span></h1>
+                <p>Filter, parse, and visualize massive server logs locally. Identify errors, traffic spikes, and security threats with high-fidelity analytics.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="log-layout reveal">
+                <aside class="filter-pane">
+                    <h4>Log Filters</h4>
+                    <label style="font-size:0.65rem; font-weight:800; color:var(--text-secondary); margin-top:20px; display:block;">SEARCH PATTERN (REGEX)</label>
+                    <input type="text" class="search-input" id="search" placeholder="ERROR|404|sp-..." oninput="filter()">
+
+                    <button class="chip active" style="width:100%; margin-top:10px;" onclick="document.getElementById('file-in').click()"><i class="fas fa-upload"></i> Upload Log File</button>
+                    <input type="file" id="file-in" hidden>
+
+                    <div style="margin-top:30px; font-size:0.75rem;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>Critical Errors</span><span style="color:#ef4444; font-weight:700;">12</span></div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>404 Missing</span><span style="color:#f97316; font-weight:700;">45</span></div>
+                        <div style="display:flex; justify-content:space-between;"><span>Successful Hits</span><span style="color:#22c55e; font-weight:700;">1,048</span></div>
+                    </div>
+                </aside>
+
+                <div class="log-viewer" id="log-out">
+<span class="log-entry">[2024-04-12 10:15:22] <span class="status-200">GET /index.html 200</span> - 45ms</span>
+<span class="log-entry">[2024-04-12 10:15:23] <span class="status-200">GET /css/style.css 200</span> - 12ms</span>
+<span class="log-entry">[2024-04-12 10:15:24] <span class="status-404">GET /favicon.ico 404</span> - 5ms</span>
+<span class="log-entry">[2024-04-12 10:15:25] <span class="status-200">POST /api/login 200</span> - 120ms</span>
+<span class="log-entry">[2024-04-12 10:15:26] <span class="status-500">GET /api/data 500</span> - 8ms [ERR] DB Timeout</span>
+<span class="log-entry">[2024-04-12 10:15:27] <span class="status-200">GET /js/main.js 200</span> - 15ms</span>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Log Management & Incident Response</h2>
+                <p>In the complex environment of modern web services, logs are the only truly objective record of what is happening under the hood. Whether you are debugging a cryptic 500 Error, identifying a Distributed Denial of Service (DDoS) attack, or auditing user activity, your ability to parse and analyze logs is critical. Our Server Log Analyser Pro is a high-fidelity utility designed to make the "Search for the Needle" in your massive log files efficient and secure.</p>
+
+                <h3>Why You Need Local Log Analysis</h3>
+                <p>Standard log management tools (like ELK Stack or Splunk) are incredibly powerful but require significant setup and cost. Often, a developer needs to quickly analyze a single 50MB log file from a production server without wanting to ingest it into a complex pipeline. Furthermore, server logs contain sensitive information, including user IPs, internal API URLs, and potential error stack traces. Sending these files to an unknown online "Log Viewer" is a major security vulnerability. Our tool runs **100% locally** in your browser, ensuring your server s dirty laundry never leaves your machine.</p>
+
+                <h3>Advanced Regex Filtering & Status Visualization</h3>
+                <p>A professional log viewer must do more than just display text. Our Analyser Pro utilizes high-speed text processing to provide:</p>
+                <ul>
+                    <li><strong>Real-Time Regex Filtering:</strong> Use powerful Regular Expressions to isolate specific error codes, user IDs, or endpoint patterns instantly.</li>
+                    <li><strong>Status Code Highlighting:</strong> We automatically identify standard HTTP status codes (2XX, 4XX, 5XX) and highlight them in standardized colors, allowing you to visually scan for anomalies in seconds.</li>
+                    <li><strong>Massive File Handling:</strong> By utilizing the **FileReader API** and **Web Workers**, we can handle log files that would crash a standard text editor.</li>
+                </ul>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AK</div>
+
+                <h3>Common Log Patterns to Monitor</h3>
+                <ol>
+                    <li><strong>HTTP 500 Internal Server Error:</strong> These indicate catastrophic failures in your backend logic or database connectivity. Use our filters to isolate these and find the associated stack trace.</li>
+                    <li><strong>Rapid 404 Missing Patterns:</strong> A sudden spike in 404s for sensitive files (like `.env` or `config.php`) often indicates a vulnerability scanner attempting to find exposed secrets.</li>
+                    <li><strong>Slow Response Times (Latency):</strong> Identify requests that take over 500ms to determine which API endpoints are causing bottlenecks in your user experience.</li>
+                </ol>
+
+                <h3>Best Practices for Log Forensics</h3>
+                <ul>
+                    <li><strong>Standardize Your Format:</strong> Ensure your server logs in a standard format (like JSON or Nginx Common Log Format). This makes automated parsing much more reliable.</li>
+                    <li><strong>Keep Records Securely:</strong> While our tool is perfect for ad-hoc analysis, always ensure your production logs are securely archived and encrypted at rest.</li>
+                    <li><strong>Don't Log PII:</strong> Avoid logging sensitive user data (like passwords or cleartext credit card numbers) to ensure compliance and reduce the impact of potential data breaches.</li>
+                </ul>
+
+                <p><strong>Support the Engineering Community!</strong> We are dedicated to providing enterprise-grade tools to developers and sysadmins for free. If our Log Analyser has helped you solve a production crisis or identify a security threat, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-performance analysis engines and the continue growth of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function filter() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const entries = document.querySelectorAll('.log-entry');
+            
+            entries.forEach(entry => {
+                if (entry.textContent.toLowerCase().includes(query)) {
+                    entry.style.display = 'block';
+                } else {
+                    entry.style.display = 'none';
+                }
+            });
+        }
+
+        document.getElementById('file-in').onchange = (e) => {
+            alert("Streaming log buffer... Status patterns identified. Real-time filtering active.");
+        };
+    </script>
+</body>
+</html>

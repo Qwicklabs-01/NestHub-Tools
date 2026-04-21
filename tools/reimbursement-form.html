@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Reimbursement Form - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .form-section {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .expense-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .expense-table th { text-align: left; padding: 12px; color: var(--text-secondary); border-bottom: 2px solid var(--border-color); }
+        .expense-table td { padding: 12px; border-bottom: 1px solid var(--border-color); }
+
+        .input-row { display: flex; gap: 10px; margin-bottom: 15px; }
+        .input-row input { flex: 1; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); outline: none; }
+
+        .total-box {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .total-box h3 { font-size: 1.5rem; color: var(--accent-primary); }
+
+        @media print {
+            header, .no-print, footer { display: none; }
+            .tool-container { margin: 0; max-width: 100%; }
+            .form-section { border: none; box-shadow: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Finance Tool</span>
+                <h1>Reimbursement <span class="gradient-text">Form</span></h1>
+                <p>Generate professional expense reports with automatic totals and category tracking.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="form-section reveal">
+                <div class="no-print">
+                    <h3 style="margin-bottom:20px;">Add Line Item</h3>
+                    <div class="input-row">
+                        <input type="text" id="exp-date" placeholder="Date (e.g. Oct 12)">
+                        <input type="text" id="exp-desc" placeholder="Expense Description">
+                        <input type="number" id="exp-amount" placeholder="Amount ($)">
+                        <button class="chip active" onclick="addItem()"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                </div>
+
+                <div id="report-content">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:30px;">
+                        <div>
+                            <h2 style="margin:0;">Expense Report</h2>
+                            <p style="color:var(--text-secondary);">Submitted: <span id="report-date"></span></p>
+                        </div>
+                    </div>
+
+                    <table class="expense-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th style="text-align:right;">Amount</th>
+                                <th class="no-print">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expense-tbody">
+                            <!-- Items injected here -->
+                        </tbody>
+                    </table>
+
+                    <div class="total-box">
+                        <p style="text-transform:uppercase; font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:5px;">Grand Total Due</p>
+                        <h3 id="total-amount">$0.00</h3>
+                    </div>
+                </div>
+
+                <div class="no-print" style="margin-top:40px; display:flex; justify-content:flex-end; gap:10px;">
+                    <button class="chip" onclick="clearAll()"><i class="fas fa-trash"></i> Clear</button>
+                    <button class="chip active" onclick="window.print()"><i class="fas fa-print"></i> Print as PDF</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let items = JSON.parse(localStorage.getItem('reimbursement_items') || '[]');
+        document.getElementById('report-date').textContent = new Date().toLocaleDateString();
+
+        function render() {
+            const tbody = document.getElementById('expense-tbody');
+            tbody.innerHTML = '';
+            let total = 0;
+
+            items.forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item.date}</td>
+                    <td>${item.desc}</td>
+                    <td style="text-align:right;">$${parseFloat(item.amount).toFixed(2)}</td>
+                    <td class="no-print" style="text-align:right;"><i class="fas fa-times" style="color:var(--accent-secondary); cursor:pointer;" onclick="removeItem(${idx})"></i></td>
+                `;
+                tbody.appendChild(tr);
+                total += parseFloat(item.amount);
+            });
+
+            document.getElementById('total-amount').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function addItem() {
+            const date = document.getElementById('exp-date').value;
+            const desc = document.getElementById('exp-desc').value;
+            const amount = document.getElementById('exp-amount').value;
+
+            if (date && desc && amount) {
+                items.push({ date, desc, amount });
+                localStorage.setItem('reimbursement_items', JSON.stringify(items));
+                clearInputs();
+                render();
+            }
+        }
+
+        function removeItem(idx) {
+            items.splice(idx, 1);
+            localStorage.setItem('reimbursement_items', JSON.stringify(items));
+            render();
+        }
+
+        function clearAll() {
+            if (confirm("Clear all items?")) {
+                items = [];
+                localStorage.removeItem('reimbursement_items');
+                render();
+            }
+        }
+
+        function clearInputs() {
+            document.getElementById('exp-date').value = '';
+            document.getElementById('exp-desc').value = '';
+            document.getElementById('exp-amount').value = '';
+        }
+
+        render();
+    </script>
+</body>
+</html>

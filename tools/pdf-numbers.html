@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>PDF Page Numberer - Add Page Numbers to PDF Online Free | NestHub</title>
+    <meta name="description" content="Add page numbers to your PDF documents for free online. Customize position, font size, and text with our professional PDF numbering tool. Fast, secure, and client-side processing.">
+    <meta name="keywords" content="add page numbers to pdf, pdf numbering tool, free pdf editor, put page numbers on pdf online, pdf footer adder, professional pdf tools">
+    <link rel="canonical" href="https://multitool.example.com/tools/pdf-numbers.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- PDF-Lib library -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    
+    <style>
+        .pdf-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 40px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .upload-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 60px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .upload-zone:hover { border-color: var(--accent-primary); background: rgba(52, 152, 219, 0.05); }
+
+        .preview-pane {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+        }
+        
+        .sidebar-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .control-group {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .control-group h4 { font-size: 0.9rem; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+
+        .input-item { margin-bottom: 15px; }
+        .input-item label { display: block; font-size: 0.8rem; margin-bottom: 5px; font-weight: 700; }
+        .input-item input, .input-item select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .btn-number {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>PDF Page Numberer</h1>
+            <p>Professionalize your documents. Add perfectly aligned page numbers to your final PDF reports instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="pdf-container">
+                <div class="main-layout">
+                    <div class="workspace">
+                        <div class="upload-zone" id="drop-zone" onclick="document.getElementById('pdf-input').click()">
+                            <input type="file" id="pdf-input" accept=".pdf" style="display:none;">
+                            <i class="fas fa-file-pdf fa-3x" style="opacity:0.2; margin-bottom:15px; display:block;"></i>
+                            <h3>Select PDF Document</h3>
+                            <p>Upload a file to start numbering</p>
+                        </div>
+
+                        <div class="preview-pane" id="pdf-info">
+                            <i class="fas fa-file-signature fa-2x" style="color:var(--accent-primary); margin-bottom:10px; display:block;"></i>
+                            <div id="file-name" style="font-weight:700;">document.pdf</div>
+                            <div id="page-count" style="font-size:0.85rem; color:var(--text-secondary);">0 Pages Detected</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-controls">
+                        <div class="control-group">
+                            <h4>Numbering Settings</h4>
+                            <div class="input-item">
+                                <label>Position</label>
+                                <select id="pos">
+                                    <option value="bottom-right">Bottom-Right</option>
+                                    <option value="bottom-center">Bottom-Center</option>
+                                    <option value="bottom-left">Bottom-Left</option>
+                                    <option value="top-right">Top-Right</option>
+                                    <option value="top-center">Top-Center</option>
+                                    <option value="top-left">Top-Left</option>
+                                </select>
+                            </div>
+                            <div class="input-item">
+                                <label>Text Prefix (Optional)</label>
+                                <input type="text" id="prefix" placeholder="e.g. Page ">
+                            </div>
+                            <div class="input-item">
+                                <label>Font Size</label>
+                                <input type="number" id="font-size" value="12" min="6" max="30">
+                            </div>
+                        </div>
+
+                        <button id="btn-process" class="btn-number"><i class="fas fa-plus-circle"></i> Add Numbers & Download</button>
+
+                        <div class="ad-slot" style="height:250px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; border:1px solid #eee; font-size:0.7rem; color:#999;">
+                            SIDEBAR AD (300x250)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a PDF Page Numberer?</h2>
+            <p>A PDF Page Numberer is a specialized document utility used to insert sequential numeric values into the header or footer area of a Portable Document Format (PDF) file. While most word processors like Microsoft Word or Google Docs can add page numbers during the creation phase, many professionals often find themselves with a "Finished PDF" that was merged from multiple sources or exported without pagination. A dedicated numbering tool allows you to add these vital structural markers after the document has already been generated.</p>
+            
+            <p>The NestHub PDF Page Numberer is a professional-grade, high-performance solution that operates entirely within your web browser. Using the advanced **pdf-lib engine**, our tool can read your document, calculate its total page count, and inject styled text into the precise coordinates you specify. Because it is a "Client-Side" application, your sensitive reports, legal contracts, and academic papers are **never sent to our servers**, fulfilling the highest requirements for corporate and personal privacy.</p>
+
+            <h2>Why is Pagination Crucial for Professional Documents?</h2>
+            <p>Proper page numbering is more than just a convenience; it is a standard requirement in legal, academic, and business environments for several reasons:</p>
+            
+            <ul>
+                <li><strong>Reference and Navigation:</strong> For long documents (over 10 pages), page numbers allow readers to quickly find specific sections mentioned in a Table of Contents.</li>
+                <li><strong>Document Integrity:</strong> Page numbering (especially the "Page X of Y" format) ensures that the reader knows if a physical or digital copy is missing pages.</li>
+                <li><strong>Standard Compliance:</strong> Most legal courts and academic journals require specific pagination styles (e.g., bottom-center) for all submissions.</li>
+                <li><strong>Professional Branding:</strong> A numbered document looks "finished" and organized, reflecting positively on the individual or company that produced it.</li>
+            </ul>
+
+            <h2>How to Add Page Numbers to Your PDF</h2>
+            <p>The process is designed for technical precision and user ease. First, upload your PDF file. Our tool will immediately analyze the structure and display the **detected page count**. Second, configure your **Numbering Settings**. You can choose from six standard positions around the perimeter of the page. You can also specify a **Text Prefix**, such as "Copyright 2026 - Page ", to add branding to your footer.</p>
+            
+            <p>Third, adjust the **Font Size** to match the aesthetics of your document. Once you are satisfied with the settings, click "Add Numbers & Download." Our engine will iterate through every page of your PDF, applying the numbers at the exact mathematical coordinates required for a perfect alignment. The resulting file is a fully compliant PDF that maintains all your original text, images, and digital signatures.</p>
+
+            <h2>Privacy and Document Security</h2>
+            <p>NestHub prioritizes the sovereignty of your data. Unlike many "Free PDF" sites that upload your files to the cloud—where they could be indexed or stored—NestHub performs the entire numbering operation in your browser's RAM. We use the **pdf-lib** open-source library to ensure that the document logic never traverses a network cable. It is the most secure, professional way to manage your digital paper trail in the modern web era. Empower your documents today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does this tool work on password-protected PDFs?</strong><br>
+                A: To number a PDF, the tool must be able to read it. You must remove the password protection first using our "PDF Unlocker" (Batch 3) before you can add page numbers.</p>
+                
+                <p><strong>Q: Can I change the font style?</strong><br>
+                A: Our current tool uses the standard "Helvetica" font built into the PDF specification. Cross-platform custom font support is planned for our Batch 15 "Advanced PDF Architect."</p>
+                
+                <p><strong>Q: Is there a page limit?</strong><br>
+                A: There is no hard limit on the number of pages. However, documents larger than 500 pages may take a few seconds to process depending on your computer's RAM.</p>
+                
+                <p><strong>Q: Does it work with landscape pages?</strong><br>
+                A: Yes. Our engine detects the orientation of each individual page and adjusts the coordinates to ensure the numbers stay in the footer or header regardless of rotation.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/pdf-numbers.js"></script>
+</body>
+</html>

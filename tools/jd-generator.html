@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Description Generator - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+        }
+
+        .roles-sidebar {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: fit-content;
+        }
+
+        .role-item {
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+        }
+
+        .role-item:hover, .role-item.active {
+            background: hsla(var(--h), 80%, 60%, 0.05);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .editor-container {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .jd-preview {
+            background: white;
+            color: #2D3748;
+            padding: 60px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            text-shadow: none;
+            min-height: 800px;
+            outline: none;
+        }
+
+        .dark-mode .jd-preview {
+            background: #F7FAFC; /* Keep JD light for "paper" feel? No, let's keep it theme-aware or separate */
+        }
+
+        .jd-header h2 { font-size: 2rem; margin-bottom: 5px; color: #1A202C; }
+        .jd-header p { color: #718096; margin-bottom: 30px; }
+
+        .jd-section { margin-bottom: 30px; }
+        .jd-section h4 { text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; color: var(--accent-primary); margin-bottom: 15px; }
+
+        @media (max-width: 900px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Recruitment Tool</span>
+                <h1>JD <span class="gradient-text">Generator</span></h1>
+                <p>Select a role and customize professional job descriptions in seconds.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="roles-sidebar reveal">
+                <h3 style="margin-bottom:15px; font-size:1.1rem;">Select Role</h3>
+                <div class="role-item active" data-role="web-dev">Web Developer</div>
+                <div class="role-item" data-role="ui-ux">UI/UX Designer</div>
+                <div class="role-item" data-role="product-mgr">Product Manager</div>
+                <div class="role-item" data-role="sales-exec">Sales Executive</div>
+                <div class="role-item" data-role="social-media">Social Media Manager</div>
+                <div class="role-item" data-role="hr-mgr">HR Manager</div>
+                <div class="role-item" data-role="accountant">Senior Accountant</div>
+                <div class="role-item" data-role="customer-succ">Customer Success</div>
+                
+                <div style="margin-top:20px; border-top:1px solid var(--border-color); padding-top:20px;">
+                    <button class="chip active" style="width:100%;" onclick="copyJD()"><i class="fas fa-copy"></i> Copy JD</button>
+                    <button class="chip" style="width:100%; margin-top:10px;" onclick="window.print()"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+                </div>
+            </div>
+
+            <div class="editor-container reveal">
+                <div id="jd-output" class="jd-preview" contenteditable="true">
+                    <!-- Template injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const templates = {
+            'web-dev': {
+                title: 'Senior Web Developer',
+                teaser: 'We are looking for a passionate developer to build the future of our digital platform.',
+                responsibilities: '• Design and implement scalable web applications\n• Collaborate with cross-functional teams\n• Write clean, maintainable, and efficient code\n• Stay up-to-date with emerging technologies',
+                requirements: '• 5+ years of experience with React/Node.js\n• Strong understanding of CSS architecture\n• Experience with cloud infrastructure (AWS/GCP)\n• Excellent problem-solving skills'
+            },
+            'ui-ux': {
+                title: 'Lead UI/UX Designer',
+                teaser: 'Join our creative team to shape the visual identity and user experience of our products.',
+                responsibilities: '• Conduct user research and usability testing\n• Create wireframes, prototypes, and high-fidelity designs\n• Maintain and evolve the company design system\n• Advocate for user-centric design across the organization',
+                requirements: '• Proficiency in Figma and Adobe Creative Suite\n• Strong portfolio showcasing modern UX methodologies\n• Ability to communicate complex design decisions\n• Experience with responsive web and mobile design'
+            },
+            'product-mgr': {
+                title: 'Technical Product Manager',
+                teaser: 'Strategic thinker needed to define product roadmaps and lead delivery cycles.',
+                responsibilities: '• Define vision and strategy for product lines\n• Prioritize product backlog and feature sets\n• Manage stakeholder expectations and communication\n• Analyze market trends and competitor landscape',
+                requirements: '• Proven track record of launching successful products\n• Strong data analysis and analytical skills\n• Technical background preferred\n• Exceptional leadership and communication'
+            }
+        };
+
+        const output = document.getElementById('jd-output');
+        const roleItems = document.querySelectorAll('.role-item');
+
+        function renderJD(roleId) {
+            const data = templates[roleId] || templates['web-dev'];
+            output.innerHTML = `
+                <div class="jd-header">
+                    <h2>${data.title}</h2>
+                    <p>Location: Remote / Hybrid • Full-Time</p>
+                </div>
+                
+                <div class="jd-section">
+                    <h4>About the Role</h4>
+                    <p>${data.teaser}</p>
+                </div>
+
+                <div class="jd-section">
+                    <h4>Key Responsibilities</h4>
+                    <p style="white-space: pre-line;">${data.responsibilities}</p>
+                </div>
+
+                <div class="jd-section">
+                    <h4>What We're Looking For</h4>
+                    <p style="white-space: pre-line;">${data.requirements}</p>
+                </div>
+
+                <div class="jd-section">
+                    <h4>Why Join Us?</h4>
+                    <p>• Competitive salary and equity packages\n• Global remote-first culture\n• Annual learning and development budget\n• Premium health and wellness benefits</p>
+                </div>
+            `;
+        }
+
+        roleItems.forEach(item => {
+            item.onclick = () => {
+                roleItems.forEach(r => r.classList.remove('active'));
+                item.classList.add('active');
+                renderJD(item.dataset.role);
+            };
+        });
+
+        function copyJD() {
+            const text = output.innerText;
+            navigator.clipboard.writeText(text);
+            alert("Job Description copied to clipboard!");
+        }
+
+        // Initial render
+        renderJD('web-dev');
+    </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Storage Viewer & Cookie Auditor - Free Developer Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .storage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .storage-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .table-wrap {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        th { text-align: left; padding: 12px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; }
+        td { padding: 10px; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); word-break: break-all; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">State Intelligence</span>
+                <h1>Browser Storage <span class="gradient-text">Viewer</span></h1>
+                <p>Audit and visualize LocalStorage, SessionStorage, and Cookies for the current origin. Identify storage bloat and stale key-value pairs instantly.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="storage-grid reveal">
+                <div class="storage-card">
+                    <span class="stat-value" id="ls-size">0.0 KB</span>
+                    <span class="stat-label">LocalStorage Impact</span>
+                    <button class="chip active" style="margin-top:20px; width:100%;" onclick="load('local')">View Local Keys</button>
+                    <button class="chip" style="margin-top:10px; width:100%; color:#ef4444;" onclick="clearStorage('local')">Clear Local</button>
+                </div>
+
+                <div class="storage-card">
+                    <span class="stat-value" id="ss-size">0.0 KB</span>
+                    <span class="stat-label">SessionStorage Impact</span>
+                    <button class="chip active" style="margin-top:20px; width:100%;" onclick="load('session')">View Session Keys</button>
+                    <button class="chip" style="margin-top:10px; width:100%; color:#ef4444;" onclick="clearStorage('session')">Clear Session</button>
+                </div>
+            </div>
+
+            <div id="table-stage" class="reveal" style="display:none;">
+                <h3 id="table-title">LocalStorage Keys</h3>
+                <div class="table-wrap">
+                    <table id="data-table">
+                        <thead><tr><th>Key</th><th>Value Snippet</th><th>Actions</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Web State Management & Browser Storage</h2>
+                <p>Modern web applications have evolved from simple document viewers into complex software suites that require persistent data storage on the client side. Whether it s saving your preference for "Dark Mode," keeping you logged in across browser sessions, or caching data for offline use, your browser utilizes several distinct storage mechanisms. Our Browser Storage Viewer is a high-fidelity utility designed to help developers and privacy-conscious users audit this hidden data layer.</p>
+
+                <h3>Understanding the Triple-Threat of Web Storage</h3>
+                <p>Browsers provide three primary ways for a website to "remember" information about you:</p>
+                <ul>
+                    <li><strong>LocalStorage:</strong> This storage is persistent. Data saved here remains on your device even after you close the tab or restart your browser. It is typically used for long-term settings and caching.</li>
+                    <li><strong>SessionStorage:</strong> This is a temporary container. Data is only saved for the duration of the current page session. Closing the tab wipes this data out entirely, making it ideal for sensitive, single-use state.</li>
+                    <li><strong>Cookies:</strong> The oldest and most strictly regulated mechanism. Cookies can be set to "expire" and are automatically sent to the server with every HTTP request, making them essential for session management and tracking.</li>
+                </ul>
+
+                <h3>Why Auditing Storage is Essential for Performance</h3>
+                <p>While web storage is powerful, it is also a common source of **"State Bloat."** Applications that over-rely on LocalStorage can slow down the browser s startup time and lead to memory-related performance issues. Furthermore, stale data (like old user IDs or outdated configuration objects) can lead to logic bugs and unexpected application behavior. Our viewer provides a real-time "Size Impact" calculation, allowing you to see exactly how much burden a website is placing on your local hardware.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE BI</div>
+
+                <h3>Infinite Privacy with Client-Side Introspection</h3>
+                <p>Your browser storage often contains highly sensitive information, including JWT (JSON Web Tokens), user preferences, and tracking IDs. Using a third-party extension to "Clean Your Cookies" often just replaces one tracker with another. Our Browser Storage Viewer runs **100% locally**. We utilize the browser s own native Global Objects to perform the audit. We do not store, transmit, or even see your storage contents—we simply provide you with the mirror to see it yourself.</p>
+
+                <h3>Best Practices for Developers & Users</h3>
+                <ol>
+                    <li><strong>Use Session over Local:</strong> If data doesn't NEED to persist between browser restarts, use SessionStorage. It improves privacy and reduces the risk of long-term state corruption.</li>
+                    <li><strong>Be Mindful of 5MB Limits:</strong> Most browsers cap LocalStorage at roughly 5MB per origin. Exceeding this will cause your application to throw errors. Use our viewer to monitor your consumption during development.</li>
+                    <li><strong>Audit Your Plugins:</strong> Third-party libraries (like analytics or ad-trackers) often store massive amounts of data in your LocalStorage without your knowledge. Use our auditor to find and prune these hidden keys.</li>
+                </ol>
+
+                <p><strong>Support the Open Web Ecosystem!</strong> We are dedicated to providing the world s most transparent development tools for free. If our Browser Storage Viewer has helped you debug your app or protected your digital privacy, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our state-auditing tools and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function updateStats() {
+            const ls = JSON.stringify(localStorage).length;
+            const ss = JSON.stringify(sessionStorage).length;
+            document.getElementById('ls-size').textContent = (ls/1024).toFixed(1) + " KB";
+            document.getElementById('ss-size').textContent = (ss/1024).toFixed(1) + " KB";
+        }
+
+        function load(type) {
+            const table = document.getElementById('data-table').querySelector('tbody');
+            const stage = document.getElementById('table-stage');
+            const title = document.getElementById('table-title');
+            const store = type === 'local' ? localStorage : sessionStorage;
+            
+            table.innerHTML = '';
+            title.textContent = (type === 'local' ? 'LocalStorage' : 'SessionStorage') + " Keys";
+            stage.style.display = 'block';
+
+            for(let i=0; i<store.length; i++) {
+                const key = store.key(i);
+                const val = store.getItem(key);
+                const row = `<tr><td>${key}</td><td>${val.slice(0, 50)}${val.length > 50 ? '...' : ''}</td><td><button class="chip" onclick="removeItem('${type}', '${key}')">Drop</button></td></tr>`;
+                table.innerHTML += row;
+            }
+            if(store.length === 0) table.innerHTML = '<tr><td colspan="3" style="text-align:center;">No data found for this origin.</td></tr>';
+        }
+
+        function removeItem(type, key) {
+            const store = type === 'local' ? localStorage : sessionStorage;
+            store.removeItem(key);
+            load(type);
+            updateStats();
+        }
+
+        function clearStorage(type) {
+            const store = type === 'local' ? localStorage : sessionStorage;
+            store.clear();
+            load(type);
+            updateStats();
+            alert("Storage container purged. State reset to null.");
+        }
+
+        updateStats();
+    </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>PDF Converter - Free Online PDF Creator | NestHub</title>
+    <meta name="description" content="Convert images and text documents to PDF for free online. Browser-based, high-fidelity PDF creation with multiple file support. No registration needed.">
+    <meta name="keywords" content="pdf converter, convert image to pdf, text to pdf, free online pdf creator, create pdf browser">
+    <link rel="canonical" href="https://multitool.example.com/tools/pdf-converter.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .converter-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 50px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+        }
+        .upload-area:hover {
+            border-color: var(--accent-primary);
+            background-color: rgba(108, 99, 255, 0.05);
+        }
+        .upload-area i { font-size: 3rem; color: var(--accent-primary); opacity: 0.5; margin-bottom: 20px; }
+        
+        .file-list {
+            margin-bottom: 25px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        .file-item span { font-size: 0.9rem; font-weight: 500; }
+        .remove-file { color: var(--accent-secondary); cursor: pointer; }
+        
+        .convert-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .convert-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+        .convert-btn:disabled { background-color: var(--text-secondary); cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>PDF Converter</h1>
+            <p>Combine images and text documents into a single, professional PDF file. Private and fast.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="converter-card">
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/*, .txt" multiple style="display:none;">
+                    <i class="fas fa-file-export"></i>
+                    <h3>Select JPG, PNG, or TXT Files</h3>
+                    <p>All files will be merged into a single PDF document.</p>
+                </div>
+
+                <div id="file-list-container" style="display:none;">
+                    <div class="file-list" id="file-list"></div>
+                    <button id="convert-btn" class="convert-btn">Convert and Download PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online PDF Converter?</h2>
+            <p>The PDF Converter at NestHub is a versatile, browser-based utility that allows you to transform various file types—primarily images and plain text—into high-quality PDF documents. In professional settings, PDFs are the gold standard for sharing documents because they preserve formatting, fonts, and layout across all devices. Our tool makes it easy to create these documents without the need for expensive software suites.</p>
+            
+            <p>Like all NestHub utilities, the PDF Converter operates on a <strong>privacy-first, client-side model</strong>. When you select files to convert, they are processed entirely within your computer's memory using the **jsPDF** library. This means your sensitive business receipts, academic notes, or personal photos are never transmitted to our servers, ensuring absolute data security.</p>
+
+            <h2>Key Features of Our PDF Converter</h2>
+            <p>Our tool is built for both efficiency and high-fidelity output. We've optimized the conversion engine to ensure that your images remain crisp and your text remains searchable within the final PDF.</p>
+            
+            <ul>
+                <li><strong>Multiple File Merging:</strong> Select multiple JPG, PNG, or TXT files and combine them into a single, multi-page PDF document.</li>
+                <li><strong>Automatic Scaling:</strong> Images are automatically scaled to fit standard A4 or Letter page sizes while maintaining their aspect ratio.</li>
+                <li><strong>Text-to-PDF:</strong> Convert raw text files into formatted PDF documents with standard margins and professional typography.</li>
+                <li><strong>Universal Compatibility:</strong> Documents created with our tool are compatible with all PDF readers, including Adobe Acrobat, Chrome, and mobile viewers.</li>
+                <li><strong>No Registration Required:</strong> Start converting immediately. No accounts, no subscriptions, no limits.</li>
+            </ul>
+
+            <h2>How to Convert Images and Text to PDF</h2>
+            <p>Creating a PDF is a three-step process. First, use the upload area to select the files you want to include. You can select multiple files at once, and they will be added to a list for your review. If you add a file by mistake, you can easily remove it from the list before processing.</p>
+            
+            <p>Second, once your file list is ready, click the "Convert and Download PDF" button. The tool will iterate through your files—creating a new page for each image and formatting your text documents—to build the final PDF structure. Third, within seconds, your browser will prompt you to save the newly created PDF file to your computer. It's that simple!</p>
+
+            <h2>Why Convert to PDF?</h2>
+            <p>Converting files to PDF is about more than just formatting. It increases **portability** (PDFs can be read on anything), **security** (PDFs are harder to accidentally edit), and **professionalism**. Whether you're submitting a portfolio of project images or sending a clean copy of your notes, the PDF format ensures that your recipient sees exactly what you intended them to see. NestHub provides the premium capabilities to do this for free.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is there a limit to how many pages my PDF can have?</strong><br>
+                A: There is no artificial limit. Your device's memory (RAM) is the only constraint. For most standard documents (under 100 pages), the tool will perform exceptionally well.</p>
+                
+                <p><strong>Q: Are my images compressed during conversion?</strong><br>
+                A: We apply light, high-quality compression to balance file size and visual fidelity. Your images will look crisp while keeping the final PDF easy to share via email.</p>
+                
+                <p><strong>Q: Can I reorder the files/pages?</strong><br>
+                A: In the current version, pages are generated in the order they appear in the file list. To change the order, you can clear the list and add the files in your preferred sequence.</p>
+                
+                <p><strong>Q: What if I have a .docx or .xlsx file?</strong><br>
+                A: For Microsoft Office files, use our dedicated "Doc Converter" or "Spreadsheet Tool" to export directly to PDF format.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- jsPDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/pdf-converter.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>CPM Calculator - Online Cost Per Mille Advertising Tool | NestHub</title>
+    <meta name="description" content="Calculate Cost Per Mille (CPM), total campaign cost, or impressions instantly. Professional advertising tool for digital marketers, media buyers, and publishers.">
+    <meta name="keywords" content="cpm calculator online, cost per mille tool, ad cost calculator, campaign impressions solver, marketing math tool, digital ads budgeter, free cpm tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/cpm-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .calc-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 600px) { .calc-grid { grid-template-columns: 1fr; } }
+        
+        .input-box {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .input-box label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; }
+        .input-field i { color: var(--text-secondary); font-size: 0.9rem; width: 20px; }
+        .input-field input {
+            flex: 1; background: transparent; border: none; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); outline: none;
+        }
+
+        .result-item {
+            background: var(--accent-primary);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            grid-column: span 2;
+        }
+        @media (max-width: 600px) { .result-item { grid-column: span 1; } }
+        .result-val { font-size: 2.5rem; font-weight: 800; display: block; margin-bottom: 5px; }
+        .result-lbl { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional CPM Calculator</h1>
+            <p>Optimize your advertising budget. Calculate the Cost Per Mille (CPM) for your campaigns or solve for total cost and impressions with surgical accuracy.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="calc-container">
+                <div class="calc-grid">
+                    <div class="input-box">
+                        <label>Total Campaign Cost</label>
+                        <div class="input-field">
+                            <i class="fas fa-dollar-sign"></i>
+                            <input type="number" id="cost" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <label>Total Impressions</label>
+                        <div class="input-field">
+                            <i class="fas fa-eye"></i>
+                            <input type="number" id="impressions" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="result-item" id="cpm-box">
+                        <span class="result-val" id="cpm-value">0.00</span>
+                        <span class="result-lbl">Calculated CPM</span>
+                    </div>
+                </div>
+                
+                <div style="text-align:center;">
+                    <button class="btn-wiz" id="btn-clear" style="padding:10px 25px; background:none; border:1px solid var(--border-color); color:var(--text-secondary); border-radius:6px; cursor:pointer; font-weight:700;">Clear All</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is CPM in Advertising?</h2>
+            <p>CPM stands for "Cost Per Mille," where "Mille" is the Latin word for one thousand. In the world of digital marketing and traditional media buying, CPM is the standard metric used to measure the cost of reaching 1,000 people or generating 1,000 "Impressions" (views) of an advertisement. Unlike Cost Per Click (CPC), which focuses on user action, CPM is a "Reach" metric. It is primarily used for brand awareness campaigns, video advertising (like YouTube or OTT), and display banner campaigns where the goal is visibility and mental availability rather than immediate direct response.</p>
+            
+            <p>The NestHub CPM Calculator is a professional-grade financial utility designed for media planners and account managers. It allows you to quickly solve the "Ad Equation" by inputting any two variables to find the third. Whether you are budgeting for a massive programmatic buy or reviewing a localized niche sponsorship, our tool provides the mathematical clarity needed to ensure your ad spend is efficient. Because our tool runs **entirely in your local browser**, your proprietary budget figures and campaign volumes remain 100% private and secure.</p>
+
+            <h2>The Formula for Media Buying Success</h2>
+            <p>To master your advertising budget, you must understand the interplay between cost, volume, and rate. The standard CPM formula is:</p>
+            
+            <ul>
+                <li><strong>CPM = (Total Cost / Total Impressions) * 1,000</strong></li>
+                <li><strong>Total Cost = (Impressions / 1,000) * CPM</strong></li>
+                <li><strong>Total Impressions = (Total Cost / CPM) * 1,000</strong></li>
+            </ul>
+            
+            <p>By using our calculator, you can toggle between "Solving for CPM" to compare different platforms (e.g., is LinkedIn's $50 CPM better than Facebook's $15 CPM for your specific target audience?) or "Solving for Impressions" to see how many people you can actually reach with a fixed budget. This level of granularity is what separates professional advertisers from amateur spenders.</p>
+
+            <h2>How to Use the CPM Intelligence Tool</h2>
+            <p>Benchmarking your campaign is a seamless process. First, enter your **Total Campaign Cost**. This should be your "Gross Spend," including any platform fees. Second, enter your target or actual **Total Impressions**. If you are in the planning stage, use the estimates provided by ad platforms like Google Ads or Meta Business Suite. Third, observe the **Calculated CPM**. Our engine instantly runs the division and multiplication, presenting the results with two-decimal precision.</p>
+            
+            <p>Fourth, use the tool for "Scenario Planning." If you know a high-end publisher charges a flat $25 CPM, enter that value and your budget to instantly see your guaranteed reach. Finally, use the **Clear All** button to perform a fresh comparison. Because NestHub stores no data and tracks no sessions, your internal marketing budgets and media plans are secure from cloud-based monitoring. Build more profitable campaigns today with NestHub.</p>
+
+            <h2>Professional Excellence in Marketing Math</h2>
+            <p>NestHub provides this utility as part of its "Marketing Data & Analytics" suite to help the global community of entrepreneurs and digital specialists scale their businesses. We believe that professional-grade financial tools should be fast, visual, and altamente secure. It is a premium, free utility that transforms the complexity of media metrics into actionable insights. Optimize your reach today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is a lower CPM always better?</strong><br>
+                A: Not necessarily. A low CPM often indicates lower-quality inventory or a broader, less relevant audience. A high CPM on a niche, highly-targeted site often yields a better ROI than a cheap "Bot-Heavy" display network.</p>
+                
+                <p><strong>Q: What is a "Good" CPM?</strong><br>
+                A: This varies wildly by industry. B2B LinkedIn ads can have CPMs over $60, while Facebook video ads might be as low as $5. Always benchmark within your specific industry and objective.</p>
+                
+                <p><strong>Q: What happens if I have 0 impressions?</strong><br>
+                A: Mathematically, calculating CPM with zero impressions is impossible (division by zero). Our tool will display "0.00" or an error to prevent illogical results.</p>
+                
+                <p><strong>Q: Does this work for influencer marketing?</strong><br>
+                A: Yes. If an influencer charges $500 for a post that gets 20,000 views, you can use this tool to calculate their CPM ($25) and compare it against other digital channels.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/cpm-calc.js"></script>
+</body>
+</html>

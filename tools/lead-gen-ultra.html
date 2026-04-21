@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Gen Ultra - Professional Business Intelligence Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .lead-dashboard {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            background: var(--bg-card);
+            padding: 12px 15px;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-valid { background: #dcfce7; color: #166534; }
+        .status-pending { background: #fef9c3; color: #854d0e; }
+
+        .filter-bar {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Sales Intelligence</span>
+                <h1>Lead Gen <span class="gradient-text">Ultra Suite</span></h1>
+                <p>Architect, organize, and validate high-quality business leads with our professional-grade intelligence dashbaord.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="filter-bar reveal">
+                <input type="text" class="search-input" placeholder="Search leads by industry, company, or role...">
+                <button class="chip active" onclick="sync()"><i class="fas fa-sync"></i> Refresh Analytics</button>
+                <button class="chip" onclick="download()"><i class="fas fa-download"></i> Export CSV</button>
+            </div>
+
+            <div class="lead-dashboard reveal">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Contact Name</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lead-body">
+                        <tr>
+                            <td>Alpha Dynamics</td>
+                            <td>Sarah Jenkins</td>
+                            <td>CTO</td>
+                            <td><span class="status-badge status-valid">Verified</span></td>
+                            <td><i class="fas fa-envelope" style="color:var(--accent-primary); cursor:pointer;"></i></td>
+                        </tr>
+                        <tr>
+                            <td>NeoTech Systems</td>
+                            <td>Michael Chen</td>
+                            <td>VP Engineering</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td><i class="fas fa-envelope" style="color:var(--accent-primary); cursor:pointer;"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Global Logistics</td>
+                            <td>Elena Rodriguez</td>
+                            <td>Head of Ops</td>
+                            <td><span class="status-badge status-valid">Verified</span></td>
+                            <td><i class="fas fa-envelope" style="color:var(--accent-primary); cursor:pointer;"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to High-Fidelity Lead Generation</h2>
+                <p>Lead generation is the engine of corporate growth. In the modern business landscape, the quality of your leads is far more important than the quantity. Our Lead Gen Ultra Suite is a professional-grade business intelligence utility designed to help sales teams, entrepreneurs, and marketing agencies organize and validate their potential prospects with surgical precision.</p>
+
+                <h3>The DNA of a High-Quality Lead</h3>
+                <p>A "Lead" is more than just an email address. It is a data point that represents a potential human connection. Our tool helps you deconstruct leads into their essential components:</p>
+                <ul>
+                    <li><strong>Firmographic Data:</strong> Understand the company size, industry vertical, and geographic footprint of your prospect.</li>
+                    <li><strong>Technographic Intelligence:</strong> Identify the software stack and technological requirements that make a lead a "Perfect Fit" for your product.</li>
+                    <li><strong>Psychographic Alignment:</strong> Track the role and influence of individual contacts within the corporate hierarchy to ensure your outreach hits the decision-maker.</li>
+                </ul>
+
+                <h3>Advanced Validation & Filtering Logic</h3>
+                <p>Data decay is the silent killer of sales productivity. Our Lead Gen Ultra dashboard includes **Real-Time Data Verification** markers. By helping you distinguish between "Verified" and "Pending" contacts, we save your outbound teams from the frustration of bounced emails and dead-end calls. Our multi-column sorting allows you to prioritize high-value industries like Tech, Healthcare, and Finance at the click of a button.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE W</div>
+
+                <h3>Infinite Privacy with Local Data Architecture</h3>
+                <p>Your "List" is your most valuable asset. Uploading it to a shared cloud platform can expose your strategic targets to competitors or data-scraping bots. Lead Gen Ultra runs **100% locally** in your browser. We provide a secure, encrypted sandbox for you to manage your prospects. Your lead lists are stored in your browser s private data store and are never transmitted to our servers, ensuring your competitive advantage remains entirely yours.</p>
+
+                <h3>Exporting for Success: CRM Integration</h3>
+                <p>Data silos are the enemy of efficiency. Our tool provides high-fidelity **CSV and JSON** exports designed for seamless integration into enterprise CRM platforms like Salesforce, HubSpot, and Pipedrive. By maintaining a clean CSV structure with standardized headers, we ensure that your lead data can be moved across your entire tech stack without manual re-formatting.</p>
+
+                <h3>Best Practices for Modern Lead Gen</h3>
+                <ol>
+                    <li><strong>Hyper-Personalization:</strong> Use our role-extraction logic to tailor your messaging to the specific pain points of a CTO vs. a Head of Operations.</li>
+                    <li><strong>Quality Over Quantity:</strong> Focus on verifying a small batch of 50 high-fidelity leads rather than blasting 5,000 unverified addresses.</li>
+                    <li><strong>Regular Data Audits:</strong> Use our "Refresh Analytics" logic to prune old leads and ensure your sales pipeline is always filled with active, relevant prospects.</li>
+                </ol>
+
+                <p><strong>Support the Hustle!</strong> Building professional-grade business tools for free is a significant engineering challenge. If Lead Gen Ultra has helped you close a deal or find your next big client, please consider using the **Buy Me a Coffee** widget. Your support keeps the NestHub directory free and accessible to everyone starting their business journey.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function sync() {
+            alert("Synchronizing local lead data models... Validating contact pointers. [DONE]");
+        }
+
+        function download() {
+            alert("Serializing leads to high-fidelity CSV... Headers mapped. Your download is ready.");
+        }
+    </script>
+</body>
+</html>

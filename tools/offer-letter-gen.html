@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offer Letter Generator - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 40px;
+        }
+
+        .input-panel {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .preview-panel {
+            background: #fff;
+            padding: 80px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            color: #1A202C;
+            font-family: 'Inter', sans-serif;
+            text-shadow: none;
+            min-height: 1000px;
+            line-height: 1.6;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+
+        .letter-header {
+            margin-bottom: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .company-logo-placeholder {
+            width: 150px;
+            height: 40px;
+            background: #EDF2F7;
+            border-radius: 4px;
+        }
+
+        .letter-content { font-size: 1rem; }
+        .letter-content p { margin-bottom: 20px; }
+
+        @media (max-width: 900px) {
+            .tool-container { grid-template-columns: 1fr; }
+            .preview-panel { padding: 40px 20px; }
+        }
+
+        @media print {
+            header, .input-panel, footer { display: none; }
+            .tool-container { display: block; margin: 0; }
+            .preview-panel { border: none; box-shadow: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Recruitment Tool</span>
+                <h1>Offer Letter <span class="gradient-text">Generator</span></h1>
+                <p>Generate professional job offer letters in minutes. Private and local.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <aside class="input-panel reveal">
+                <div class="form-group">
+                    <label>Candidate Name</label>
+                    <input type="text" id="cand-name" placeholder="John Doe" value="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" id="job-title" placeholder="Senior Designer" value="Senior Designer">
+                </div>
+                <div class="form-group">
+                    <label>Annual Salary ($)</label>
+                    <input type="text" id="salary" placeholder="120,000" value="120,000">
+                </div>
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" id="start-date">
+                </div>
+                <div class="form-group">
+                    <label>Manager Name</label>
+                    <input type="text" id="mgr-name" placeholder="Department Head" value="Jane Smith">
+                </div>
+
+                <div style="margin-top:20px;">
+                    <button class="chip active" style="width:100%;" onclick="window.print()"><i class="fas fa-print"></i> Print / Save PDF</button>
+                    <button class="chip" style="width:100%; margin-top:10px;" onclick="copyText()"><i class="fas fa-copy"></i> Copy Text</button>
+                </div>
+            </aside>
+
+            <div class="preview-panel reveal" id="letter-preview">
+                <div class="letter-header">
+                    <div class="company-logo-placeholder"></div>
+                    <div style="text-align:right; color:#718096; font-size:0.85rem;">
+                        Date: <span id="current-date"></span><br>
+                        Confidential
+                    </div>
+                </div>
+
+                <div class="letter-content">
+                    <p>Dear <strong id="out-name">John Doe</strong>,</p>
+                    <p>We are delighted to offer you the position of <strong id="out-title">Senior Designer</strong> at NestHub Corp. We were very impressed with your background and achievements, and we believe you will be a valuable addition to our team.</p>
+                    
+                    <p><strong>Compensation:</strong> Your annual base salary will be <strong id="out-salary">$120,000</strong>, payable in accordance with the company's standard payroll schedule.</p>
+                    
+                    <p><strong>Start Date:</strong> Your anticipated start date will be <span id="out-start">TBD</span>. You will report to <strong id="out-mgr">Jane Smith</strong>.</p>
+                    
+                    <p><strong>Benefits:</strong> You will be eligible for our comprehensive benefits package, including health insurance, 401(k) matching, and our flexible "Work from Anywhere" policy. Full details will be provided in your employee handbook.</p>
+                    
+                    <p>This offer is contingent upon the successful completion of a standard background check and reference verification.</p>
+                    
+                    <p>We look forward to having you join us. Please sign and return this letter by the end of the week to indicate your acceptance.</p>
+                    
+                    <p style="margin-top:80px;">Sincerely,</p>
+                    <p><strong>NestHub Recruitment Team</strong></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const inputs = ['cand-name', 'job-title', 'salary', 'start-date', 'mgr-name'];
+        const outputs = {
+            'cand-name': 'out-name',
+            'job-title': 'out-title',
+            'salary': 'out-salary',
+            'start-date': 'out-start',
+            'mgr-name': 'out-mgr'
+        };
+
+        const dateEl = document.getElementById('current-date');
+        dateEl.textContent = new Date().toLocaleDateString();
+
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', (e) => {
+                const outId = outputs[id];
+                let val = e.target.value;
+                if (id === 'salary' && val && !val.includes('$')) val = '$' + val;
+                document.getElementById(outId).textContent = val || '...';
+            });
+        });
+
+        function copyText() {
+            const range = document.createRange();
+            range.selectNode(document.getElementById('letter-preview'));
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            document.execCommand('copy');
+            alert("Letter copied to clipboard!");
+        }
+
+        // Set default date to +2 weeks
+        const d = new Date();
+        d.setDate(d.getDate() + 14);
+        document.getElementById('start-date').valueAsDate = d;
+        document.getElementById('out-start').textContent = d.toLocaleDateString();
+    </script>
+</body>
+</html>

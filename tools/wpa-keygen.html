@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WPA Key Generator - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .key-display {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 30px 0;
+            border: 1px solid var(--border-color);
+            word-break: break-all;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .option-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-card:hover, .option-card.active {
+            border-color: var(--accent-primary);
+            background: hsla(var(--h), 80%, 60%, 0.05);
+        }
+
+        .option-card h4 { font-size: 0.9rem; margin-bottom: 5px; color: var(--text-primary); }
+        .option-card p { font-size: 0.75rem; color: var(--text-secondary); margin: 0; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Network Security</span>
+                <h1>WPA <span class="gradient-text">Keygen</span></h1>
+                <p>Generate high-entropy 160-bit and 256-bit keys for WPA2 and WPA3 wireless security.</p>
+            </div>
+        </section>
+
+        <div class="tool-container reveal">
+            <div class="options-grid">
+                <div class="option-card active" onclick="setMode('wpa2', this)">
+                    <h4>WPA2 Personal</h4>
+                    <p>64-character Hexadecimal (256-bit)</p>
+                </div>
+                <div class="option-card" onclick="setMode('wpa2-ascii', this)">
+                    <h4>WPA2 ASCII</h4>
+                    <p>63-character Alphanumeric</p>
+                </div>
+                <div class="option-card" onclick="setMode('wpa3', this)">
+                    <h4>WPA3 Recommended</h4>
+                    <p>128-bit High Entropy Key</p>
+                </div>
+                <div class="option-card" onclick="setMode('custom', this)">
+                    <h4>Custom Key</h4>
+                    <p>Short 32-character Hex key</p>
+                </div>
+            </div>
+
+            <div class="key-display" id="key-output">...</div>
+
+            <div style="display:flex; justify-content:center; gap:15px;">
+                <button class="chip active" onclick="generate()"><i class="fas fa-magic"></i> Generate Key</button>
+                <button class="chip" onclick="copy()"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let mode = 'wpa2';
+
+        function setMode(m, el) {
+            mode = m;
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            generate();
+        }
+
+        function generate() {
+            const output = document.getElementById('key-output');
+            let length = 64;
+            let charset = "0123456789ABCDEF";
+
+            if (mode === 'wpa2-ascii') {
+                length = 63;
+                charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=";
+            } else if (mode === 'wpa3') {
+                length = 48;
+                charset = "0123456789ABCDEF";
+            } else if (mode === 'custom') {
+                length = 32;
+            }
+
+            const array = new Uint32Array(length);
+            crypto.getRandomValues(array);
+            
+            let key = "";
+            for (let i = 0; i < length; i++) {
+                key += charset[array[i] % charset.length];
+            }
+            output.textContent = key;
+        }
+
+        function copy() {
+            const val = document.getElementById('key-output').textContent;
+            if (val !== '...') {
+                navigator.clipboard.writeText(val);
+                alert("Key copied!");
+            }
+        }
+
+        generate();
+    </script>
+</body>
+</html>

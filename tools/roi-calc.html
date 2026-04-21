@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>ROI Calculator - Calculate Return on Investment Online | NestHub</title>
+    <meta name="description" content="Calculate your Return on Investment (ROI) with our free professional calculator. Estimates annualized ROI, total profit, and investment multiples for business and assets.">
+    <meta name="keywords" content="roi calculator, return on investment tool, profit calculator, annualized roi, business investment tool, financial calculator free">
+    <link rel="canonical" href="https://multitool.example.com/tools/roi-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .calc-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 40px;
+        }
+        @media (max-width: 800px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-secondary); }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrapper span {
+            position: absolute;
+            left: 15px;
+            color: var(--text-secondary);
+            font-weight: 700;
+        }
+        .input-wrapper input, .input-wrapper select {
+            width: 100%;
+            padding: 12px 15px 12px 35px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .results-pane {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .roi-value { font-size: 3rem; font-weight: 800; color: var(--accent-primary); line-height: 1; }
+        .roi-label { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-top: 10px; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        .stat-line {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+        .stat-line span:last-child { font-weight: 700; color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>ROI Calculator</h1>
+            <p>Calculate the true profitability of your ventures. Analyze returns, profit margins, and annualized growth in seconds.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="calc-container">
+                <div class="main-layout">
+                    <div class="inputs">
+                        <div class="input-group">
+                            <label>Amount Invested</label>
+                            <div class="input-wrapper">
+                                <span>$</span>
+                                <input type="number" id="invested" value="10000">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Amount Returned</label>
+                            <div class="input-wrapper">
+                                <span>$</span>
+                                <input type="number" id="returned" value="12500">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Investment Duration</label>
+                            <div style="display:flex; gap:10px;">
+                                <div class="input-wrapper" style="flex:1; padding-left:0;">
+                                    <input type="number" id="duration" value="1" style="padding-left:15px;">
+                                </div>
+                                <select id="duration-unit" style="flex:1; padding:12px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary);">
+                                    <option value="years">Years</option>
+                                    <option value="months">Months</option>
+                                    <option value="days">Days</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-pane">
+                        <div class="roi-value" id="res-roi">25.0%</div>
+                        <div class="roi-label">Total ROI</div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-line">
+                                <span>Net Profit/Loss</span>
+                                <span id="res-profit">$2,500</span>
+                            </div>
+                            <div class="stat-line">
+                                <span>Annualized ROI</span>
+                                <span id="res-annual">25.0%</span>
+                            </div>
+                            <div class="stat-line">
+                                <span>Investment Multiple</span>
+                                <span id="res-multiple">1.25x</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is Return on Investment (ROI)?</h2>
+            <p>Return on Investment (ROI) is a professional performance measure used to evaluate the efficiency of an investment or compare the efficiency of several different investments. It directly measures the amount of return on a particular investment, relative to the investment's cost. To calculate ROI, the benefit (or return) of an investment is divided by the cost of the investment. The result is expressed as a percentage or a ratio, providing a clear "Scorecard" for financial success.</p>
+            
+            <p>The NestHub ROI Calculator provides a high-performance environment for fiscal analysis. Whether you're tracking the success of a marketing campaign, a stock market trade, or a real estate flip, our tool delivers precision metrics—including **Annualized ROI**, which is vital for comparing investments of different durations. Because our tool operates **entirely in your browser**, your sensitive financial data remains private and secure.</p>
+
+            <h2>Understanding the ROI Metrics</h2>
+            <p>Our calculator provides several key figures to help you understand the full picture of your investment's performance:</p>
+            
+            <ul>
+                <li><strong>Net Profit/Loss:</strong> The raw dollar amount earned or lost. Formula: `Amount Returned - Amount Invested`.</li>
+                <li><strong>Total ROI (%):</strong> The percentage gain or loss relative to the initial cost. Formula: `(Profit / Invested) * 100`.</li>
+                <li><strong>Annualized ROI:</strong> This is arguably the most important metric. It expresses the rate of return as if the investment was held for exactly one year. This allows you to compare a 10% gain over 3 months against a 20% gain over 18 months fairly.</li>
+                <li><strong>Investment Multiple:</strong> Often referred to as "MOIC" (Multiple of Invested Capital), this shows how many "times" your original investment you received back (e.g., a 2.0x multiple means you doubled your money).</li>
+            </ul>
+
+            <h2>How to Use the ROI Calculator</h2>
+            <p>Analyzing your profit is a straightforward process. First, enter the **Amount Invested** (your total cost, including fees). Second, enter the **Amount Returned** (the total value you received back). Third, provide the **Investment Duration**. This is critical for the annualized calculation—an investment that makes $1,000 in a week is significantly "faster" than one that takes a year to achieve the same result.</p>
+            
+            <p>Once the data is entered, our tool instantly calculates the results. If your ROI is positive, the value will appear in a standard professional green, while losses are indicated in red. We recommend using the **Investment Multiple** to quickly communicate success to stakeholders, while using the **Annualized ROI** for your internal portfolio benchmarking. This tool represents a core component of digital financial sovereignty, providing the power of professional analysis without the need for expensive software subscriptions.</p>
+
+            <h2>Strategic Decision Making with ROI</h2>
+            <p>NestHub provides this utility to help entrepreneurs and investors move from "Gut Feeling" to "Data-Driven" decisions. By seeing your annualized returns, you can identify which sectors of your business or portfolio are actually working the hardest for you. It's a premium, free tool designed for those who value precision and privacy in their financial journey. Calculate your bottom-line success today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is a "Good" ROI?</strong><br>
+                A: This varies by industry. For the stock market, 7-10% is considered standard. For a high-risk marketing campaign or seed-stage investment, professionals often look for much higher multiples.</p>
+                
+                <p><strong>Q: Does this include taxes or inflation?</strong><br>
+                A: No. This tool calculates "Gross" ROI. To find your "Net" ROI, ensure you subtract expected taxes or fees from your "Amount Returned" before entering it.</p>
+                
+                <p><strong>Q: Why is annualized ROI different from total ROI?</strong><br>
+                A: Total ROI is your cumulative gain. Annualized ROI is the *average yearly rate*. If you held an investment for 2 years and made 20% total, your annualized return is approximately 9.5% (due to compounding).</p>
+                
+                <p><strong>Q: Can I enter a negative returned amount?</strong><br>
+                A: Yes. If your investment became a liability (e.g., you lost the principal and owe more), a zero or negative return will correctly show a loss exceeding 100%.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/roi-calc.js"></script>
+</body>
+</html>

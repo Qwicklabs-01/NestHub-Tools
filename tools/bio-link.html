@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Bio Link Generator - Free Online Link-in-Bio Landing Page Creator | NestHub</title>
+    <meta name="description" content="Create a professional Link-in-Bio landing page for free online. Generate a custom mobile-ready bio link for Instagram, TikTok, and Twitter with our easy-to-use editor.">
+    <meta name="keywords" content="bio link generator, linktree alternative free, online bio page creator, instagram link in bio, free marketing tool, custom landing page">
+    <link rel="canonical" href="https://multitool.example.com/tools/bio-link.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .bio-editor-grid {
+            display: grid;
+            grid-template-columns: 1fr 375px;
+            gap: 40px;
+        }
+        @media (max-width: 900px) { .bio-editor-grid { grid-template-columns: 1fr; } }
+        
+        .editor-pane {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+        .form-section { margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        .form-section h3 { margin-bottom: 15px; font-size: 1.1rem; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 5px; font-size: 0.85rem; font-weight: 600; }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .links-list { display: flex; flex-direction: column; gap: 10px; }
+        .link-row {
+            display: flex;
+            gap: 10px;
+            background: var(--bg-secondary);
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .btn-add-link {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg-secondary);
+            border: 1px dashed var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+        .btn-add-link:hover { border-color: var(--accent-primary); }
+
+        /* Preview (Simulated Phone) */
+        .preview-pane {
+            position: sticky;
+            top: 100px;
+            width: 375px;
+            height: 667px;
+            background: #fff;
+            border: 12px solid #333;
+            border-radius: 36px;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 900px) { .preview-pane { margin: 0 auto; } }
+
+        .bio-preview-inner {
+            padding: 40px 20px;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            color: #333;
+            min-height: 100%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .profile-img {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 auto 20px;
+            object-fit: cover;
+            border: 4px solid white;
+        }
+        .bio-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+        .bio-desc { font-size: 0.9rem; opacity: 0.8; margin-bottom: 25px; }
+        
+        .preview-links { display: flex; flex-direction: column; gap: 12px; }
+        .preview-link-btn {
+            background: white;
+            padding: 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .preview-link-btn:hover { transform: scale(1.02); }
+
+        .btn-export {
+            width: 100%;
+            padding: 15px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Bio Link Generator</h1>
+            <p>Create a custom mobile landing page for your social profiles. Lightweight, professional, and free.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="bio-editor-grid">
+                <div class="editor-pane">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user-circle"></i> Profile Info</h3>
+                        <div class="input-group">
+                            <label>Display Name</label>
+                            <input type="text" id="input-name" placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label>Short Bio</label>
+                            <textarea id="input-bio" rows="2" placeholder="Digital Creator & Coffee Lover"></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Profile Image URL</label>
+                            <input type="url" id="input-img" placeholder="https://example.com/photo.jpg">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-link"></i> Your Links</h3>
+                        <div class="links-list" id="links-container">
+                            <div class="link-row">
+                                <input type="text" placeholder="Link Title" class="link-title" value="My Website">
+                                <input type="url" placeholder="URL" class="link-url" value="https://example.com">
+                                <button class="btn-remove" style="background:transparent; border:none; color:var(--accent-secondary); cursor:pointer;"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        <button class="btn-add-link" id="btn-add-link"><i class="fas fa-plus"></i> Add New Link</button>
+                    </div>
+
+                    <button id="btn-export" class="btn-export">Export Standalone HTML</button>
+                </div>
+
+                <div class="preview-pane">
+                    <div class="bio-preview-inner" id="bio-output-area">
+                        <img src="https://via.placeholder.com/150" class="profile-img" id="prev-img">
+                        <div class="bio-name" id="prev-name">John Doe</div>
+                        <div class="bio-desc" id="prev-bio">Digital Creator & Coffee Lover</div>
+                        <div class="preview-links" id="prev-links">
+                            <a href="#" class="preview-link-btn">My Website</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Bio Link Generator?</h2>
+            <p>A Bio Link Generator is a marketing utility that creates a "Link-in-Bio" landing page, specifically designed to bridge the gap between social media platforms and your various digital properties. Major platforms like Instagram, TikTok, and Twitter traditionally only allow a single clickable link in a user's profile. A bio link page acts as a central hub where you can present multiple destinations—such as your latest blog post, online store, portfolio, or newsletter signup—to your audience in a clean, mobile-optimized list.</p>
+            
+            <p>The NestHub Bio Link Generator is a professional-grade architect for these pages. Unlike subscription-based services that charge monthly fees or inject their own branding into your landing page, our tool provides a **completely free, standalone HTML solution**. You can build your page, customize your links, and export a lightweight file that you can host anywhere, giving you 100% control over your data and branding.</p>
+
+            <h2>Key Features of Our Bio Link Tool</h2>
+            <p>We've combined modern UI aesthetics with technical flexibility to provide a tool that works for influencers, small businesses, and professional developers alike.</p>
+            
+            <ul>
+                <li><strong>Interactive Live Editor:</strong> See your changes in real-time on our simulated smartphone preview area. No "Save & Refresh" cycle required.</li>
+                <li><strong>Custom Link Management:</strong> Add, remove, and reorder an unlimited number of links to your profile.</li>
+                <li><strong>Dynamic Profile Branding:</strong> Easily update your display name, short bio, and profile picture to match your current campaign or brand aesthetic.</li>
+                <li><strong>Standalone HTML Export:</strong> Download a single, professional HTML file that contains everything—styling, content, and links. No external dependencies are required.</li>
+                <li><strong>Mobile-Responsive Design:</strong> Our generated templates are built with a "mobile-first" philosophy, ensuring they look stunning on every smartphone screen.</li>
+                <li><strong>Privacy centric:</strong> Since the tool runs in your browser, your personal links and data are never stored on our servers. You own your code.</li>
+            </ul>
+
+            <h2>How to Create Your Custom Bio Page</h2>
+            <p>Building your hub is an effortless four-step process. First, fill out the **Profile Info** section with your name and a catchy bio. For your profile image, you can provide a link to any public photo (like your Twitter avatar). Second, add your destinations in the **Your Links** section. Give each link a descriptive title (e.g., "Shop My Collection") and provide the destination URL.</p>
+            
+            <p>Third, watch our simulated preview on the right update as you type. Test your links and ensure your bio looks balanced. Finally, click "Export Standalone HTML." This will download a file named `index.html`. You can upload this file to your own website hosting or use a free static hosting service to go live. Once your page is hosted, simply place the new URL into your social media profiles.</p>
+
+            <h2>Why Exporting Standalone HTML is Better</h2>
+            <p>Standard bio-link services are "closed ecosystems." If their servers go down, your links stop working. If they raise their prices, you lose your branding unless you pay. By using NestHub to generate an **exported HTML file**, you gain digital independence. You are hosting a professional landing page where you control the uptime, the analytics, and the SEO. It is the most robust and professional way to manage your social media traffic.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Where can I host my exported bio link file?</strong><br>
+                A: You can use any traditional web host, or free services like GitHub Pages, Netlify, or Vercel. Simply upload the `index.html` file, and your link hub is live!</p>
+                
+                <p><strong>Q: Can I add social media icons?</strong><br>
+                A: This version is focused on primary call-to-action links. Social media icon integration is a planned feature for our Batch 15 marketing update.</p>
+                
+                <p><strong>Q: Does it support custom themes?</strong><br>
+                A: The current export uses a clean, modern "Glassmorphism" layout that matches most professional brands. Advanced theme selection is coming soon.</p>
+                
+                <p><strong>Q: Can I track clicks on my links?</strong><br>
+                A: Yes. Because you own the HTML file, you can easily paste your own Google Analytics or Meta Pixel code into the file before you upload it.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/bio-link.js"></script>
+</body>
+</html>

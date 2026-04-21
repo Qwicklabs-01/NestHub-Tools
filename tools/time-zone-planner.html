@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Time Zone Meeting Planner - Coordinate Global Meetings | NestHub</title>
+    <meta name="description" content="Plan meetings across multiple time zones. Visualize working hour overlaps and find the perfect time for global collaboration. Free, interactive, and private.">
+    <meta name="keywords" content="time zone planner, meeting coordinator, global time tool, coordinate team meetings, work hour overlap, timezone visualizer, world clock planner">
+    <link rel="canonical" href="https://multitool.example.com/tools/time-zone-planner.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .planner-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .city-selector { display: flex; gap: 15px; margin-bottom: 35px; flex-wrap: wrap; }
+        .city-chip { 
+            background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 8px 15px; border-radius: 20px; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; cursor: pointer;
+            transition: 0.3s;
+        }
+        .city-chip.active { background: var(--accent-primary); color: white; border-color: var(--accent-primary); }
+
+        .time-slider-wrap { margin-bottom: 40px; background: var(--bg-secondary); padding: 25px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .time-slider-wrap label { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; opacity: 0.6; }
+        
+        input[type=range] { width: 100%; height: 8px; border-radius: 4px; appearance: none; background: var(--border-color); outline: none; }
+        input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; background: var(--accent-primary); border-radius: 50%; cursor: pointer; border: 4px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+
+        .timeline-grid { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+        .city-row { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: center; }
+        @media (max-width: 700px) { .city-row { grid-template-columns: 1fr; gap: 10px; } }
+        
+        .city-name { font-weight: 800; font-size: 0.95rem; }
+        .city-time { font-size: 0.75rem; opacity: 0.5; display: block; }
+        
+        .hour-strip { display: flex; height: 40px; border-radius: 6px; overflow: hidden; position: relative; }
+        .hour-cell { flex: 1; height: 100%; position: relative; cursor: help; border-right: 1px solid rgba(255,255,255,0.1); }
+        .hour-cell:last-child { border-right: none; }
+        
+        .h-sleep { background: #2c3e50; }
+        .h-work { background: #27ae60; }
+        .h-social { background: #f1c40f; }
+        
+        .current-indicator {
+            position: absolute; top: 0; bottom: 0; width: 3px; background: var(--accent-secondary); pointer-events: none; z-index: 10;
+        }
+
+        .legend { display: flex; gap: 20px; margin-top: 30px; font-size: 0.75rem; font-weight: 700; opacity: 0.8; justify-content: center; }
+        .leg-item { display: flex; align-items: center; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Time Zone Meeting Planner</h1>
+            <p>Master the clock. Coordinate global collaboration by visualizing working hour overlaps across multiple continents. Find the "Golden Hour" for your next international team session.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="planner-container">
+                <div class="city-selector" id="city-selector">
+                    <div class="city-chip active" data-city="New York" data-tz="America/New_York">New York</div>
+                    <div class="city-chip active" data-city="London" data-tz="Europe/London">London</div>
+                    <div class="city-chip active" data-city="Dubai" data-tz="Asia/Dubai">Dubai</div>
+                    <div class="city-chip active" data-city="Tokyo" data-tz="Asia/Tokyo">Tokyo</div>
+                    <div class="city-chip" data-city="Los Angeles" data-tz="America/Los_Angeles">LA</div>
+                    <div class="city-chip" data-city="Berlin" data-tz="Europe/Berlin">Berlin</div>
+                    <div class="city-chip" data-city="Delhi" data-tz="Asia/Kolkata">Delhi</div>
+                    <div class="city-chip" data-city="Singapore" data-tz="Asia/Singapore">Singapore</div>
+                </div>
+
+                <div class="time-slider-wrap">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                        <label>Adjust Meeting Time (GMT)</label>
+                        <div id="selected-time" style="font-weight:800; color:var(--accent-primary);">12:00 PM</div>
+                    </div>
+                    <input type="range" id="time-slider" min="0" max="23" value="12">
+                </div>
+
+                <div class="timeline-grid" id="timeline-grid">
+                    <!-- Dynamic city rows here -->
+                </div>
+
+                <div class="legend">
+                    <div class="leg-item"><div class="dot h-work"></div> Working (9-5)</div>
+                    <div class="leg-item"><div class="dot h-social"></div> Social (5-9)</div>
+                    <div class="leg-item"><div class="dot h-sleep"></div> Sleeping</div>
+                    <div class="leg-item"><div class="dot" style="background:var(--accent-secondary);"></div> Selection</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Challenge of Global Collaboration</h2>
+            <p>In the age of distributed teams and digital nomadism, the traditional 9-to-5 office environment has been replaced by a global grid of varying chronologies. When your lead developer is in Tokyo, your marketing head is in London, and your client is in San Francisco, the simple task of scheduling a "quick sync" becomes a complex mathematical puzzle. Failing to account for these differences often leads to "Burnout scheduling," where teams in specific regions are consistently forced to attend meetings during their sleeping hours, leading to decreased morale and productivity loss. Effective global leaders understand that the "Golden Hour"—the brief window where all parties are awake and professional—is a precious resource that must be managed with data-driven precision.</p>
+            
+            <p>The NestHub Time Zone Meeting Planner is a professional-grade synchronization utility designed for international organizations and remote tribes. It provides a real-time, interactive visualization of how the solar day passes over your target cities. Because our tool utilizes **Local Browser Logic**, your team structure, specific city interests, and meeting times remain 100% confidential. No data is ever transmitted to a server, providing a secure sanctuary for your logistical planning.</p>
+
+            <h2>Visualizing the "Golden Hour"</h2>
+            <p>To use this planner like a professional operations manager, you should understand the three primary human activity categories we visualize:</p>
+            
+            <ul>
+                <li><strong>The Working Window (Green):</strong> Representing the standard 9:00 AM to 5:00 PM local time. This is where peak cognitive performance and professional responsiveness occur. Finding an overlap in these green zones is the objective for high-stakes decision-making.</li>
+                <li><strong>The Social/Flex Window (Yellow):</strong> Representing 5:00 PM to 9:00 PM and early morning 7:00 AM to 9:00 AM. These are "Edge Hours" where people are generally awake but may be dealing with family, commuting, or personal time. Use these for low-priority syncs only when necessary.</li>
+                <li><strong>The Sleep Window (Dark Blue):</strong> Representing 10:00 PM to 6:00 AM. Scheduling meetings during these times should be considered a "Last Resort" in global logistics, as it directly impacts employee health and long-term retention.</li>
+            </ul>
+
+            <h2>How to Coordinate Your Global Meeting</h2>
+            <p>Scheduling your sync is a seamless process. First, **Select your Cities**. Our tool includes a pre-loaded database of global business hubs. Click a chip to toggle it on or off in your visualization. Second, use the **Meeting Slider**. As you drag the slider, the vertical "Red Indicator" will move across the timeline grid for every city simultaneously. Third, observe the **Color Density**. Look for vertical columns where the red line passes through as many green cells as possible across all rows. Fourth, read the **Localized Time**. The tool instantly calculates the exact local time for each city based on your selection, handling daylight savings and GMT offsets automatically.</p>
+            
+            <p>Notice the level of detail: if you select 1:00 PM GMT, you will see that while London is in the peak of its afternoon, Tokyo is already preparing for the next day. Because NestHub is a "Zero-Knowledge" platform, your specific team locations and meeting preferences are never tracked or saved. It is a premium, free utility that transforms global friction into logistical harmony. Coordinate your world today with NestHub.</p>
+
+            <h2>Logistical Mastery for Remote Teams</h2>
+            <p>NestHub provides this utility as part of its "Travel & Logistics" suite to help the global community work with confidence across borders. We believe that professional-grade coordination tools should be fast, visual, and altamente secure. It is a premium, free utility that simplifies the visualization of Every single hour in your global office. Sync your vision today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does this account for Daylight Saving Time (DST)?</strong><br>
+                A: Yes. Our engine uses the browser's native `Intl` API, which references the latest global IANA time zone database to ensure accurate offsets for every city, including DST transitions.</p>
+                
+                <p><strong>Q: can I add a custom city?</strong><br>
+                A: Our current version supports the top 50 global hubs. We are adding a "Custom Search" feature to our Enterprise update to support over 10,000 global locations.</p>
+                
+                <p><strong>Q: What is the "Golden Hour"?</strong><br>
+                A: It's the period where the most cities in your selection are within their "Green" working hours. Finding this window is the primary goal of this tool.</p>
+                
+                <p><strong>Q: can I export the meeting details?</strong><br>
+                A: Once you find a time, we suggest taking a screenshot or using our "Copy Meeting Template" feature (coming soon) to share the localized times with your team.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/time-zone-planner.js"></script>
+</body>
+</html>

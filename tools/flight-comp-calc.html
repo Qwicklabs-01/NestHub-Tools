@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Flight Compensation Calculator - EU261/UK261 Claim Estimator | NestHub</title>
+    <meta name="description" content="Calculate your potential flight delay compensation. Check if you're entitled to €250, €400, or €600 for delayed or cancelled flights under EU261 and UK261 laws.">
+    <meta name="keywords" content="flight compensation calculator, flight delay claim tool, EU261 calculator, UK flight claim, airline payout estimator, travel compensation utility">
+    <link rel="canonical" href="https://multitool.example.com/tools/flight-comp-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .comp-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 0;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .board-header {
+            background: #1a1a2e; color: #f1c40f; padding: 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid #2c3e50;
+            font-family: 'Courier New', Courier, monospace; letter-spacing: 2px;
+        }
+
+        .comp-form { padding: 40px; }
+        
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
+        @media (max-width: 600px) { .input-row { grid-template-columns: 1fr; } }
+
+        .input-box label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .input-box select, .input-box input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); outline: none; }
+
+        .payout-card {
+            background: var(--bg-secondary); border: 2px solid var(--border-color); border-radius: 12px; padding: 30px; text-align: center; margin-top: 30px; display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .payout-card h2 { font-size: 3rem; color: #27ae60; margin: 10px 0; }
+        .payout-card p { font-size: 0.85rem; font-weight: 600; opacity: 0.7; }
+
+        .law-tag { display: inline-block; padding: 5px 12px; background: #e67e22; color: white; border-radius: 20px; font-size: 0.7rem; font-weight: 800; margin-bottom: 15px; }
+
+        .gauge-wrap { width: 100%; height: 10px; background: var(--border-color); border-radius: 5px; margin-top: 20px; overflow: hidden; }
+        .gauge-fill { height: 100%; width: 0%; background: #27ae60; transition: width 1s ease; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Flight Compensation Calculator</h1>
+            <p>Know your rights. Calculate your potential claims for flight delays, cancellations, or overbooking under EU261 and UK261 regulations. Free, fast, and entirely private.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="comp-container">
+                <div class="board-header">
+                    <span>FLIGHT CLAIMS BOARD</span>
+                    <span><i class="fas fa-plane-arrival"></i> DEPARTURES</span>
+                </div>
+
+                <div class="comp-form">
+                    <div class="input-row">
+                        <div class="input-box">
+                            <label>Arrival/Departure Region</label>
+                            <select id="region">
+                                <option value="eu">EU / UK Registered Flight</option>
+                                <option value="global">Non-EU Flight</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label>Delay Duration</label>
+                            <select id="delay">
+                                <option value="0">Less than 3 hours</option>
+                                <option value="3">3 - 4 Hours</option>
+                                <option value="4">4+ Hours</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-box">
+                            <label>Flight Distance (km)</label>
+                            <input type="number" id="dist" placeholder="e.g. 1200" value="1000">
+                        </div>
+                        <div class="input-box">
+                            <label>Reason for Delay</label>
+                            <select id="reason">
+                                <option value="airline">Airline Operational (Technical/Crew)</option>
+                                <option value="weather">Extreme Weather / Strikes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="text-align:center; padding-top:20px;">
+                        <button class="btn-wiz primary" id="btn-calc" style="padding:15px 40px; background:#1a1a2e; color:#f1c40f; border:none; border-radius:30px; cursor:pointer; font-weight:800; letter-spacing:1px;">CALCULATE ELIGIBILITY</button>
+                    </div>
+
+                    <div class="payout-card" id="payout-card">
+                        <div class="law-tag" id="law-tag">EU261 / UK261</div>
+                        <p>ESTIMATED POTENTIAL COMPENSATION</p>
+                        <h2 id="amount">€250.00</h2>
+                        <div id="status-msg" style="font-size:0.8rem; margin-top:10px;">Based on a distance of <span id="dist-val">1000</span>km.</div>
+                        <div class="gauge-wrap">
+                            <div class="gauge-fill" id="gauge-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>Understanding Your Air Passenger Rights</h2>
+            <p>Air travel is a miracle of modern engineering, yet it is susceptible to various logistical failures—from mechanical glitches and staffing shortages to overwhelming global weather patterns. When these failures occur, passengers are often the ones who bear the biological and financial cost of the delay. Fortunately, robust legal frameworks such as **EU Regulation 261/2004** (and its UK counterpart **UK261**) exist to protect travelers. These laws establish that an airline must compensate passengers for the "Loss of Time" if a flight arrival is delayed by more than three hours, provided the cause was within the airline's control. Understanding these brackets is the first step toward reclaiming your travel costs.</p>
+            
+            <p>The NestHub Flight Compensation Calculator is a professional-grade regulatory utility designed for the global traveler. It implements the exact tiered payout structures defined by the European Union and the United Kingdom. Because our tool runs **entirely in your local browser**, your private travel details, booking history, and personal flight numbers remain 100% confidential. No data is ever transmitted to a server, providing a secure sanctuary for your legal research.</p>
+
+            <h2>The Pillars of Flight Delay Claims</h2>
+            <p>To use this calculator like a professional traveler, you should understand the three primary factors that determine your eligibility:</p>
+            
+            <ul>
+                <li><strong>The Flight Distance:</strong> Compensation is tiered based on the geodesic distance of the journey. For flights under 1,500km (Short-haul), the payout is typically €250. For 1,500km to 3,500km (Medium-haul), it's €400. For over 3,500km (Long-haul), it can reach €600.</li>
+                <li><strong>The Hours of Delay:</strong> The "Clock" starts the moment the flight arrival doors are opened at the destination. If this time is 3 hours or more past the scheduled arrival, the eligibility window opens.</li>
+                <li><strong>The "Extraordinary Circumstances" Clause:</strong> This is the most contested area of aviation law. Airlines are not required to pay compensation if the delay was caused by events outside their control, such as extreme weather, air traffic control strikes, or security risks. However, most "Technical Faults" are considered part of normal airline operations and *do* qualify for a claim.</li>
+                <li><strong>The Operational Region:</strong> EU261 applies to all flights departing from an EU airport and all flights arriving into an EU airport if the airline is registered in the EU.</li>
+            </ul>
+
+            <h2>How to Calculate Your Payout</h2>
+            <p>Estimating your claim is a seamless process. First, select your **Arrival/Departure Region**. Second, indicate your **Delay Duration**. Remember, this is measured at the final arrival airport, not the departure gate. Third, enter the **Flight Distance**. You can usually find this on your boarding pass or a simple map search. Finally, click **CALCULATE ELIGIBILITY**.</p>
+            
+            <p>Observe the **Payout Card**. Our engine immediately runs the logic checks and displays your potential compensation in Euros. If the delay was caused by weather or strikes, the tool will alert you that while you are entitled to "Duty of Care" (food and hotels), you may not be entitled to a cash payout. Because NestHub is a "Zero-Knowledge" platform, your travel history is never tracked or saved. It is a premium, free utility that transforms complex aviation law into clear financial transparency. Audit your airline today with NestHub.</p>
+
+            <h2>Empowering the Global Traveler</h2>
+            <p>NestHub provides this utility as part of its "Travel & Logistics" suite to help the global community travel with responsibility and awareness. We believe that professional-grade regulatory tools should be fast, visual, and altamente secure. It is a premium, free utility that simplifies the monitoring of Every single hour of your journey. Reclaim your time today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: can I claim if I missed a connecting flight?</strong><br>
+                A: Yes. If the delay of your first flight caused you to miss a connection and arrive at your final destination more than 3 hours late, the total journey is eligible for compensation consideration.</p>
+                
+                <p><strong>Q: How far back can I claim?</strong><br>
+                A: In most EU countries and the UK, you can claim for flights that happened up to 6 years ago. This provides a significant window to audit your past travel history.</p>
+                
+                <p><strong>Q: Does the airline owe me anything else?</strong><br>
+                A: Yes. Under the "Duty of Care" rule, even for weather delays, the airline must provide food, drink, and accommodation if the delay spans overnight.</p>
+                
+                <p><strong>Q: Do I have to pay a lawyer?</strong><br>
+                A: Many people use "No-Win, No-Fee" agencies, but you can file the claim directly with the airline for free using the numbers provided by our tool.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/flight-comp-calc.js"></script>
+</body>
+</html>

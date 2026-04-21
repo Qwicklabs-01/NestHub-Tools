@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Professional Note Taker - Private Browser-Based Scratchpad | NestHub</title>
+    <meta name="description" content="Capture your ideas instantly with our free online Note Taker. Features auto-save, local storage persistence, and a distraction-free minimalist editor. 100% secure.">
+    <meta name="keywords" content="note taker online, private scratchpad, secure note app, browser based notes, minimalist writing tool, free digital notebook, local storage notes tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/note-taker.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .note-app-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            height: 700px;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        @media (max-width: 768px) { .note-app-container { grid-template-columns: 1fr; height: auto; } }
+
+        /* Sidebar */
+        .note-sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-new-note {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            width: 35px; height: 35px; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .note-list { flex: 1; overflow-y: auto; list-style: none; padding: 0; margin: 0; }
+        .note-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .note-item:hover { background: var(--bg-card); }
+        .note-item.active { background: #3498db15; border-left: 4px solid var(--accent-primary); }
+        .note-item h4 { font-size: 0.9rem; margin-bottom: 5px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .note-item p { font-size: 0.75rem; color: var(--text-secondary); margin: 0; }
+
+        /* Main Editor */
+        .note-editor {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+        }
+        .editor-header { padding: 15px 25px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+        #note-title-input { border: none; background: transparent; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); width: 80%; outline: none; }
+        .note-meta { font-size: 0.7rem; color: var(--text-secondary); }
+        
+        #note-body-input {
+            flex: 1;
+            padding: 40px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .empty-state {
+            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Minimalist Note Taker</h1>
+            <p>Capture ideas while they're fresh. A distraction-free environment for quick notes, project logs, and private thoughts.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="note-app-container">
+                <aside class="note-sidebar">
+                    <div class="sidebar-header">
+                        <span style="font-weight:800; font-size:0.8rem; letter-spacing:1px;">MY NOTES</span>
+                        <button class="btn-new-note" id="btn-new" title="New Note"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <ul class="note-list" id="note-list">
+                        <!-- Note items injected here -->
+                    </ul>
+                </aside>
+
+                <main class="note-editor" id="note-view" style="display:none;">
+                    <div class="editor-header">
+                        <input type="text" id="note-title-input" placeholder="Note Title...">
+                        <button id="btn-delete" style="background:none; border:none; color:#e74c3c; cursor:pointer;"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                    <textarea id="note-body-input" placeholder="Start typing your thoughts..."></textarea>
+                    <div style="padding:10px 25px; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+                        <span class="note-meta" id="save-status">Saved</span>
+                        <span class="note-meta" id="update-time">Last updated: 2 mins ago</span>
+                    </div>
+                </main>
+
+                <div class="empty-state" id="empty-state">
+                    <i class="fas fa-sticky-note fa-5x"></i>
+                    <p style="margin-top:20px;">Select a note or create a new one to begin.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Importance of a Fast Digital Scratchpad</h2>
+            <p>In the high-speed world of modern development and digital creation, "Flow State" is everything. The moment a creative spark or a complex programming logic occurs, you need a friction-free way to capture it. Traditional, bloated note-taking applications often require accounts, long loading times, or cloud syncing that interrupts your focus. A **Digital Scratchpad** provides a minimalist alternative: a fast, local space to dump information so you can get back to what matters most.</p>
+            
+            <p>The NestHub Note Taker is a professional-grade productivity utility designed for speed and sovereignty. Using an "Autosave-First" architecture, it ensures that not a single keystroke is lost. Because the application utilizes **browser localStorage**, your private ideas and sensitive project notes are stored exclusively on your device. They never hit a cloud server, making this the most secure environment for your "Internal Monologue" or proprietary logs.</p>
+
+            <h2>Core Principles of Frictionless Note-Taking</h2>
+            <p>Our tool is built upon the pillars of the "Second Brain" methodology, designed to reduce cognitive load:</p>
+            
+            <ul>
+                <li><strong>Instant Accessibility:</strong> No login. No wait. As soon as you land on the page, your notes are ready. This encourages the capture of "Micro-Ideas" that would otherwise be forgotten.</li>
+                <li><strong>Local Sovereignty:</strong> You own your data. Our tool acts as a visual interface for your browser's private storage. You can clear your notes whenever you choose, and they won't exist anywhere else in the digital universe.</li>
+                <li><strong>Distraction-Free Design:</strong> We've eliminated complex formatting toolbars (bold, italic, etc.) in favor of a pure canvas. This prevents "Procrastination by Formatting" and keeps you focused on the actual words.</li>
+                <li><strong>Auto-Save Security:</strong> Every change you make, from a single character to a full paragraph, is instantly committed to local storage. You can close the tab without fear of losing your progress.</li>
+            </ul>
+
+            <h2>How to Organize Your Digital Notebook</h2>
+            <p>Managing your thoughts is a seamless process. First, click the **Plus (+)** button in the sidebar to create a "New Note." Second, give your note a descriptive **Title**. This acts as your navigational anchor in the sidebar list. Third, start writing in the **Editor Pane**. The tool is designed to feel like a high-end fountain pen on premium paper—smooth, responsive, and elegant.</p>
+            
+            <p>Fourth, observe the **Save Status** and **Update Time** in the footer of the editor. This confirms that your data is safe and provides a timestamp for when the thought was last captured. To declutter your notebook, use the **Delete (Trash)** icon to remove obsolete notes. For best use, we recommend keeping this tool open in a dedicated browser tab. It acts as a "Permanent Workspace" for your brain, a reliable anchor where you can return to find your most important insights without the noise of the global cloud. Build your knowledge base today with NestHub.</p>
+
+            <h2>A Premium Sanctuary for Your Ideas</h2>
+            <p>NestHub provides this utility as part of its "Personal Productivity" suite to empower users with the tools of clarity. We believe that your most intimate thoughts shouldn't be a commodity for cloud corporations. It is a premium, free utility that protects your privacy while enhancing your output. Capture your genius today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is there a character limit for my notes?</strong><br>
+                A: Browser localStorage typically offers about 5MB of space per website. This is enough for hundreds of thousands of words of plain text—equivalent to several large novels.</p>
+                
+                <p><strong>Q: Can I backup my notes?</strong><br>
+                A: Since all data is local, the best way to backup is to select all (Ctrl+A) and copy your text into a physical file if you plan on clearing your browser cache.</p>
+                
+                <p><strong>Q: Why does it only show a sidebar and a blank screen?</strong><br>
+                A: Like a physical notebook, you must first create a "New Note" or select an existing one from the list to reveal the writing surface.</p>
+                
+                <p><strong>Q: How do I change the font?</strong><br>
+                A: The tool uses **Inter**, a premium, high-readability font designed for screens. This ensures that your notes are as easy on the eyes as they are to write.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/note-taker.js"></script>
+</body>
+</html>

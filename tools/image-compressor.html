@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Image Compressor - Free Online Photo Size Reducer | NestHub</title>
+    <meta name="description" content="Compress your images for free online. Reduce file size of PNG, JPG, and WebP photos with our professional image compressor. High quality, local processing, and instant downloads.">
+    <meta name="keywords" content="image compressor, reduce photo size online, shrink image free, png compressor, webp converter, faster website images, seo image tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/image-compressor.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .compressor-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 30px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .preview-pane {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--border-color);
+            overflow: hidden;
+            position: relative;
+        }
+        #compressed-preview { max-width: 100%; max-height: 500px; box-shadow: var(--shadow-soft); display: none; }
+        
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+            padding: 0 20px;
+            display: none;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+        .stat-val { font-weight: 700; color: var(--accent-primary); display: block; }
+        .stat-lbl { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; }
+
+        .sidebar-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .control-group {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .control-group h4 { font-size: 0.9rem; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+        
+        .btn-download {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Advanced Image Compressor</h1>
+            <p>Optimize your photos for the web. Reduce file size by up to 90% without losing visible quality.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="compressor-card">
+                <div class="main-layout">
+                    <div class="preview-workspace">
+                        <div class="preview-pane" id="drop-zone">
+                            <input type="file" id="image-input" accept="image/*" style="display:none;">
+                            <div id="upload-msg" style="text-align:center; cursor:pointer;">
+                                <i class="fas fa-cloud-upload-alt fa-3x" style="opacity:0.2; margin-bottom:15px; display:block;"></i>
+                                <h3>Drop Image Here</h3>
+                                <p>JPG, PNG, WebP supported</p>
+                            </div>
+                            <img id="compressed-preview">
+                        </div>
+
+                        <div class="stats-bar" id="stats-bar">
+                            <div class="stat-item">
+                                <span class="stat-val" id="size-orig">0 KB</span>
+                                <span class="stat-lbl">Original</span>
+                            </div>
+                            <div class="stat-item" style="border-color:var(--accent-primary);">
+                                <span class="stat-val" id="size-new">0 KB</span>
+                                <span class="stat-lbl">Compressed</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-val" id="size-saved" style="color:#2ecc71;">0%</span>
+                                <span class="stat-lbl">Saved</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-controls">
+                        <div class="control-group">
+                            <h4>Compression Settings</h4>
+                            <div style="margin-bottom:15px;">
+                                <label style="display:block; font-size:0.8rem; margin-bottom:10px;">Quality: <span id="q-val">80</span>%</label>
+                                <input type="range" id="quality-slider" min="1" max="100" value="80" style="width:100%; cursor:pointer;">
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:0.8rem; margin-bottom:8px;">Target Format</label>
+                                <select id="target-format" style="width:100%; padding:10px; border-radius:4px; background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border-color);">
+                                    <option value="original">Keep Original</option>
+                                    <option value="image/jpeg">JPEG (Smaller)</option>
+                                    <option value="image/webp">WebP (Smallest)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="btn-download" class="btn-download"><i class="fas fa-download"></i> Download Optimized Image</button>
+
+                        <div class="ad-slot" style="height:250px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; border:1px solid #eee; font-size:0.7rem; color:#999;">
+                            SIDEBAR AD (300x250)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is an Online Image Compressor?</h2>
+            <p>An Image Compressor is a specialized digital utility designed to reduce the storage size of a photo or graphic file without significantly degrading its visual appearance. In the modern web ecosystem, high-resolution images are the primary cause of slow-loading websites. By using mathematical algorithms—either **Lossless** or **Lossy**—a compressor removes redundant data or simplifies pixel information that the human eye can't easily perceive. This results in a much smaller file that loads faster on mobile devices and saves bandwidth.</p>
+            
+            <p>The NestHub Image Compressor provides a professional-grade, browser-native optimization environment. Leveraging the high-performance **HTML5 Canvas API**, all processing happens locally on your computer. This ensures that your private photos and proprietary assets are **never uploaded to a central server**, providing a secure, 100% private workflow for designers and developers alike.</p>
+
+            <h2>Why is Image Optimization Crucial for SEO?</h2>
+            <p>Google and other major search engines prioritize "Core Web Vitals," which effectively measure how quickly a page becomes usable for a visitor. Large, unoptimized images are the #1 enemy of these metrics.</p>
+            
+            <ul>
+                <li><strong>Improved Page Speed:</strong> Smaller images decrease "Largest Contentful Paint" (LCP) times, one of the most critical search ranking signals.</li>
+                <li><strong>Reduced Bandwidth:</strong> For users on limited mobile data plans, optimized images ensure your site is accessible without exhausting their data limits.</li>
+                <li><strong>Better User Retention:</strong> Studies show that half of web users will abandon a site that takes more than 3 seconds to load. Compression keeps them engaged.</li>
+                <li><strong>Storage Efficiency:</strong> Save space on your hosting plan and speed up your backup processes by maintaining a lightweight media library.</li>
+            </ul>
+
+            <h2>How to Use the NestHub Compressor</h2>
+            <p>Optimizing your library is a simple, intuitive process. First, drag your high-resolution image into the workspace or click to select it from your computer. Once loaded, our tool will display the **Original Size**. Second, adjust the **Quality Slider**. For most web use, a setting of **70% to 80%** provides the perfect balance between professional clarity and significant file reduction.</p>
+            
+            <p>Third, choose your **Target Format**. Converting a traditional JPG to **WebP** can often save an additional 30% of space. Fourth, observe the **Stats Bar** to see exactly how much storage you've saved in real-time. Finally, click "Download Optimized Image" to save the new version. Our tool preserves the original's aspect ratio and ensures the output is compatible with all modern browsers.</p>
+
+            <h2>Technical Features and Standards</h2>
+            <p>NestHub implements the latest in browser-based image processing. By using **OffscreenCanvas** where available, we ensure that large image processing doesn't "freeze" your browser tab. We support universal file types including PNG (portable network graphics), JPEG (joint photographic experts group), and the next-gen WebP format. Our commitment to privacy-first, serverless tools means you can optimize high-value creative assets with total peace of mind. Start building a faster, leaner web today with the NestHub professional utility suite.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Will my image look blurry after compression?</strong><br>
+                A: Not if you use reasonable settings. At 80% quality, the differences are virtually invisible to the naked eye. We recommend testing different percentages using our real-time preview.</p>
+                
+                <p><strong>Q: What is the difference between JPG and WebP?</strong><br>
+                A: WebP is a modern image format developed by Google that provides superior lossless and lossy compression. It is generally 25-35% smaller than an equivalent quality JPEG.</p>
+                
+                <p><strong>Q: Is there a limit to the image resolution?</strong><br>
+                A: The limit is your browser's RAM. Most modern browsers can easily process 4K (and even 8K) images in under a second using our local engine.</p>
+                
+                <p><strong>Q: Does this tool work on PNG transparency?</strong><br>
+                A: Yes. If you keep the original format or choose WebP, alpha transparency is preserved, ensuring your logos and icons look perfect on any background.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/image-compressor.js"></script>
+</body>
+</html>

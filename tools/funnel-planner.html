@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Funnel Planner - 140+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+        }
+
+        .nodes-sidebar {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: fit-content;
+        }
+
+        .node-template {
+            padding: 12px 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            cursor: grab;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .node-template:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+
+        .canvas-area {
+            background: #f8fafc;
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-xl);
+            min-height: 700px;
+            position: relative;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+            overflow: hidden;
+        }
+
+        .canvas-node {
+            position: absolute;
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: move;
+            z-index: 10;
+            color: #1e293b;
+            text-shadow: none;
+            min-width: 180px;
+        }
+
+        .canvas-node i { color: var(--accent-primary); }
+        .canvas-node .delete { position: absolute; top: -10px; right: -10px; background: #ef4444; color: white; width: 22px; height: 22px; border-radius: 50%; font-size: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+        @media (max-width: 900px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Strategy Tool</span>
+                <h1>Funnel <span class="gradient-text">Planner</span></h1>
+                <p>Architect your customer journey with a visual drag-and-drop planning canvas.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <aside class="nodes-sidebar reveal">
+                <h4 style="margin-bottom:10px;">Traffic Sources</h4>
+                <div class="node-template" draggable="true" ondragstart="drag(event, 'Ads', 'fas fa-bullhorn')">
+                    <i class="fas fa-bullhorn"></i> Paid Ads
+                </div>
+                <div class="node-template" draggable="true" ondragstart="drag(event, 'Social', 'fas fa-share-alt')">
+                    <i class="fas fa-share-alt"></i> Social Media
+                </div>
+                
+                <h4 style="margin-top:15px; margin-bottom:10px;">Stages</h4>
+                <div class="node-template" draggable="true" ondragstart="drag(event, 'Landing Page', 'fas fa-window-maximize')">
+                    <i class="fas fa-window-maximize"></i> Landing Page
+                </div>
+                <div class="node-template" draggable="true" ondragstart="drag(event, 'Email Seq', 'fas fa-envelope-open-text')">
+                    <i class="fas fa-envelope-open-text"></i> Email Sequence
+                </div>
+                <div class="node-template" draggable="true" ondragstart="drag(event, 'Checkout', 'fas fa-shopping-cart')">
+                    <i class="fas fa-shopping-cart"></i> Checkout
+                </div>
+
+                <button class="chip active" style="margin-top:auto;" onclick="window.print()"><i class="fas fa-download"></i> Save Funnel</button>
+            </aside>
+
+            <div class="canvas-area reveal" id="canvas" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <!-- Nodes dropped here -->
+                <p style="position:absolute; top:20px; left:20px; color:#94a3b8; font-weight:700;">DRAG ELEMENTS HERE TO PLAN FLOW</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let currentDrag = null;
+
+        function allowDrop(e) { e.preventDefault(); }
+
+        function drag(e, name, icon) {
+            currentDrag = { name, icon };
+        }
+
+        function drop(e) {
+            e.preventDefault();
+            const canvas = document.getElementById('canvas');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            addNode(currentDrag.name, currentDrag.icon, x, y);
+        }
+
+        function addNode(name, icon, x, y) {
+            const node = document.createElement('div');
+            node.className = 'canvas-node';
+            node.style.left = (x - 90) + 'px';
+            node.style.top = (y - 25) + 'px';
+            node.innerHTML = `
+                <i class="${icon}"></i>
+                <span>${name}</span>
+                <div class="delete" onclick="this.parentElement.remove()">✕</div>
+            `;
+            
+            // Basic repositioning logic
+            node.onmousedown = (e) => {
+                let startX = e.clientX - node.offsetLeft;
+                let startY = e.clientY - node.offsetTop;
+
+                function move(me) {
+                    node.style.left = (me.clientX - startX) + 'px';
+                    node.style.top = (me.clientY - startY) + 'px';
+                }
+
+                window.onmousemove = move;
+                window.onmouseup = () => window.onmousemove = null;
+            };
+
+            document.getElementById('canvas').appendChild(node);
+        }
+    </script>
+</body>
+</html>

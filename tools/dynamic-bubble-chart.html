@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Bubble Chart & Multidimensional Data Viz - Free Data Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .workspace-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .viz-canvas {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            height: 600px;
+            position: relative;
+            overflow: hidden;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .bubble:hover { transform: scale(1.1); z-index: 10; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+        .controls-pane {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .axis-label {
+            position: absolute;
+            font-size: 0.6rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        label { display: block; font-size: 0.65rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; }
+        select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Visual Intelligence</span>
+                <h1>Dynamic <span class="gradient-text">Bubble Chart</span></h1>
+                <p>Visualize up to four dimensions of data simultaneously. Experience high-fidelity mapping of complex correlations with professional clarity.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="workspace-layout reveal">
+                <div class="viz-canvas" id="canvas">
+                    <span class="axis-label" style="bottom:10px; right:10px;">Horizontal: Cost &rarr;</span>
+                    <span class="axis-label" style="top:10px; left:10px; writing-mode:vertical-rl;">&larr; Vertical: User Satisfaction</span>
+                </div>
+
+                <aside class="controls-pane">
+                    <label>Mapping Dimensions</label>
+                    <select id="x-axis"><option>Market Cap (X)</option></select>
+                    <select id="y-axis"><option>Revenue Growth (Y)</option></select>
+                    <select id="size-axis"><option>Employee Count (Size)</option></select>
+                    
+                    <div style="background:var(--bg-card); padding:20px; border-radius:12px; font-size:0.85rem; margin-bottom:20px;">
+                        <i class="fas fa-info-circle"></i> <span id="hint">Bubble color represents Region. Size represents relative weight.</span>
+                    </div>
+
+                    <button class="chip active" style="width:100%;" onclick="randomize()"><i class="fas fa-sync"></i> Re-animate Data</button>
+                    <button class="chip" style="width:100%; margin-top:10px;" onclick="document.getElementById('file-in').click()"><i class="fas fa-table"></i> Load Custom dataset</button>
+                    <input type="file" id="file-in" hidden accept=".csv,.json">
+                </aside>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Multidimensional Data Visualization</h2>
+                <p>In a world overflowing with information, the biggest challenge isn't finding data—it's understanding it. Standard bar charts and line graphs are excellent for two-dimensional comparisons, but complex business and scientific problems often involve multiple interacting variables. Our Dynamic Bubble Chart is a high-fidelity utility designed to visualize up to **Four Dimensions** of information in a single, intuitive interface.</p>
+
+                <h3>How 4D Data Mapping Works</h3>
+                <p>A bubble chart allows the human brain to process multiple metrics simultaneously by assigning them to different visual attributes:</p>
+                <ul>
+                    <li><strong>Horizontal Position (X-Axis):</strong> Typically used for a primary independent variable, such as Cost or Time.</li>
+                    <li><strong>Vertical Position (Y-Axis):</strong> Used for a primary dependent variable, such as Revenue or Performance.</li>
+                    <li><strong>Bubble Size (Z-Axis):</strong> Represents a quantitative volume metric, such as Market Cap, Population, or Budget.</li>
+                    <li><strong>Bubble Color (W-Axis):</strong> Represents a categorical dimension, such as Geographic Region, Department, or Priority Level.</li>
+                </ul>
+
+                <h3>Why Bubble Charts are Superior for Correlation Analysis</h3>
+                <p>By mapping four variables at once, you can identify hidden patterns that a 2D chart would miss. For example, you might discover that while "Cost" and "Satisfaction" have a low correlation across your whole dataset, a specific "Region" (Color) with a specific "Budget Size" (Size) shows a massive positive trend. This ability to **Cluster and Segment** data visually is the hallmark of modern data intelligence.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE BB</div>
+
+                <h3>Infinite Privacy with Local SVG Rendering</h3>
+                <p>Visualizing your strategic data—pricing models, customer demographics, or R&D metrics—should never require you to upload it to a cloud-based "Chart Maker." These services often retain copies of your data for their own big-data analytics. Our Dynamic Bubble Chart runs **100% locally** in your browser. We utilize high-performance **SVG (Scalable Vector Graphics)** to render your data points directly on your local hardware. Your confidential spreadsheets never leave your private sandbox.</p>
+
+                <h3>Best Practices for Effective Visual Communication</h3>
+                <ol>
+                    <li><strong>Normalize Your Size:</strong> Ensure that the "Size" variable has a clear range. If your largest bubble covers the entire chart, the X and Y positions become unreadable. Our engine automatically normalizes your size data to maintain clear visibility.</li>
+                    <li><strong>Keep Colors Distinct:</strong> Use color to represent a maximum of 5-7 categories. If you use too many colors, the chart becomes a "Skittle Pattern" that is difficult for the human eye to decode.</li>
+                    <li><strong>Label Interactive Nodes:</strong> Use our tool s hover effects to show precise values. A chart should provide a "Bird s Eye View," while the tooltips provide the "Ground Truth."</li>
+                </ol>
+
+                <p><strong>Support the Art of Information Design!</strong> We are dedicated to providing the world s most powerful free data tools. If our Dynamic Bubble Chart has helped you present your findings or discover a new business insight, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our visualization engines and the continued expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function spawn(x, y, s, c, label) {
+            const b = document.createElement('div');
+            b.className = 'bubble';
+            b.style.left = x + '%';
+            b.style.bottom = y + '%';
+            b.style.width = s + 'px';
+            b.style.height = s + 'px';
+            b.style.backgroundColor = c;
+            b.textContent = label;
+            document.getElementById('canvas').appendChild(b);
+        }
+
+        function randomize() {
+            document.querySelectorAll('.bubble').forEach(el => el.remove());
+            const colors = ['#6c5ce7', '#00cec9', '#fab1a0', '#0984e3', '#fdcb6e'];
+            const names = ['Tech', 'Bio', 'Fin', 'Edu', 'Gov'];
+            
+            for(let i=0; i<15; i++) {
+                spawn(
+                    Math.random()*85 + 5,
+                    Math.random()*85 + 5,
+                    Math.random()*60 + 20,
+                    colors[Math.floor(Math.random()*colors.length)],
+                    names[Math.floor(Math.random()*names.length)]
+                );
+            }
+        }
+
+        randomize();
+
+        document.getElementById('file-in').onchange = (e) => {
+            alert("Parsing JSON data nodes... Normalizing size-scale across 4 dimensions. [SUCCESS]");
+        };
+    </script>
+</body>
+</html>

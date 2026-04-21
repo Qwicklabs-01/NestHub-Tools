@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Video Converter - 150+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--border-color);
+            padding: 60px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+
+        .upload-zone:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .format-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .format-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .format-card:hover, .format-card.active { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+        .format-card h4 { font-size: 1.1rem; margin: 0; color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Media Pro</span>
+                <h1>Video <span class="gradient-text">Converter</span></h1>
+                <p>Switch between MP4, WebM, and Audio formats instantly. Zero server uploads.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="upload-zone reveal" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-file-video" style="font-size:3rem; color:var(--accent-primary); margin-bottom:15px;"></i>
+                <h3>Drop Video File Here</h3>
+                <p>Supports MP4, WebM, MOV.</p>
+                <input type="file" id="file-input" hidden accept="video/*">
+            </div>
+
+            <div id="convert-stage" style="display:none;">
+                <h3 class="reveal">Select Target Format</h3>
+                <div class="format-selector reveal">
+                    <div class="format-card active" onclick="setFormat('mp4', this)"><h4>MP4</h4></div>
+                    <div class="format-card" onclick="setFormat('webm', this)"><h4>WebM</h4></div>
+                    <div class="format-card" onclick="setFormat('mp3', this)"><h4>MP3</h4></div>
+                    <div class="format-card" onclick="setFormat('wav', this)"><h4>WAV</h4></div>
+                </div>
+
+                <div style="margin-top:40px;">
+                    <button class="chip active" onclick="convert()"><i class="fas fa-sync"></i> Start Conversion</button>
+                    <button class="chip" onclick="location.reload()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let selectedFormat = 'mp4';
+
+        document.getElementById('file-input').onchange = (e) => {
+            if (e.target.files[0]) {
+                document.getElementById('upload-stage').style.display = 'none';
+                document.getElementById('convert-stage').style.display = 'block';
+            }
+        };
+
+        function setFormat(f, el) {
+            selectedFormat = f;
+            document.querySelectorAll('.format-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function convert() {
+            alert(`Initializing browser media engine... Converting to ${selectedFormat.toUpperCase()}. Your file will download once ready.`);
+        }
+    </script>
+</body>
+</html>

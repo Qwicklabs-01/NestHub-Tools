@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Previewer - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .input-area {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .preview-area {
+            position: sticky;
+            top: 100px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            resize: none;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .counter-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .counter-pill.limit { color: var(--accent-secondary); }
+
+        /* Twitter Mockup */
+        .tweet-mockup {
+            background: white;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 15px;
+            max-width: 500px;
+            color: #0f1419;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            text-shadow: none;
+        }
+
+        .tweet-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: #cbd5e0;
+            border-radius: 50%;
+        }
+
+        .user-info {
+            line-height: 1.3;
+        }
+
+        .user-name { font-weight: 700; color: #0f1419; }
+        .user-handle { color: #536471; font-weight: 400; }
+
+        .tweet-content {
+            font-size: 1.25rem;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-bottom: 15px;
+        }
+
+        .tweet-footer {
+            display: flex;
+            justify-content: space-between;
+            color: #536471;
+            font-size: 1.1rem;
+            border-top: 1px solid #eff3f4;
+            padding-top: 12px;
+            margin-top: 10px;
+        }
+
+        .dark-mode .tweet-mockup {
+            background: #000;
+            border-color: #333;
+            color: #fff;
+        }
+
+        .dark-mode .user-name { color: #fff; }
+        .dark-mode .tweet-footer { border-color: #333; }
+
+        @media (max-width: 768px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Marketing Tool</span>
+                <h1>Tweet <span class="gradient-text">Previewer</span></h1>
+                <p>Mock up your posts and check character limits before you hit send.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="input-area reveal">
+                <h3>Composition</h3>
+                <p style="margin-bottom:15px; font-size:0.9rem; color:var(--text-secondary);">Compose your tweet below. Links and emojis are supported.</p>
+                
+                <textarea id="tweet-input" placeholder="What's happening?"></textarea>
+                
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="counter-pill" id="char-count">0 / 280</div>
+                    <button class="chip active" id="copy-text"><i class="fas fa-copy"></i> Copy Text</button>
+                </div>
+            </div>
+
+            <div class="preview-area reveal">
+                <h3 style="margin-bottom:20px;">Platform Preview</h3>
+                <div class="tweet-mockup" id="mockup">
+                    <div class="tweet-header">
+                        <div class="avatar"></div>
+                        <div class="user-info">
+                            <div class="user-name">Your Name</div>
+                            <div class="user-handle">@username</div>
+                        </div>
+                    </div>
+                    <div class="tweet-content" id="mock-content">What's happening?</div>
+                    <div class="tweet-footer">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet"></i>
+                        <i class="far fa-heart"></i>
+                        <i class="far fa-share-square"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('tweet-input');
+            const mockContent = document.getElementById('mock-content');
+            const charCount = document.getElementById('char-count');
+            const copyBtn = document.getElementById('copy-text');
+
+            input.addEventListener('input', () => {
+                const text = input.value;
+                mockContent.textContent = text || "What's happening?";
+                
+                const len = text.length;
+                charCount.textContent = `${len} / 280`;
+                charCount.classList.toggle('limit', len > 280);
+            });
+
+            copyBtn.onclick = () => {
+                input.select();
+                document.execCommand('copy');
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Text';
+                }, 2000);
+            };
+        });
+    </script>
+</body>
+</html>

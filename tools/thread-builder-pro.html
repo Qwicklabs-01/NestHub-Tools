@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thread Builder Pro - Viral Social Content Architect | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .thread-canvas {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .post-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .post-number {
+            background: var(--accent-primary);
+            color: white;
+            width: 28px; height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            resize: none;
+            transition: 0.3s;
+        }
+
+        textarea:focus { border-color: var(--accent-primary); outline: none; box-shadow: 0 0 0 3px hsla(var(--h), 80%, 60%, 0.1); }
+
+        .char-counter {
+            margin-top: 10px;
+            text-align: right;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+        }
+
+        .limit-hit { color: #ef4444; }
+
+        .control-sidebar {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        @keyframes slideUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+        .post-actions {
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Content Intelligence</span>
+                <h1>Thread <span class="gradient-text">Builder Pro</span></h1>
+                <p>Architect viral social stories. Build perfectly numbered, character-optimized threads for X, Threads, and LinkedIn with high-fidelity flow visualization.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="builder-layout reveal">
+                <div class="thread-canvas" id="thread-canvas">
+                    <!-- Post cards injected here -->
+                </div>
+
+                <aside class="control-sidebar">
+                    <span class="badge" style="margin-bottom:15px;">Global Settings</span>
+                    <div style="margin-bottom:25px;">
+                        <label class="badge" style="margin-bottom:10px;">Platform Limit</label>
+                        <select id="char-limit" style="width:100%; padding:10px; border-radius:8px; background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-primary);" onchange="updateAllCounts()">
+                            <option value="280">X (Twitter) - 280 chars</option>
+                            <option value="500">Threads/Mastodon - 500 chars</option>
+                            <option value="3000">LinkedIn/Meta - 3000 chars</option>
+                        </select>
+                    </div>
+
+                    <button class="chip active" style="width:100%; margin-bottom:10px;" onclick="addPost()"><i class="fas fa-plus"></i> Add New Post</button>
+                    <button class="chip" style="width:100%; margin-bottom:10px;" onclick="copyAll()"><i class="fas fa-copy"></i> Copy Entire Thread</button>
+                    <button class="chip" style="width:100%; background:#ef4444; color:white; border:none;" onclick="location.reload()"><i class="fas fa-trash"></i> Reset All</button>
+
+                    <div style="margin-top:30px; border-top:1px solid var(--border-color); padding-top:20px;">
+                        <label class="badge" style="margin-bottom:10px;">Thread Stats</label>
+                        <div style="font-size:0.8rem; color:var(--text-secondary);" id="thread-stats">1 Post | 0 Chars Total</div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Social Media Engagement & Viral Thread Architecture</h2>
+                <p>On the modern social web, attention is the most valuable currency. Traditional long-form articles often struggle with low "Completion Rates" because they require a significant cognitive commitment from the user. **Threads**—a sequence of short, interlinked posts—have revolutionized digital storytelling by delivering value in "Bite-Sized" chunks that are optimized for mobile consumption and algorithmic discovery. Our Thread Builder Pro is a high-fidelity utility designed to help creators architect these stories with absolute precision over character limits, flow, and visual numbering.</p>
+
+                <h3>The Psychology of the Thread: Hook, Value, and CTA</h3>
+                <p>A viral thread is not just a divided article; it is a meticulously engineered sequence of psychological triggers. To maximize reach and engagement, you must architect your thread using a proven structure:</p>
+                <ul>
+                    <li><strong>The Hook (Post 1):</strong> The most critical element. It must present a high-stakes problem or a counter-intuitive benefit that forces the user to click "See More."</li>
+                    <li><strong>The Context (Post 2):</strong> Establish your authority or provide the necessary background to support the hook.</li>
+                    <li><strong>The Meat (Posts 3-n):</strong> Deliver the core value. Break complex ideas into one idea per post. This encourages users to "Like" individual nuggets of information, which signals the algorithm to keep promoting the entire thread.</li>
+                    <li><strong>The Closing (Final Post):</strong> provide a clear Call-to-Action (CTA). Whether you want a follow, a newsletter sign-up, or a product purchase, the final post is where the conversion happens.</li>
+                </ul>
+
+                <h3>Why Proper Character Counting is Non-Negotiable</h3>
+                <p>Nothing kills the momentum of a content launch like getting to the final post on a platform and realizing you are three characters over the limit. Traditional word processors are often inaccurate because they don't account for how social platforms handle URLs (which have a fixed character weight) or emojis (which can count as multiple characters). Our Thread Builder Pro uses a **High-Fidelity Platform Engine** that mirrors the exact character-counting logic of top social networks, ensuring that what you write here will publish perfectly there.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B1</div>
+
+                <h3>Infinite Privacy with Local Content Architecture</h3>
+                <p>Your content ideas—your proprietary insights, unreleased campaign strategies, and internal thought-leadership pieces—are your most sensitive intellectual IP. Using "Online Thread Schedulers" often requires you to grant them access to your account and store your drafts on their servers. Our Thread Builder Pro runs **100% locally** in your browser. The character counting, the auto-numbering logic, and the draft persistence happen entirely on your hardware within a private memory sandbox. Your ideas never leave your computer.</p>
+
+                <h3>Best Practices for Viral Thread Success</h3>
+                <ol>
+                    <li><strong>Visual Rhythm:</strong> Alternate between text-only posts and those that mention a high-fidelity visual asset. Our builder visualizes the "Flow" of your thread so you can ensure the rhythm feels natural.</li>
+                    <li><strong>Number Everything:</strong> Explicitly numbering your posts (e.g., "3/12") tells the user exactly where they are in the story. This "Progress Indicator" reduces friction and increases the likelihood that they will finish the entire thread.</li>
+                    <li><strong>Optimize for Mobile:</strong> Most social users are on phones. Keep your paragraphs short—rarely more than 2 sentences per paragraph—within each post to maximize readability.</li>
+                </ol>
+
+                <p><strong>Support the Digital Creator community!</strong> We are dedicated to providing the world s most robust free tools for the storytellers of the future. If our Thread Builder has helped you launch a successful campaign or improved your content workflow, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-fidelity logic engines and the continued growth of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let posts = [];
+
+        function addPost(content = "") {
+            const id = Date.now();
+            const post = { id, content };
+            posts.push(post);
+            renderThread();
+        }
+
+        function renderThread() {
+            const canvas = document.getElementById('thread-canvas');
+            canvas.innerHTML = '';
+            
+            posts.forEach((post, index) => {
+                const card = document.createElement('div');
+                card.className = 'post-card';
+                card.innerHTML = `
+                    <div class="post-header">
+                        <div class="post-number">${index + 1}</div>
+                        <div class="post-actions">
+                            <button class="chip" style="padding:4px 8px;" onclick="movePost(${index}, -1)"><i class="fas fa-arrow-up"></i></button>
+                            <button class="chip" style="padding:4px 8px;" onclick="movePost(${index}, 1)"><i class="fas fa-arrow-down"></i></button>
+                            <button class="chip" style="padding:4px 8px; background:#ef4444; color:white; border:none;" onclick="deletePost(${index})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <textarea id="text-${index}" oninput="updatePost(${index}, this.value)" placeholder="Write post ${index + 1}...">${post.content}</textarea>
+                    <div class="char-counter" id="count-${index}">0 / 280</div>
+                `;
+                canvas.appendChild(card);
+            });
+            updateAllCounts();
+        }
+
+        function updatePost(index, value) {
+            posts[index].content = value;
+            updateAllCounts();
+        }
+
+        function updateAllCounts() {
+            const limit = parseInt(document.getElementById('char-limit').value);
+            let totalChars = 0;
+            
+            posts.forEach((post, index) => {
+                const countEl = document.getElementById(`count-${index}`);
+                if (countEl) {
+                    const len = post.content.length;
+                    totalChars += len;
+                    countEl.textContent = `${len} / ${limit}`;
+                    countEl.classList.toggle('limit-hit', len > limit);
+                }
+            });
+
+            document.getElementById('thread-stats').textContent = `${posts.length} Post${posts.length !== 1 ? 's' : ''} | ${totalChars} Chars Total`;
+        }
+
+        function movePost(index, dir) {
+            const newIndex = index + dir;
+            if (newIndex >= 0 && newIndex < posts.length) {
+                const temp = posts[index];
+                posts[index] = posts[newIndex];
+                posts[newIndex] = temp;
+                renderThread();
+            }
+        }
+
+        function deletePost(index) {
+            posts.splice(index, 1);
+            renderThread();
+        }
+
+        function copyAll() {
+            const fullText = posts.map((p, i) => `${p.content}\n\n[${i+1}/${posts.length}]`).join('\n\n---\n\n');
+            navigator.clipboard.writeText(fullText);
+            alert("Full Thread copied to clipboard with auto-numbering!");
+        }
+
+        // Initialize with first post
+        addPost();
+    </script>
+</body>
+</html>

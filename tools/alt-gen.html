@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Alt Text Generator - Create Accessible Image Descriptions | NestHub</title>
+    <meta name="description" content="Free online Alt Text Generator. Follow our professional guide to write descriptive, accessible image attributes for WCAG compliance and SEO. Step-by-step wizard for web authors.">
+    <meta name="keywords" content="alt text generator, image description guide, accessibility alt text, wcag image tool, alternative text builder, sea alt text optimizer, free a11y tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/alt-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .alt-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .wizard-step { display: none; }
+        .wizard-step.active { display: block; animation: slideUp 0.4s ease; }
+
+        .image-preview-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+        }
+        #img-preview { max-width: 100%; max-height: 300px; border-radius: 8px; display: none; }
+
+        .nav-btns { display: flex; gap: 15px; margin-top: 30px; }
+        .btn-wiz {
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        .btn-wiz.primary { background: var(--accent-primary); color: white; border-color: var(--accent-primary); }
+        .btn-wiz:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .choice-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .choice-card:hover { border-color: var(--accent-primary); transform: translateY(-2px); }
+        .choice-card.selected { border-color: var(--accent-primary); background: #3498db22; }
+        .choice-card h4 { margin-bottom: 5px; color: var(--accent-primary); }
+        .choice-card p { font-size: 0.85rem; opacity: 0.7; margin: 0; }
+
+        .result-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            margin-top: 20px;
+            border: 1px solid #333;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional Alt Text Generator</h1>
+            <p>Write perfect image descriptions for accessibility and SEO. Follow our decision-tree wizard to ensure WCAG compliance.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="alt-container">
+                <div class="image-preview-area" id="drop-zone">
+                    <p id="placeholder-text"><i class="fas fa-cloud-upload-alt fa-2x"></i><br>Drop image or click to preview (Optional)</p>
+                    <img id="img-preview" alt="Preview for Alt Text generation">
+                    <input type="file" id="img-input" style="display:none;" accept="image/*">
+                </div>
+
+                <!-- Step 1: Purpose -->
+                <div class="wizard-step active" id="step-1">
+                    <h3>Is the image essential to the content?</h3>
+                    <div class="choice-card" onclick="selectChoice(1, 'essential')">
+                        <h4>Yes, it's Informational or Functional</h4>
+                        <p>The image conveys data, provides a link/action, or is critical for understanding the page.</p>
+                    </div>
+                    <div class="choice-card" onclick="selectChoice(1, 'decorational')">
+                        <h4>No, it's Decorative</h4>
+                        <p>The image is purely for aesthetics, visual styling, or repeats information already provided in text.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2: Content Type (if essential) -->
+                <div class="wizard-step" id="step-2">
+                    <h3>What kind of information is in the image?</h3>
+                    <div class="choice-card" onclick="selectChoice(2, 'text')">
+                        <h4>Textual Content</h4>
+                        <p>The image contains words, logos, or typography intended to be read.</p>
+                    </div>
+                    <div class="choice-card" onclick="selectChoice(2, 'info')">
+                        <h4>Informational / Artistic</h4>
+                        <p>The image shows a scene, an object, a person, or a complex chart/diagram.</p>
+                    </div>
+                    <div class="choice-card" onclick="selectChoice(2, 'link')">
+                        <h4>Functional (Button/Link)</h4>
+                        <p>The image is used inside a link or acts as a button (e.g., a magnifying glass for search).</p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Drafting -->
+                <div class="wizard-step" id="step-3">
+                    <h3>Write your description</h3>
+                    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:15px;" id="drafting-tip">Be concise and descriptive. Avoid "Image of..." or "Picture of...".</p>
+                    <textarea id="alt-draft" style="width:100%; height:120px; padding:15px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary);" placeholder="e.g. A golden retriever puppy sitting in green grass..."></textarea>
+                    
+                    <div class="nav-btns">
+                        <button class="btn-wiz primary" id="btn-generate">Generate Alt Attribute</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Result -->
+                <div class="wizard-step" id="step-4">
+                    <h3>Your Accessibility Snippet</h3>
+                    <div class="result-box">
+                        <code id="result-code">alt="..."</code>
+                        <button id="btn-copy" style="position:absolute; right:15px; top:15px; background:none; border:none; color:var(--accent-primary); cursor:pointer;"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <p style="font-size:0.8rem; margin-top:20px; color:var(--text-secondary);" id="result-expl">This attribute tells screen readers exactly what the image represents, ensuring total inclusivity.</p>
+                    <div class="nav-btns">
+                        <button class="btn-wiz" onclick="resetWizard()">Start New Image</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Importance of Alt Text for Accessibility and SEO</h2>
+            <p>Alternative Text (Alt Text) is a fundamental attribute of the HTML `<img>` tag used to describe the appearance and function of an image on a web page. For the millions of users globally who utilize screen readers due to visual impairments, Alt Text is the only way they can "see" the visual content of your site. Furthermore, in cases of poor connectivity where images fail to load, Alt Text is displayed in the image's place, ensuring that the informational context of the page is preserved.</p>
+            
+            <p>The NestHub Alt Text Generator is a professional-grade guidance tool designed to help web authors, SEO specialists, and developers follow the **W3C Web Accessibility Initiative (WAI)** standards. It is not just a generator; it is a decision-tree wizard that teaches you when to use descriptive text and when to leave an attribute empty. Because quality accessibility requires human context, our tool combines your judgment with technical best practices to produce high-fidelity attributes that satisfy both WCAG compliance and search engine crawlers.</p>
+
+            <h2>Decoding the Alt Text Decision Tree</h2>
+            <p>Many authors make the mistake of describing every image on a page, which can lead to a cluttered and frustrating experience for screen reader users. Our tool helps you make the right choice:</p>
+            
+            <ul>
+                <li><strong>Informational Images:</strong> If the image provides specific data (like a graph or a photo of a product), the Alt Text must be a concise summary of that information.</li>
+                <li><strong>Decorative Images:</strong> Purely aesthetic elements, such as background flourishes or icons that repeat adjacent text, should have an empty alt attribute (`alt=""`). This tells screen readers to ignore the element, improving navigation speed.</li>
+                <li><strong>Functional Images:</strong> If an image is the only content inside a link or button, the Alt Text must describe the *action* (e.g., "Submit Search") rather than the visual (e.g., "Magnifying glass").</li>
+                <li><strong>Images of Text:</strong> Avoid using images for text whenever possible. If you must, the Alt Text must match the text in the image exactly to ensure the message is delivered to all users.</li>
+            </ul>
+
+            <h2>How to Use the Alt Text Generator</h2>
+            <p>Optimizing your media is an intuitive process. First, optionally upload or paste your image into our **Drop Zone** to use as a visual reference while writing. Second, follow the **Wizard Steps**. The tool will ask if the image is essential. If you select "No," it will immediately provide the `alt=""` code for a decorative element. If you select "Yes," it will guide you through identifying the content type—Text, Informational, or Functional.</p>
+            
+            <p>Third, use the **Drafting Pane** to write your description. We provide real-time tips: be concise, avoid redundant phrases like "Image of," and focus on the context within the specific article. Finally, review your **Accessibility Snippet**. You will receive the full HTML attribute ready to be pasted into your CMS (WordPress, Shopify) or source code. Because all this happens **locally in your browser**, your proprietary images and internal content stay private and secure.</p>
+
+            <h2>Professional Digital Inclusivity</h2>
+            <p>NestHub provides this utility as part of its "Accessibility & Content Suite" to help build a more inclusive web. We believe that accessibility should be a built-in standard for every website, not an afterthought. It is a premium, free utility that ensures your digital infrastructure is as polished and accessible as your creative vision. Master your A11y strategy today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Why should I avoid "Image of..." in my description?</strong><br>
+                A: Screen readers already announce "Graphic" or "Image" when they encounter an `<img>` tag. Adding it manually only creates repetitive and annoying audio for the user.</p>
+                
+                <p><strong>Q: How long should Alt Text be?</strong><br>
+                A: Most experts recommend keeping it under 125 characters. For extremely complex diagrams, use a brief Alt Text and provide a full description in the adjacent page text or via `aria-describedby`.</p>
+                
+                <p><strong>Q: Does Alt Text help with Google rankings?</strong><br>
+                A: Yes. Search bots cannot "see" images. Alt Text provides them with the contextual keywords necessary to index your images in Google Image Search, driving additional organic traffic.</p>
+                
+                <p><strong>Q: What if I have a gallery of photos?</strong><br>
+                A: Each photo needs unique Alt Text that describes its specific subject matter, rather than generic text like "Gallery Photo 1."</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/alt-gen.js"></script>
+</body>
+</html>

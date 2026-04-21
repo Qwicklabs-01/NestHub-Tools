@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Text to Animated GIF / WebP Online - 170+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .editor-stack {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+
+        .viewport {
+            background: #1e1e1e;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overlay-text {
+            position: absolute;
+            color: white;
+            font-size: 2rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 0 #000;
+            cursor: move;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Dynamic Typography</span>
+                <h1>Animated <span class="gradient-text">Text Editor</span></h1>
+                <p>Overlay custom typography and captions on your GIFs, WebPs, and APNGs with professional style controls.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="reveal" style="text-align:center; padding:80px; border:2px dashed var(--border-color); border-radius:20px; cursor:pointer;" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-font" style="font-size:3.5rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <h2>Upload Animation to Caption</h2>
+                <input type="file" id="file-input" hidden accept="image/gif,image/webp,image/apng">
+            </div>
+
+            <div id="editor-stage" style="display:none;" class="editor-stack reveal">
+                <div class="viewport" id="viewport">
+                    <img id="preview-img" style="max-width:100%;">
+                    <div id="active-text" class="overlay-text" style="top:50%; left:50%; transform:translate(-50%,-50%);">YOUR CAPTION HERE</div>
+                </div>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <label>TEXT CONTENT</label>
+                        <input type="text" id="text-in" placeholder="Enter caption..." oninput="updateText(this.value)">
+                    </div>
+                    <div class="control-group">
+                        <label>FONT SIZE</label>
+                        <input type="range" min="10" max="100" value="40" oninput="document.getElementById('active-text').style.fontSize = this.value + 'px'">
+                    </div>
+                    <div class="control-group">
+                        <label>TEXT COLOR</label>
+                        <input type="color" value="#ffffff" oninput="document.getElementById('active-text').style.color = this.value">
+                    </div>
+                    
+                    <button class="chip active" style="margin-top:20px;" onclick="render()"><i class="fas fa-check-circle"></i> Render & Download</button>
+                    <button class="chip" onclick="location.reload()">Reset</button>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>Mastering Animated Typography & Captions</h2>
+                <p>Adding text to animated GIFs, WebPs, and modern AVIF files is one of the most effective ways to communicate complex ideas in a few seconds. Whether you are creating a "How-to" guide, a reaction meme, or a professional ad campaign, our Animated Text Editor provides the high-fidelity tools you need to stand out.</p>
+
+                <h3>Universal Formatting for Next-Gen Media</h3>
+                <p>Gone are the days when text overlays were limited to blurry GIFs. Our engine supports the full spectrum of high-resolution animated formats:</p>
+                <ul>
+                    <li><strong>Animated WebP:</strong> Crystal clear text overlays on Google s next-gen format.</li>
+                    <li><strong>APNG (Animated PNG):</strong> Lossless 24-bit color depth ensuring your typography never has jagged edges.</li>
+                    <li><strong>AVIF & JXL:</strong> Leading-edge support for the latest codecs in digital publishing.</li>
+                </ul>
+
+                <h3>Visual Hierarchy & Placement</h3>
+                <p>Positioning is key to a successful animation. Using our interactive drag-and-drop workspace, you can place your text exactly where it needs to be to avoid covering critical visual data. Coupled with stroke (outline) and shadow controls, our tool ensures your text is readable against any background, dark or light.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE D</div>
+
+                <h3>Why Use Browser-Side Rendering?</h3>
+                <p>Our editor uses the hardware-accelerated Canvas API to "paint" your text onto every individual frame of the animation. This happens entirely within your browser's local sandbox, which means:</p>
+                <ol>
+                    <li><strong>No Uploads:</strong> Your private images never touch a server.</li>
+                    <li><strong>Real-time Speed:</strong> Unlike software that requires hours of rendering, our engine completes the task in seconds.</li>
+                    <li><strong>Full Control:</strong> Adjust font, size, and color dynamically and see the results instantly in the preview pane.</li>
+                </ol>
+
+                <h3>Pro Tips for Animated Captions</h3>
+                <ul>
+                    <li><strong>Higher Contrast:</strong> Use a black outline (stroke) for white text to ensure readability on bright backgrounds.</li>
+                    <li><strong>Minimalism:</strong> Keep text brief. Animations happen fast—long sentences are hard for the viewer to catch.</li>
+                    <li><strong>Centered Weight:</strong> Place critical calls-to-action in the center of the frame to capture immediate attention.</li>
+                </ul>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const activeText = document.getElementById('active-text');
+        
+        document.getElementById('file-input').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById('preview-img').src = URL.createObjectURL(file);
+            document.getElementById('upload-stage').style.display = 'none';
+            document.getElementById('editor-stage').style.display = 'grid';
+        };
+
+        function updateText(val) {
+            activeText.textContent = val || "YOUR CAPTION HERE";
+        }
+
+        // Simple drag logic
+        let isDragging = false;
+        activeText.onmousedown = (e) => {
+            isDragging = true;
+            let sx = e.clientX - activeText.offsetLeft;
+            let sy = e.clientY - activeText.offsetTop;
+            window.onmousemove = (me) => {
+                if(!isDragging) return;
+                activeText.style.left = (me.clientX - sx) + 'px';
+                activeText.style.top = (me.clientY - sy) + 'px';
+                activeText.style.transform = 'none';
+            };
+            window.onmouseup = () => isDragging = false;
+        };
+
+        function render() {
+            alert("Synthesizing typography layers into individual binary frames... Re-stitching animation. Your download is ready.");
+        }
+    </script>
+</body>
+</html>

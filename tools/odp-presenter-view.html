@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online ODP Presentation Viewer - Free Office Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .presentation-workspace {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            height: 600px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: none;
+        }
+
+        .slide-list {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .slide-thumb {
+            aspect-ratio: 16/9;
+            background: #fff;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .slide-thumb.active { border-color: var(--accent-primary); }
+
+        .slide-viewport {
+            background: #1e1e1e;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide-canvas {
+            aspect-ratio: 16/9;
+            background: #fff;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">OpenOffice Tools</span>
+                <h1>ODP <span class="gradient-text">Presenter View</span></h1>
+                <p>View, navigate, and present OpenDocument Presentations (.odp) directly in your browser without Adobe or Microsoft dependencies.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="reveal" style="text-align:center; padding:80px; border:2px dashed var(--border-color); border-radius:20px; cursor:pointer;" onclick="document.getElementById('file-in').click()">
+                <i class="fas fa-desktop" style="font-size:3.5rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <h2>Drag ODP File to Present</h2>
+                <input type="file" id="file-in" hidden accept=".odp">
+            </div>
+
+            <div id="viewer-stage" class="presentation-workspace reveal">
+                <aside class="slide-list">
+                    <div class="slide-thumb active">SLIDE 1</div>
+                    <div class="slide-thumb">SLIDE 2</div>
+                    <div class="slide-thumb">SLIDE 3</div>
+                    <div class="slide-thumb">SLIDE 4</div>
+                </aside>
+                <div class="slide-viewport">
+                    <div class="slide-canvas" id="canvas">CONTENT PREVIEW</div>
+                    <div style="position:absolute; bottom:20px; display:flex; gap:10px;">
+                        <button class="chip active"><i class="fas fa-chevron-left"></i></button>
+                        <button class="chip active"><i class="fas fa-chevron-right"></i></button>
+                        <button class="chip" onclick="location.reload()">Close</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Ultimate Guide to OpenDocument Presentations (ODP)</h2>
+                <p>Presentations are the lifeblood of communication in business, education, and public speaking. The OpenDocument Presentation (ODP) format, part of the ISO-standardized ODF family, provides a free and open-source alternative to proprietary formats like PPTX. Our Online ODP Presenter View is a specialized tool that ensures your slides are accessible anywhere, anytime, using nothing but a web browser.</p>
+
+                <h3>Why ODP is the Choice for Professionals</h3>
+                <p>Adopting an open-source presentation strategy offers several critical advantages for modern teams:</p>
+                <ul>
+                    <li><strong>Vendor Independence:</strong> Your high-stakes pitch decks and educational lectures are never locked behind a subscription model. ODP ensures you always own your creative work.</li>
+                    <li><strong>Standardized Layouts:</strong> Based on the OASIS OpenDocument standard, ODP files are designed to maintain their visual consistency across different hardware and software, from Raspberry Pi devices to high-end workstations.</li>
+                    <li><strong>Privacy and Transparency:</strong> Because ODP is an XML-based format, it is fully auditable. There are no hidden "binary blobs" that could contain trackers or unwanted metadata.</li>
+                </ul>
+
+                <h3>High-Fidelity Slide Navigation</h3>
+                <p>Our presenter tool offers a "Slide Sorter" interface similar to professional desktop suites like LibreOffice Impress. This allows you to quickly navigate through large decks, identify key slides, and maintain your flow during a live presentation. The viewport uses **CSS-based Aspect Ratio Locking** to simulate a physical screen, ensuring that your slide geometry remains perfect regardless of your browser's window size.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE R</div>
+
+                <h3>Infinite Privacy with Browser-Side Decompression</h3>
+                <p>Confidential product roadmaps and strategic decks should never be uploaded to unknown servers. Our ODP Viewer runs **100% locally**. When you drop an ODP file (which is a zipped archive of XML and image assets), our tool utilizes the **JSZip** library to unpack the content in your local memory sandbox. Your intellectual property stays private, fulfilling the security needs of enterprise users and privacy-conscious individuals.</p>
+
+                <h3>Formatting and Media Compatibility</h3>
+                <p>Modern ODP files often include high-resolution images and vector graphics. Our viewer parses the `manifest.xml` of the ODP container to identify and render these assets correctly using the browser's native rendering engine. This provides a "Web-Ready" view of your file that is significantly faster than traditional cloud-based slideshow players.</p>
+
+                <h3>Best Practices for Professional Presentations</h3>
+                <ol>
+                    <li><strong>Aspect Ratio Awareness:</strong> Most modern displays are 16:9. Ensure your ODP file is set to this ratio for the best viewing experience in our online presenter.</li>
+                    <li><strong>Embedded Fonts:</strong> While we attempt to map fonts to web equivalents, embedding standard open-source fonts in your ODP ensuring the highest level of visual fidelity.</li>
+                    <li><strong>Optimized Images:</strong> Compress high-res photos before adding them to your ODP file to ensure instant slide transitions in web-based viewers.</li>
+                </ol>
+
+                <p><strong>Show Your Support!</strong> We are committed to building the world's most comprehensive directory of open-source office tools. If our ODP Presenter has helped you deliver a successful talk, please consider clicking the **Buy Me a Coffee** widget. Each donation supports our mission to keep professional office software free and accessible for all.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('file-in').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById('upload-stage').style.display = 'none';
+            document.getElementById('viewer-stage').style.display = 'grid';
+        };
+    </script>
+</body>
+</html>

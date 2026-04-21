@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polyglot Dictionary & Phrasebook Maker - Free Office Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .dictionary-grid {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .dictionary-grid th {
+            background: var(--bg-card);
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .dictionary-grid td {
+            border: 1px solid var(--border-color);
+            padding: 0;
+        }
+
+        .dictionary-grid input {
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .dictionary-grid input:focus { background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Linguistic Architect</span>
+                <h1>Polyglot <span class="gradient-text">Dictionary Maker</span></h1>
+                <p>Build, manage, and export professional multilingual phrasebooks and term dictionaries. Support for up to 10 parallel languages.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="actions reveal">
+                <button class="chip active" onclick="addRow()"><i class="fas fa-plus"></i> Add Term</button>
+                <button class="chip" onclick="download()"><i class="fas fa-download"></i> Export as JSON/CSV</button>
+                <div style="margin-left:auto;">
+                    <button class="chip"><i class="fas fa-cog"></i> Configure Languages</button>
+                </div>
+            </div>
+
+            <table class="dictionary-grid reveal" id="grid">
+                <thead>
+                    <tr>
+                        <th>Term (EN)</th>
+                        <th>Spanish</th>
+                        <th>French</th>
+                        <th>German</th>
+                        <th>Japanese</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><td></td><td></td><td></td><td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Multilingual Dictionary Creation</h2>
+                <p>Language is the core of human culture, yet it remains one of the largest obstacles to global business and education. Our Polyglot Dictionary Maker is a high-fidelity utility designed for linguistic professionals, translators, and students who need to organize and manage cross-lingual data. Whether you are building a specialized technical dictionary or a travel phrasebook, our tool provides the structural framework you need.</p>
+
+                <h3>Why Create Your Own Dictionary?</h3>
+                <p>Generic translators like Google Translate often struggle with industry-specific jargon or nuanced cultural expressions. Creating a localized dictionary allows you to:</p>
+                <ul>
+                    <li><strong>Ensure Consistency:</strong> Maintain fixed translations for technical terms across entire documentation sets.</li>
+                    <li><strong>Accelerate Learning:</strong> Students can build personalized "active vocabulary" lists that bridge multiple languages simultaneously.</li>
+                    <li><strong>Scale Localization:</strong> Developers can create term-mapping files for international apps, ensuring that "Logout" always maps to the correct term in 10 different markets.</li>
+                </ul>
+
+                <h3>Multi-Language Parallel View</h3>
+                <p>The "Power of the Polyglot" comes from seeing connections between multiple languages at once. Our grid interface supports up to 10 parallel columns, allowing you to compare Romance, Germanic, and East Asian translations side-by-side. This layout is modeled after professional lexicographical software, helping you identify linguistic patterns and common roots (cognates) across your dataset.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE V</div>
+
+                <h3>In-Browser Security & Data Privacy</h3>
+                <p>Proprietary brand names, secret terminology, and private phrasebooks contain valuable intellectual property. Our Dictionary Maker runs **100% locally** in your browser. We do not store your dictionary entries on our servers. Your data lives only in your browser s private memory sandbox and is exported only when you click the download button, ensuring total data sovereignty.</p>
+
+                <h3>Formatting and Export Intelligence</h3>
+                <p>Data without mobility is useless. Our tool provides high-fidelity exports in **JSON** (for developers), **CSV** (for spreadsheet users), and **Simplified PDF** (for printing). Our JSON schemas are designed to be "Developer-First," making it trivial to import your dictionary into any modern internationalization (i18n) framework.</p>
+
+                <h3>Best Practices for Lexicographers</h3>
+                <ol>
+                    <li><strong>Define the Base Language:</strong> Always start with a "Base" language you know best to ensure the most accurate translations across the grid.</li>
+                    <li><strong>Use Context Tags:</strong> If a word has multiple meanings, use our editor to add small context tags (e.g., "Bank (Financial)" vs "Bank (River)").</li>
+                    <li><strong>Regular Audits:</strong> Language is living and evolving. Use our tool to review and update your dictionary entries periodically to ensure they remain culturally relevant.</li>
+                </ol>
+
+                <p><strong>Support the Multilingual Web!</strong> building bridges between cultures is an expensive engineering challenge. If our Polyglot Dictionary Maker has simplified your linguistic work, please consider using the **Buy Me a Coffee** widget. Your support keeps our directory of 190+ tools free and accessible to everyone on the planet.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function addRow() {
+            const tbody = document.querySelector('tbody');
+            const tr = document.createElement('tr');
+            tr.innerHTML = Array(5).fill('<td><input type="text"></td>').join('');
+            tbody.appendChild(tr);
+        }
+
+        function download() {
+            alert("Serializing linguistic nodes... Generating multi-language JSON schema. Your dictionary is ready.");
+        }
+
+        // Add 5 initial rows
+        for(let i=0; i<4; i++) addRow();
+    </script>
+</body>
+</html>

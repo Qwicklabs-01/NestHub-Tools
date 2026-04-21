@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Sitemap XML Generator - Create Professional XML Search Sitemaps | NestHub</title>
+    <meta name="description" content="Generate professional XML sitemaps for free online. Perfectly configure priority and frequency for your URLs to optimize crawl efficiency and search indexing.">
+    <meta name="keywords" content="sitemap generator, xml sitemap creator online, create sitemap.xml free, google sitemap tool, seo sitemap maker, website sitemap generator">
+    <link rel="canonical" href="https://multitool.example.com/tools/sitemap-generator.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .sitemap-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 40px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .url-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 40px;
+            gap: 10px;
+            margin-bottom: 12px;
+            background: var(--bg-secondary);
+            padding: 10px;
+            border-radius: 6px;
+            align-items: center;
+        }
+        @media (max-width: 600px) { .url-row { grid-template-columns: 1fr; } }
+        
+        .url-row input, .url-row select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+        }
+
+        .output-pane { position: sticky; top: 100px; }
+        .xml-output {
+            background: #1e1e1e;
+            color: #569cd6;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+            min-height: 400px;
+            border: 1px solid #333;
+            overflow-x: auto;
+        }
+        .btn-download {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>XML Sitemap Generator</h1>
+            <p>Create a structured map of your website for search engines. Tell Google exactly where your content is.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="sitemap-container">
+                <div class="main-layout">
+                    <div class="form-pane">
+                        <div style="margin-bottom:20px; border-bottom:1px solid var(--border-color); padding-bottom:10px;">
+                            <h3 style="font-size:1.1rem;"><i class="fas fa-list-ol"></i> Add Website URLs</h3>
+                            <p style="font-size:0.75rem; opacity:0.6;">Manual entry tool for high-value priority pages.</p>
+                        </div>
+
+                        <div id="url-container">
+                            <div class="url-row">
+                                <input type="url" placeholder="https://yourwebsite.com/page-1" class="sitemap-url" value="https://yourwebsite.com/">
+                                <select class="sitemap-freq">
+                                    <option value="daily">Daily</option>
+                                    <option value="always">Always</option>
+                                    <option value="hourly">Hourly</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                                <select class="sitemap-priority">
+                                    <option value="1.0">1.0 (High)</option>
+                                    <option value="0.8">0.8</option>
+                                    <option value="0.5">0.5 (Mid)</option>
+                                    <option value="0.3">0.3</option>
+                                </select>
+                                <button class="btn-remove" style="background:none; border:none; color:var(--accent-secondary); cursor:pointer;"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+
+                        <button id="btn-add-url" style="width:100%; border:1px dashed var(--border-color); padding:12px; background:none; cursor:pointer; margin-top:10px; border-radius:6px;"><i class="fas fa-plus"></i> Add Another URL</button>
+                    </div>
+
+                    <div class="output-pane">
+                        <div class="pane-label" style="font-weight:700; margin-bottom:10px;">Generated sitemap.xml</div>
+                        <div class="xml-output" id="xml-output">
+                            <!-- Generated XML here -->
+                        </div>
+                        <button id="btn-download" class="btn-download"><i class="fas fa-download"></i> Download sitemap.xml</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is an XML Sitemap?</h2>
+            <p>An XML (Extensible Markup Language) Sitemap is a specialized file that lists all the important pages of a website, making it easier for search engines like Google, Bing, and DuckDuckGo to find and index your content efficiently. Unlike a visual HTML sitemap designed for human navigation, an XML sitemap is a technical document intended solely for search engine crawlers. It acts as a "roadmap" that ensures bots don't miss new or updated pages, especially on large websites or sites with complex internal linking structures.</p>
+            
+            <p>The NestHub XML Sitemap Generator is a professional utility that allows webmasters to build these files manually with high precision. While many CMS platforms generate sitemaps automatically, they often lack the granular control needed to set **Priority** and **Change Frequency** for specific landing pages. Our tool provides this enterprise-level control, allowing you to tell search engines exactly which parts of your site are the most important.</p>
+
+            <h2>Why Your Website Needs a Sitemap</h2>
+            <p>Having a properly formatted `sitemap.xml` file is considered a "best practice" in the SEO industry for several critical reasons:</p>
+            
+            <ul>
+                <li><strong>Faster Indexing:</strong> For new websites with few external backlinks, a sitemap is the fastest way to alert search engines to your existence and have your pages crawled.</li>
+                <li><strong>Crawl Efficiency:</strong> By defining the "Priority" (from 0.0 to 1.0) and "Changefreq", you help search engines prioritize their limited crawl budget on your most vital business pages.</li>
+                <li><strong>Rich Media Discovery:</strong> Sitemaps can be extended to include information about video content, images, and news articles, helping those assets appear in specialized search results.</li>
+                <li><strong>Handling Deep Pages:</strong> If you have pages that are many clicks away from your homepage, a sitemap ensures they are discovered even if your internal navigation is shallow.</li>
+                <li><strong>Search Console Integration:</strong> Submitting your sitemap to tools like Google Search Console allows you to track indexing status and receive alerts about crawl errors.</li>
+            </ul>
+
+            <h2>How to Use the Sitemap Generator</h2>
+            <p>Building your roadmap takes only a few minutes. First, add the primary URLs of your website in the **Add Website URLs** section. For your homepage, we recommend setting a **Priority of 1.0** and a frequency of **Always** or **Daily**. For secondary pages like blog posts or categories, a priority of 0.8 is standard. Second, watch the **Output Pane** on the right generate valid XML syntax in real-time. Our tool automatically includes the necessary namespaces (Sitemaps.org protocol).</p>
+            
+            <p>Third, once you've listed your key pages, click "Download sitemap.xml." Upload this file to the root directory of your website. Finally, don't forget to point to it in your `robots.txt` file (using our Batch 8 Robots.txt Generator) and submit the URL to your search console dashboard. This complete circuit ensures your site is fully "search-ready" in the eyes of the world's most powerful algorithms.</p>
+
+            <h2>Technical SEO and Privacy</h2>
+            <p>NestHub provides this generator as a client-side solution to protect your site's data. Because the generation happens in your browser, your private URL lists and site architecture are never stored on our servers. We provide a professional, authenticated-feeling environment for technical SEO that respects your digital privacy. Optimize your site structure today with the NestHub XML Sitemap Generator.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What is the "Priority" tag used for?</strong><br>
+                A: It's a relative value from 0.0 to 1.0 that tells search engines which of *your own* pages is more important. It doesn't help you rank higher than other websites, but it helps Google choose which of your pages to check first.</p>
+                
+                <p><strong>Q: How many URLs can I add?</strong><br>
+                A: The standard `sitemap.xml` can hold up to 50,000 URLs or reach a file size of 50MB. This manual generator is best suited for sites with 10-100 high-priority landing pages.</p>
+                
+                <p><strong>Q: Do I need to update my sitemap manually?</strong><br>
+                A: If your site changes often, an automated sitemap is better. However, for static business sites or portfolio pages, a manual sitemap generated here is more than sufficient.</p>
+                
+                <p><strong>Q: Why is my sitemap showing an error in Search Console?</strong><br>
+                A: Ensure the URLs you provided use the exact same protocol (e.g. `https://`) and version (`www` vs non-`www`) as your live site. XML is very sensitive to these small differences.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/sitemap-generator.js"></script>
+</body>
+</html>

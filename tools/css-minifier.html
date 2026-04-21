@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>CSS Minifier - Free Online Stylesheet Compression Tool | NestHub</title>
+    <meta name="description" content="Minify your CSS for free online. Our CSS compressor removes comments, extra spaces, and newlines to shrink your stylesheet size and improve page load speeds. Professional developer tool.">
+    <meta name="keywords" content="css minifier, compress css online, shrink stylesheet, remove css comments, faster website css, seo coding tool, free css compressor">
+    <link rel="canonical" href="https://multitool.example.com/tools/css-minifier.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .minifier-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .pane-label { font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; color: var(--text-secondary); display: flex; justify-content: space-between; }
+        textarea {
+            width: 100%;
+            height: 450px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            resize: none;
+            color: var(--text-primary);
+        }
+
+        .tool-bar {
+            background: var(--bg-secondary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stats-badge {
+            margin-left: auto;
+            background: var(--bg-card);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+        }
+        
+        .btn-minify {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Advanced CSS Minifier</h1>
+            <p>Compress your stylesheets for maximum performance. Streamline your design delivery with our high-speed CSS engine.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="minifier-container">
+                <div class="tool-bar">
+                    <div style="font-weight:700; font-size:0.9rem;"><i class="fab fa-css3-alt"></i> CSS Optimizer</div>
+                    <button id="btn-minify" class="btn-minify">Minify CSS Now</button>
+                    <div class="stats-badge" id="stats-area" style="display:none;">
+                        Saved: <span id="saved-pct">0%</span> (<span id="saved-kb">0</span> KB)
+                    </div>
+                </div>
+
+                <div class="main-layout">
+                    <div class="input-pane">
+                        <div class="pane-label">
+                            RAW CSS CODE
+                            <span id="label-orig-size">0 B</span>
+                        </div>
+                        <textarea id="css-input" placeholder="Paste your CSS here..."></textarea>
+                    </div>
+                    <div class="output-pane">
+                        <div class="pane-label">
+                            MINIFIED OUTPUT
+                            <span id="label-mini-size">0 B</span>
+                        </div>
+                        <textarea id="css-output" readonly placeholder="Compressed result..."></textarea>
+                        <button id="btn-copy" style="width:100%; margin-top:10px; padding:10px; background:none; border:1px solid var(--border-color); border-radius:6px; cursor:pointer; font-weight:600;">
+                            <i class="fas fa-copy"></i> Copy Minified CSS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is CSS Minification?</h2>
+            <p>CSS Minification is the technical process of removing unnecessary characters from a cascading stylesheet (CSS) without altering its functionality. When developers write CSS, they use formatting like indentation, newlines, and comments to make the code readable and easy to maintain. However, once a website is moved into "Production" mode, these extra characters serve no purpose other than increasing the file size. A minifier strips away this "syntactic sugar," resulting in a dense block of code that the browser can download and parse more efficiently.</p>
+            
+            <p>The NestHub CSS Minifier is a professional, high-performance utility designed for front-end developers and performance enthusiasts. It goes beyond simple whitespace removal by intelligently purging comments and flattening rules into their most compact representation. Built entirely with **client-side JavaScript**, the minifier processes your code locally in your browser, ensuring that your custom design systems and proprietary styling logic are **never uploaded to a central server**.</p>
+
+            <h2>Why CSS Speed Matters for Web Vitals</h2>
+            <p>CSS is a "Render-Blocking" resource. This means that in most cases, the browser cannot start painting the page until it has fully downloaded and parsed all the stylesheets linked in the `<head>`. This makes CSS optimization a critical part of the modern SEO strategy:</p>
+            
+            <ul>
+                <li><strong>First Contentful Paint (FCP):</strong> By reducing the CSS file size, you decrease the amount of time the browser waits to display its first pixel, leading to a much faster perceived load time.</li>
+                <li><strong>Browser Parsing Efficiency:</strong> A minified file is smaller, which means the browser has to read fewer characters from the disk or network, resulting in a microscopic but cumulative boost in performance.</li>
+                <li><strong>Payload Reduction:</strong> For sites with large CSS frameworks (like Bootstrap or Tailwind), minification can save dozens of kilobytes, which is vital for mobile users on metered connections.</li>
+                <li><strong>PageSpeed Insights Scores:</strong> Google's audit tools explicitly flag "Unminified CSS" as a performance opportunity. Using our tool helps you check this requirement off your SEO list.</li>
+            </ul>
+
+            <h2>How to Use the CSS Compressor</h2>
+            <p>Minifying your design is a three-click workflow. First, copy your raw CSS (including any comments or formatting) and paste it into the **Raw CSS Code** pane. Our tool will immediately display the original file size. Second, click **Minify CSS Now**. The tool will instantly parse the string, removing all comments (`/* ... */`), collapsing multiple spaces into single ones, and stripping newlines. It also intelligently removes spaces around special characters like curly braces and colons.</p>
+            
+            <p>Third, review the **Statistics Badge** to see your efficiency gains. We've seen cases where complex CSS files are reduced by over 30%. Finally, click "Copy Minified CSS" to move the code into your final build. For maximum impact, we recommend combining this tool with our "HTML Minifier" and "Image Compressor" for a comprehensive performance audit of your entire landing page.</p>
+
+            <h2>The Professional Standard in Local Optimization</h2>
+            <p>NestHub provides this utility to support the global mission of a faster, more accessible web. We understand that while automated build tools are powerful, they are often unavailable for quick fixes, email templates, or standalone portfolio pieces. This CSS Minifier provides that professional-grade power within a simple, browser-based interface. It is a premium, free tool that ensures your website's performance is as polished as its design. Start shrinking your stylesheets today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Will minifying CSS change how my site looks?</strong><br>
+                A: No. Minification only removes "non-functional" characters (spaces, tabs, comments). The actual styling instructions remain identical, so your layout will look exactly the same.</p>
+                
+                <p><strong>Q: Can I minify CSS with internal media queries?</strong><br>
+                A: Yes. Our engine correctly handles `@media` rules, `@import` statements, and advanced CSS variables (`--variable-name`).</p>
+                
+                <p><strong>Q: Is there a limit to the file size?</strong><br>
+                A: There is no strict limit, but for files larger than 1MB (which is extremely large for CSS), your browser's performance might vary. Most site stylesheets (typically 20KB-100KB) process in under 10 milliseconds.</p>
+                
+                <p><strong>Q: Do I need to un-minify it later?</strong><br>
+                A: Always keep your "Raw" version for future editing. Minified code is very difficult for humans to read and edit. Only use the minified version for the live production site.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/css-minifier.js"></script>
+</body>
+</html>

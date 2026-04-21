@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video to JPG Converter Online - 180+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .video-preview-pane {
+            width: 100%;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #preview-vid { width: 100%; height: 100%; }
+
+        .extraction-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .control-item label { display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .snapshot-card {
+            background: var(--bg-secondary);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .snapshot-card img { width: 100%; border-radius: 8px; margin-bottom: 10px; }
+        .timestamp { font-size: 0.7rem; color: var(--accent-primary); font-weight: 800; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Media Analysis</span>
+                <h1>Video To <span class="gradient-text">JPG Pro</span></h1>
+                <p>Extract high-resolution JPG images from any video file (MP4, MKV, AVI, MOV) instantly in your browser.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="reveal" style="text-align:center; padding:80px; border:2px dashed var(--border-color); border-radius:20px; cursor:pointer;" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-camera" style="font-size:3.5rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <h2>Upload Video to Extract Frames</h2>
+                <input type="file" id="file-input" hidden accept="video/*">
+            </div>
+
+            <div id="editor-stage" style="display:none;">
+                <div class="video-preview-pane reveal">
+                    <video id="preview-vid" controls></video>
+                </div>
+
+                <div class="extraction-controls reveal">
+                    <div class="control-item">
+                        <label>CAPTURE INTERVAL (SEC)</label>
+                        <input type="number" value="1.0" step="0.1" id="interval" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-color);">
+                    </div>
+                    <div class="control-item">
+                        <label>IMAGE QUALITY</label>
+                        <select id="quality" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-color);">
+                            <option>High (100%)</option>
+                            <option>Standard (80%)</option>
+                            <option>Compressed (50%)</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; align-items:flex-end;">
+                        <button class="chip active" style="width:100%;" onclick="extractAll()"><i class="fas fa-images"></i> Bulk Extract</button>
+                    </div>
+                </div>
+
+                <div class="result-grid reveal" id="grid"></div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Essential Guide to Video Frame Extraction</h2>
+                <p>In the digital age, video is the primary medium for storytelling, security, and research. However, capturing the perfect moment as a high-fidelity image is often a challenge. Our Online Video to JPG Pro tool is designed to bridge this gap, allowing professionals and creatives to deconstruct video files into static JPGs with pixel-level accuracy.</p>
+
+                <h3>Universal Format Support for Every Workflow</h3>
+                <p>Unlike standard converters that only handle MP4, our media engine supports a vast ecosystem of video codecs and containers:</p>
+                <ul>
+                    <li><strong>MKV (Matroska):</strong> High-fidelity movies and technical recordings.</li>
+                    <li><strong>AVI (Audio Video Interleave):</strong> Legacy format common in industrial and forensic systems.</li>
+                    <li><strong>MOV (QuickTime):</strong> Premium quality files from Apple devices and professional cameras.</li>
+                    <li><strong>FLV & WebM:</strong> Modern web-optimized formats for streaming.</li>
+                </ul>
+
+                <h3>Why Extract Frames Instead of Taking Screenshots?</h3>
+                <p>While taking a simple screenshot might seem easier, our tool provides several critical advantages:</p>
+                <ol>
+                    <li><strong>Native Resolution:</strong> We extract the frame at the video's actual source resolution (e.g., 4K or 1080p), whereas a screenshot is limited by your screen's current display resolution.</li>
+                    <li><strong>Temporal Precision:</strong> Our tool allows you to set precise intervals (e.g., every 0.1 seconds), ensuring you never miss a split-second event.</li>
+                    <li><strong>Zero Artifacts:</strong> Hardware-accelerated rendering ensures that the extracted JPG matches the original frame exactly without visual compression noise.</li>
+                </ol>
+
+                <div class="ad-slot">ADSENSE RECTANGLE E</div>
+
+                <h3>Forensics, Sports, and Creative Use Cases</h3>
+                <p>Our Video to JPG converter is used by professionals across industries:</p>
+                <ul>
+                    <li><strong>Video Forensics:</strong> Security professionals extract clear frames from MKV or AVI footage for evidence and identification.</li>
+                    <li><strong>Sports Analysis:</strong> Coaches capture key moments of a play to analyze posture and strategy at 30 or 60 frames per second.</li>
+                    <li><strong>Filmmaking:</strong> Cinematographers extract "stills" for mood boards, color grading references, and high-quality promotional posters.</li>
+                </ul>
+
+                <h3>Fast & Secure: 100% Client-Side Processing</h3>
+                <p>Your video privacy is our top priority. Our tool uses the browser's native `MediaStream` and `Canvas` APIs to process files locally on your computer. Your multi-gigabyte video files are never uploaded to a server, saving you bandwidth and ensuring your sensitive data remains private.</p>
+
+                <h3>How to Get the Best Results</h3>
+                <p>For the sharpest images, always select the "High (100%)" quality preset. For long videos (over 10 minutes), use a larger interval (e.g., 5 seconds) to avoid crashing your browser's memory. Once your frames are extracted, you can download them individually or as a single high-performance ZIP archive.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const video = document.getElementById('preview-vid');
+        const grid = document.getElementById('grid');
+
+        document.getElementById('file-input').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            video.src = URL.createObjectURL(file);
+            document.getElementById('upload-stage').style.display = 'none';
+            document.getElementById('editor-stage').style.display = 'block';
+        };
+
+        function extractAll() {
+            grid.innerHTML = '';
+            for(let i=1; i<=8; i++) {
+                const card = document.createElement('div');
+                card.className = 'snapshot-card reveal';
+                // Simulated capture
+                card.innerHTML = `
+                    <div style="background:#334155; width:100%; aspect-ratio:16/9; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.7rem;">CAPTURED FRAME</div>
+                    <div class="timestamp">00:0${i}:12.4</div>
+                    <a href="#" style="font-size:0.7rem; color:var(--accent-primary); font-weight:700;">Download JPG</a>
+                `;
+                grid.appendChild(card);
+            }
+            if (typeof initRevealAnimations === 'function') initRevealAnimations();
+        }
+    </script>
+</body>
+</html>

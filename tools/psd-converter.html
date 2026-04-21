@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>PSD Converter - Free Online Adobe Photoshop Viewer | NestHub</title>
+    <meta name="description" content="View and convert Adobe Photoshop (PSD) files for free online. Extract high-quality PNG and JPG images from your PSD layers directly in your browser. Private and secure.">
+    <meta name="keywords" content="psd converter, online psd viewer, convert psd to png, adobe photoshop viewer online, free design tool, psd to jpg">
+    <link rel="canonical" href="https://multitool.example.com/tools/psd-converter.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .converter-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 60px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+        .upload-area:hover {
+            border-color: var(--accent-primary);
+            background-color: rgba(108, 99, 255, 0.05);
+        }
+        .upload-area i { font-size: 3.5rem; color: var(--accent-primary); opacity: 0.5; margin-bottom: 20px; }
+        
+        .psd-preview-container {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            height: 500px;
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: none;
+        }
+        .psd-layers {
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            padding: 15px;
+            overflow-y: auto;
+        }
+        .layer-item {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .layer-item:hover { border-color: var(--accent-primary); }
+        
+        .psd-canvas-wrap {
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            background-image: linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee), linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+        canvas {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .export-bar {
+            margin-top: 25px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>PSD Converter & Viewer</h1>
+            <p>Access Adobe Photoshop files without the software. View layers and export to PNG or JPG instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="converter-card">
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="psd-input" accept=".psd" style="display:none;">
+                    <i class="fas fa-file-image"></i>
+                    <h3>Select or Drag PSD File</h3>
+                    <p>Processed entirely in your browser for total privacy.</p>
+                </div>
+
+                <div class="psd-preview-container" id="preview-panel">
+                    <div class="psd-layers" id="layer-list">
+                        <h4 style="margin-bottom:15px; font-size:0.9rem;">Layers</h4>
+                        <!-- Dynamic Layers -->
+                    </div>
+                    <div class="psd-canvas-wrap">
+                        <canvas id="psd-canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="export-bar" id="export-bar">
+                    <div style="font-weight:600;"><i class="fas fa-check-circle" style="color:var(--accent-primary);"></i> PSD Loaded Successfully</div>
+                    <div style="display:flex; gap:10px;">
+                        <button id="btn-png" class="btn-sm" style="background:var(--accent-primary); color:white; border:none; padding:8px 15px; border-radius:4px; font-weight:bold; cursor:pointer;">Export PNG</button>
+                        <button id="btn-jpg" class="btn-sm" style="background:var(--bg-card); border:1px solid var(--border-color); padding:8px 15px; border-radius:4px; cursor:pointer;">Export JPG</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online PSD Converter & Viewer?</h2>
+            <p>The NestHub PSD Converter is a high-performance web utility that allows you to open, view, and transform Adobe Photoshop (PSD) documents directly in your browser. Traditionally, accessing a PSD file required a costly Adobe Creative Cloud subscription and a high-spec computer. Our tool breaks down that barrier, providing a lightweight and professional way to access design assets for developers, clients, and creative professionals who don't have Photoshop installed.</p>
+            
+            <p>Built with privacy at its core, this converter uses the <strong>PSD.js</strong> library to parse complex binary data from the Photoshop format locally on your device. Your sensitive design files are never uploaded to our servers, ensuring that your intellectual property remains 100% private and protected while you work.</p>
+
+            <h2>Key Features of Our PSD Tool</h2>
+            <p>We've focused on creating a "Photoshop-lite" experience that handles the most common tasks users need when they receive a PSD file.</p>
+            
+            <ul>
+                <li><strong>Instant Preview:</strong> High-fidelity rendering of the composite image as intended by the designer.</li>
+                <li><strong>Layer Inspection:</strong> View the internal layer structure of the PSD file to understand how the design is built.</li>
+                <li><strong>High-Resolution Export:</strong> Transform large PSD files into web-friendly PNG or JPG images without losing detail.</li>
+                <li><strong>Privacy centric:</strong> No data ever leaves your computer. We fetch nothing and store nothing.</li>
+                <li><strong>Transparency Support:</strong> Export to PNG while preserving the original alpha channels and transparent backgrounds.</li>
+                <li><strong>No Software Required:</strong> Works on Windows, macOS, Linux, and even mobile browsers without any plugins.</li>
+            </ul>
+
+            <h2>How to View and Convert PSD Files</h2>
+            <p>The process is designed for maximum efficiency. Start by dragging your `.psd` file into the upload area or click the area to browse. Our engine will immediately begin parsing the file structure—this may take a few seconds for very large, multi-gigabyte files. Once loaded, you'll see a preview of the artwork and a list of identified layers in the sidebar.</p>
+            
+            <p>To save the design for web use, use the buttons in the "Export Bar." The **Export PNG** option is perfect for designs with transparency, while **Export JPG** is ideal for photographs and detailed illustrations where you want to optimize for file size. The final result is generated at the original canvas resolution, ensuring professional quality for every export.</p>
+
+            <h2>Why is PSD.js Better than Server-Side Converters?</h2>
+            <p>Most "PSD to PNG" websites work by uploading your file to their server, where a script converts it and sends it back. This is slow, often limits file sizes, and is a security nightmare for corporate users. NestHub uses your browser's own processing power. By leveraging **Web Workers** and specialized JavaScript libraries, we provide a faster, safer, and more reliable experience that scales with your hardware.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does it support all Photoshop features?</strong><br>
+                A: We support standard layers, paths, and raw image data. Advanced features like Smart Objects, adjustment layers, or some complex layer effects may render in a simplified state compared to the native Photoshop engine.</p>
+                
+                <p><strong>Q: Can I edit the PSD here?</strong><br>
+                A: This version is a **Viewer and Converter**. For full editing capabilities, we recommend our "Creative Suite" tools coming in Batch 12.</p>
+                
+                <p><strong>Q: Is there a file size limit?</strong><br>
+                A: No hard limit. However, since the file is processed in your browser, your system's RAM is the bottleneck. Most standard designs under 200MB will load instantly.</p>
+                
+                <p><strong>Q: Can I extract specific layers?</strong><br>
+                A: The current tool provides a composite export. Individual layer extraction is a planned feature for our next update.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- PSD Lib -->
+    <script src="https://cdn.jsdelivr.net/npm/psd/dist/psd.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/psd-converter.js"></script>
+</body>
+</html>

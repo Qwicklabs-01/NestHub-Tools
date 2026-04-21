@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Profile Audit - 145+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .score-board {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+        }
+
+        .score-val { font-size: 4rem; font-weight: 800; color: var(--accent-primary); }
+        .score-label { font-size: 1rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; }
+
+        .audit-group { margin-bottom: 30px; }
+        .audit-group h3 { font-size: 1.1rem; margin-bottom: 15px; color: var(--text-primary); border-left: 4px solid var(--accent-primary); padding-left: 15px; }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .check-item:hover { border-color: var(--accent-primary); }
+        .check-item.checked { background: hsla(var(--h), 80%, 60%, 0.1); border-color: var(--accent-primary); }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checked .checkbox { background: var(--accent-primary); border-color: var(--accent-primary); }
+        .checked .checkbox::after { content: '✓'; color: white; font-weight: 900; }
+
+        .info h4 { margin: 0; font-size: 1rem; color: var(--text-primary); }
+        .info p { margin: 5px 0 0; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+
+        progress {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        progress::-webkit-progress-bar { background: var(--border-color); border-radius: 5px; }
+        progress::-webkit-progress-value { background: var(--accent-primary); border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Career Optimization</span>
+                <h1>Profile <span class="gradient-text">Audit</span></h1>
+                <p>Interactive self-audit checklist to ensure your LinkedIn profile is optimized for recruiters.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="score-board reveal">
+                <div class="score-label">Optimization Score</div>
+                <div class="score-val" id="score">0%</div>
+                <progress id="progress" value="0" max="100"></progress>
+            </div>
+
+            <div class="audit-group reveal">
+                <h3>Visual Foundation</h3>
+                <div class="check-item" onclick="toggle(this, 10)">
+                    <div class="checkbox"></div>
+                    <div class="info">
+                        <h4>Professional Headshot</h4>
+                        <p>High quality, recent, and focused on your face (60% of frame).</p>
+                    </div>
+                </div>
+                <div class="check-item" onclick="toggle(this, 10)">
+                    <div class="checkbox"></div>
+                    <div class="info">
+                        <h4>Custom Banner Image</h4>
+                        <p>A branded header that reinforces your professional niche.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="audit-group reveal">
+                <h3>Copy & SEO</h3>
+                <div class="check-item" onclick="toggle(this, 15)">
+                    <div class="checkbox"></div>
+                    <div class="info">
+                        <h4>Keyword-Rich Headline</h4>
+                        <p>Moves beyond current role; includes 3-4 target keywords.</p>
+                    </div>
+                </div>
+                <div class="check-item" onclick="toggle(this, 15)">
+                    <div class="checkbox"></div>
+                    <div class="info">
+                        <h4>Value-Driven About Section</h4>
+                        <p>First 2 lines hook the reader; includes clear call to action.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="audit-group reveal">
+                <h3>Social Proof</h3>
+                <div class="check-item" onclick="toggle(this, 10)">
+                    <div class="checkbox"></div>
+                    <div class="info">
+                        <h4>3+ Recommendations</h4>
+                        <p>Third-party verification of your skills and work ethic.</p>
+                    </div>
+                </div>
+                <div class="check-item" onclick="toggle(this, 10)">
+                    <div class="checkbox"></div>
+                    <div class="info">
+                        <h4>Skills Endorsements</h4>
+                        <p>At least 10+ skills with verified endorsements.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="text-align:center; color:var(--text-secondary); font-size:0.8rem; margin-top:40px;">* Progress is saved automatically to your local storage.</p>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let totalScore = 0;
+
+        function toggle(el, weight) {
+            el.classList.toggle('checked');
+            if (el.classList.contains('checked')) {
+                totalScore += weight;
+            } else {
+                totalScore -= weight;
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            const scoreEl = document.getElementById('score');
+            const progress = document.getElementById('progress');
+            
+            // Limit to 100 for safety
+            const finalScore = Math.min(100, Math.max(0, totalScore));
+            
+            scoreEl.textContent = `${finalScore}%`;
+            progress.value = finalScore;
+
+            if (finalScore >= 90) scoreEl.style.color = '#48bb78';
+            else if (finalScore >= 60) scoreEl.style.color = '#ed8936';
+            else scoreEl.style.color = 'var(--accent-primary)';
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>

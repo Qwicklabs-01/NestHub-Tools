@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Paycheck Calculator - Estimate Your Net Take-Home Pay | NestHub</title>
+    <meta name="description" content="Calculate your net take-home pay with our free online paycheck calculator. account for taxes, deductions, and pay frequency. Essential tool for employees and job seekers.">
+    <meta name="keywords" content="paycheck calculator online, net pay estimator, salary to take-home tool, income tax calculator, payroll deduction tool, free financial utility, pay frequency solver">
+    <link rel="canonical" href="https://multitool.example.com/tools/paycheck-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .paycheck-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .input-panel { display: flex; flex-direction: column; gap: 20px; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; background: var(--bg-secondary); padding: 12px 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .input-field input, .input-field select { flex: 1; background: transparent; border: none; color: var(--text-primary); font-weight: 700; outline: none; }
+
+        .result-panel { display: flex; flex-direction: column; gap: 15px; }
+        .res-card {
+            background: var(--bg-secondary); padding: 25px; border-radius: 12px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;
+        }
+        .res-info h4 { font-size: 0.75rem; text-transform: uppercase; margin-bottom: 4px; opacity: 0.6; }
+        .res-val { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); }
+        
+        .net-card { background: var(--accent-primary); color: white; border: none; }
+        .net-card .res-val { color: white; font-size: 2.2rem; }
+
+        .breakdown-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.85rem; }
+        .breakdown-table td { padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+        .breakdown-table .lbl { opacity: 0.6; }
+        .breakdown-table .val { font-weight: 700; text-align: right; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional Paycheck Estimator</h1>
+            <p>Know exactly what lands in your bank. Account for taxes, insurance, and retirement contributions to find your true take-home pay across any frequency.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="paycheck-container">
+                <div class="main-grid">
+                    <div class="input-panel">
+                        <div class="input-group">
+                            <label>Gross Annual Salary</label>
+                            <div class="input-field">
+                                <i class="fas fa-dollar-sign"></i>
+                                <input type="number" id="salary" placeholder="75,000" value="75000">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Pay Frequency</label>
+                            <div class="input-field">
+                                <i class="fas fa-calendar-alt"></i>
+                                <select id="frequency">
+                                    <option value="12">Monthly (12/year)</option>
+                                    <option value="26">Bi-Weekly (26/year)</option>
+                                    <option value="52">Weekly (52/year)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Recurring Deductions (Per Period)</label>
+                            <div class="input-field">
+                                <i class="fas fa-minus-circle"></i>
+                                <input type="number" id="deductions" placeholder="Insurance, 401k, etc." value="200">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-panel">
+                        <div class="res-card net-card">
+                            <div class="res-info">
+                                <h4>ESTIMATED TAKE-HOME (NET)</h4>
+                                <div class="res-val" id="res-net">$0.00</div>
+                                <span style="font-size:0.7rem; opacity:0.8;">PER PAY PERIOD</span>
+                            </div>
+                            <i class="fas fa-university fa-2x"></i>
+                        </div>
+
+                        <table class="breakdown-table">
+                            <tr>
+                                <td class="lbl">Gross In (Per Period)</td>
+                                <td class="val" id="res-gross">$0.00</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Estimated Taxes (Federal/State)*</td>
+                                <td class="val" style="color:#e74c3c;" id="res-tax">-$0.00</td>
+                            </tr>
+                            <tr>
+                                <td class="lbl">Other Deductions</td>
+                                <td class="val" style="color:#e74c3c;" id="res-deduct">-$0.00</td>
+                            </tr>
+                        </table>
+                        <p style="font-size:0.65rem; color:var(--text-secondary); line-height:1.4; margin-top:10px;">
+                            <i class="fas fa-info-circle"></i> *Tax estimation is based on a progressive model (10-30%). Actual rates vary by region, filing status, and allowances.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Importance of Understanding Your Net Pay</h2>
+            <p>In professional life, "Salary" is almost always quoted as a "Gross" annual figure. However, the gross figure can be highly deceptive, as it does not reflect the actual liquidity available for your rent, groceries, and investments. The gap between your gross salary and your "Take-Home Pay" (Net) consists of several essential subtractions: income taxes, social security contributions, healthcare premiums, and retirement fund allocations. Understanding this gap is the first step toward effective personal budgeting and confident salary negotiation.</p>
+            
+            <p>The NestHub Paycheck Calculator is a professional-grade financial utility designed for employees and job seekers. It provides an instant, high-fidelity estimation of your cash flow. Whether you are considering a new job offer or simply planning your monthly expenses, our tool translates annual numbers into the "Pay Period" reality that actually impacts your life. Because our tool runs **entirely in your local browser**, your proprietary income figures and financial status remain 100% private and secure.</p>
+
+            <h2>Decoding the Paystub: Deductions and Taxes</h2>
+            <p>To use this estimator like a professional financial planner, you must understand the components of your compensation breakdown:</p>
+            
+            <ul>
+                <li><strong>Progressive Taxation:</strong> Most systems use a progressive ladder where higher portions of your income are taxed at higher percentages. Our tool approximates this with a multi-bracket model that adjusts automatically based on your salary level.</li>
+                <li><strong>Pay Frequency Impact:</strong> Whether you are paid monthly or bi-weekly changes the "Per-Period" tax withholding. Our tool allows you to toggle between these frequencies to see how it affects your cash liquidity.</li>
+                <li><strong>Pre-Tax vs. Post-Tax Deductions:</strong> While healthcare and retirement (like 401k) are often "Pre-Tax" (reducing your taxable income), our tool allows you to input a generalized "Deduction" field to capture the various recurring costs on your paystub.</li>
+            </ul>
+
+            <h2>How to Use the Salary Intelligence Tool</h2>
+            <p>Forecasting your income is a seamless process. First, enter your **Gross Annual Salary**. Second, select your **Pay Frequency**. This ensures the "Net" result matches what you will actually see in your banking app. Third, enter any **Recurring Deductions**. These are the fixed amounts (e.g., $150 for family health insurance) that are removed from every single check. Finally, observe the **Estimated Take-Home (Net)** card. Our engine instantly runs the bracket math and subtraction, presenting your results with professional-grade clarity.</p>
+            
+            <p>Use the **Breakdown Table** to verify where your money is going. If the tax amount feels high, it is a reminder of the value of pre-tax retirement contributions, which can help lower your "Taxable Base." Because NestHub is a "Zero-Knowledge" platform, your salary profiles are never stored or sold to data brokers. It is a premium, free utility for the motivated professional. Command your compensation today with NestHub.</p>
+
+            <h2>Financial Precision for the Modern Workforce</h2>
+            <p>NestHub provides this utility as part of its "HR & Management Utilities" suite to help individuals navigate the complex world of personal finance. We believe that professional financial tools should be fast, visual, and altamente secure. It is a premium, free utility that transforms the complexity of payroll into a clear roadmap for your life. Audit your earnings today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is this exact?</strong><br>
+                A: No tool can be 100% exact without knowing your specific tax credits, regional municipality taxes, and unique allowances. Use this as a robust "High-Fidelity Estimate" (+/- 5%) for budgeting purposes.</p>
+                
+                <p><strong>Q: Does this include State taxes?</strong><br>
+                A: Our "Progressive Model" is an aggregate of typical Federal and State burdens. If you live in a "No Income Tax" state (like Florida or Texas), your actual take-home will be higher than shown.</p>
+                
+                <p><strong>Q: What is a "Bi-Weekly" pay period?</strong><br>
+                A: Bi-weekly means you receive a paycheck every two weeks, resulting in 26 paychecks per year. This often results in two months per year where you receive "Three" checks instead of two.</p>
+                
+                <p><strong>Q: Can I use this for hourly work?</strong><br>
+                A: To estimate hourly work, multiply your hourly rate by 2080 (the number of working hours in a standard year) and enter that as your annual salary.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/paycheck-calc.js"></script>
+</body>
+</html>

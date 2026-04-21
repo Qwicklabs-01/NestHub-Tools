@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Regex Tester - Real-Time Regular Expression Testing Tool | NestHub</title>
+    <meta name="description" content="Free online Regex tester and debugger. Analyze and test your regular expressions against sample text with real-time highlighting and group capturing.">
+    <meta name="keywords" content="regex tester, regular expression online, regex debugger, javascript regex test, regex highlight, match groups explorer, free developer tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/regex-tester.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .regex-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Input Layout */
+        .pattern-bar {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+        .pattern-input-wrap { flex: 1; position: relative; display: flex; align-items: center; }
+        .pattern-input-wrap span { position: absolute; left: 15px; font-family: monospace; color: var(--text-secondary); pointer-events: none; }
+        #regex-pattern {
+            width: 100%;
+            padding: 12px 15px 12px 30px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+        }
+        
+        .flags-wrap { display: flex; gap: 8px; font-size: 0.8rem; }
+        .flag-item { display: flex; align-items: center; gap: 4px; padding: 5px 10px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; }
+        .flag-item input { cursor: pointer; }
+
+        /* Testing Area */
+        .test-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 25px;
+        }
+        @media (max-width: 900px) { .test-layout { grid-template-columns: 1fr; } }
+        
+        .backdrop-wrap { position: relative; height: 400px; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: var(--bg-card); }
+        #test-data, #highlight-backdrop {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            padding: 20px;
+            margin: 0;
+            border: none;
+            background: transparent;
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-y: auto;
+        }
+        #test-data { color: var(--text-primary); z-index: 1; resize: none; caret-color: var(--text-primary); }
+        #highlight-backdrop { color: transparent; z-index: 0; pointer-events: none; }
+        mark { background-color: rgba(52, 152, 219, 0.3); color: transparent; border-radius: 2px; }
+
+        .results-sidebar {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .match-card {
+            background: var(--bg-card);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+        .match-num { font-weight: bold; color: var(--accent-primary); margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional Regex Tester</h1>
+            <p>Design and debug your regular expressions with real-time feedback. Highlight matches and inspect capture groups instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="regex-container">
+                <div class="pattern-bar">
+                    <div class="pattern-input-wrap">
+                        <span>/</span>
+                        <input type="text" id="regex-pattern" placeholder="([a-z]+)" value="([a-z]+)">
+                        <span style="left:auto; right:15px;">/</span>
+                    </div>
+                    <div class="flags-wrap">
+                        <label class="flag-item"><input type="checkbox" class="regex-flag" value="g" checked> g</label>
+                        <label class="flag-item"><input type="checkbox" class="regex-flag" value="i" checked> i</label>
+                        <label class="flag-item"><input type="checkbox" class="regex-flag" value="m"> m</label>
+                    </div>
+                </div>
+
+                <div class="test-layout">
+                    <div class="test-pane">
+                        <div style="font-size:0.8rem; font-weight:bold; margin-bottom:10px; color:var(--text-secondary);">TEST STRING</div>
+                        <div class="backdrop-wrap">
+                            <div id="highlight-backdrop"></div>
+                            <textarea id="test-data" spellcheck="false" placeholder="Enter text to test your pattern against...">The quick brown fox jumps over the lazy dog.</textarea>
+                        </div>
+                    </div>
+
+                    <div class="results-sidebar">
+                        <div style="font-size:0.8rem; font-weight:bold; margin-bottom:15px; border-bottom:1px solid var(--border-color); padding-bottom:5px;">MATCHES & GROUPS</div>
+                        <div id="match-results">
+                            <!-- Match cards injected here -->
+                            <p style="opacity:0.5; font-size:0.8rem;">Adjust pattern to see matches...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Regular Expression (Regex)?</h2>
+            <p>Regular Expressions, commonly known as Regex or Regexp, are a powerful sequence of characters that form a search pattern. Primarily used for string matching and "Find and Replace" operations, Regex is a foundational tool in programming, data science, and system administration. Whether you're validating an email address in a signup form or extracting specific transaction IDs from a bulky server log, Regex provides a mathematical language to describe complex text patterns concisely.</p>
+            
+            <p>The NestHub Regex Tester is a professional-grade development utility designed to simplify the "Trial and Error" process of building expressions. Built with high-performance **native JavaScript engines**, our tool provides real-time highlighting of matches as you type. Because all regex engine logic runs **locally in your browser**, your test data and proprietary patterns are never sent to a server, ensuring 100% privacy and security.</p>
+
+            <h2>Understanding Regex Flags and Logic</h2>
+            <p>To master regular expressions, one must understand how "Flags" modify the behavior of the search engine:</p>
+            
+            <ul>
+                <li><strong>Global (g):</strong> Instead of stopping after the first match, the engine continues to look for all occurrences throughout the text.</li>
+                <li><strong>Case-Insensitive (i):</strong> Ignores the difference between "ABC" and "abc", making your pattern more flexible.</li>
+                <li><strong>Multiline (m):</strong> Changes the behavior of `^` and `$` to match the start and end of individual lines rather than the entire string.</li>
+                <li><strong>Capture Groups `()` </strong>: These allow you to isolate specific parts of a match (e.g., extracting just the "username" from an "email@domain" pattern).</li>
+            </ul>
+
+            <h2>How to Use the Regex Debugger</h2>
+            <p>Perfecting your pattern is a seamless three-step process. First, enter your expression into the **Pattern Bar**. Don't worry about the forward slashes—our tool adds them for you. Second, provide your sample text in the **Test String** pane. You will instantly see matches highlighted in blue. Third, review the **Matches & Groups** sidebar. For every match found, our tool breaks down the "Captured Groups," allowing you to see exactly what indices and values the engine is identifying.</p>
+            
+            <p>If your regex contains an error, our tool will gracefully highlight the pattern bar in red and display a technical error message, helping you fix syntax issues like "Unterminated group" or "Invalid escape sequence" instantly. We recommend testing your patterns against both "Positive" data (text that should match) and "Negative" data (text that should not) to ensure your expressions are robust enough for production environments.</p>
+
+            <h2>Developer Privacy and Performance</h2>
+            <p>NestHub is committed to the digital sovereignty of the global developer community. Regular expressions often act on sensitive data, such as private logs or user databases. NestHub ensures that this data stays within your local environment. It's a premium, free utility that turns the complex "Black Art" of Regex into a visual, intuitive experience. Build better patterns today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Why are my matches not showing up?</strong><br>
+                A: Ensure you have the 'g' (Global) flag checked if you are looking for multiple matches. Also, check for "Quantifiers" like `*` or `+` that might be mismatched.</p>
+                
+                <p><strong>Q: Is this Regex engine the same as Python or PHP?</strong><br>
+                A: This tool uses the **JavaScript (V8) Regex engine**. While most patterns are cross-compatible, some advanced features like "Possessive Quantifiers" or certain "Lookbehinds" may vary between languages.</p>
+                
+                <p><strong>Q: Does this tool support large test files?</strong><br>
+                A: Yes. You can paste thousands of lines of text into the test pane. The V8 engine is highly optimized for rapid matching across large strings.</p>
+                
+                <p><strong>Q: What are 'Capture Groups'?</strong><br>
+                A: Capture groups are defined by parentheses `()`. They allow you to 'remember' parts of the match to use later in code (e.g., using `$1` in a replace function).</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/regex-tester.js"></script>
+</body>
+</html>

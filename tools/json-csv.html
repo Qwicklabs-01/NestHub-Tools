@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>JSON to CSV Converter - Free Online Data Transformation Tool | NestHub</title>
+    <meta name="description" content="Convert your JSON data to CSV for free online. Instantly transform complex nested JSON arrays into flat spreadsheets with our professional data converter. Secure and client-side.">
+    <meta name="keywords" content="json to csv converter, transform json to excel, online data tool, nested json flattener, free developer tool, json to spreadsheet online">
+    <link rel="canonical" href="https://multitool.example.com/tools/json-csv.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .converter-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .pane-label { font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; color: var(--text-secondary); }
+        textarea {
+            width: 100%;
+            height: 450px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            resize: none;
+            color: var(--text-primary);
+        }
+
+        .tool-bar {
+            background: var(--bg-secondary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-action {
+            padding: 10px 25px;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>JSON to CSV Converter</h1>
+            <p>Flatten your complex data structures. Convert nested JSON arrays into clean, spreadsheet-ready CSV tables instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="converter-container">
+                <div class="tool-bar">
+                    <div style="font-weight:700;">Delimiter:</div>
+                    <select id="delimiter" style="padding:8px; border-radius:4px; background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border-color);">
+                        <option value=",">Comma (,)</option>
+                        <option value=";">Semicolon (;)</option>
+                        <option value="&#9;">Tab</option>
+                    </select>
+                    <button id="btn-convert" class="btn-action">Transform to CSV</button>
+                    <button id="btn-download" style="background:none; border:1px solid var(--border-color); cursor:pointer; border-radius:6px; padding:10px 20px; display:none;"><i class="fas fa-download"></i> Save as .CSV</button>
+                </div>
+
+                <div class="main-layout">
+                    <div class="input-pane">
+                        <div class="pane-label">RAW JSON INPUT</div>
+                        <textarea id="json-input" placeholder="Paste your JSON array or object here..."></textarea>
+                    </div>
+                    <div class="output-pane">
+                        <div class="pane-label">FLATTENED CSV OUTPUT</div>
+                        <textarea id="csv-output" readonly placeholder="Result will appear here..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a JSON to CSV Converter?</h2>
+            <p>A JSON to CSV Converter is a specialized data transformation utility designed to translate the hierarchical "Key-Value" structure of JSON (JavaScript Object Notation) into the flat "Row-Column" format of CSV (Comma-Separated Values). JSON is the industry standard for transporting data between web servers and applications, but it is often difficult for humans to analyze using standard office software like Microsoft Excel or Google Sheets. By "flattening" this data into a CSV, professionals can perform deep-dive analysis, create pivot tables, and generate reports using familiar spreadsheet tools.</p>
+            
+            <p>The NestHub JSON to CSV Converter provides a professional-grade environment for handling even the most complex, nested data structures. Our engine automatically detects nested objects and arrays, creating a "Flattened" header path (e.g. `user_address_city`) to ensure that no data is lost during the translation process. As with all NestHub components, the conversion is 100% client-side, providing a secure, high-performance environment for your sensitive business data.</p>
+
+            <h2>Why Businesses Need Data Flattening</h2>
+            <p>Modern data pipelines often result in deeply nested JSON responses from APIs (like Stripe, Shopify, or Google Analytics). Manually extracting this data is time-consuming and prone to human error. Automatic conversion offers several strategic benefits:</p>
+            
+            <ul>
+                <li><strong>Interoperability:</strong> Translate data from modern APIs into a format compatible with legacy CRM systems, mailing list managers, and accounting software.</li>
+                <li><strong>Data Visualization:</strong> Most business intelligence (BI) tools and charting libraries require a flat table structure to generate accurate visualizations.</li>
+                <li><strong>Improved Collaboration:</strong> Share technical data with non-technical stakeholders (marketing, sales, executive teams) who are more comfortable working in Excel than in a code editor.</li>
+                <li><strong>Audit and Compliance:</strong> Easily scan large datasets for specific entries or anomalies using standard spreadsheet filtering and sorting functions.</li>
+            </ul>
+
+            <h2>How to Use the Data Transformation Tool</h2>
+            <p>Optimizing your data delivery is a simple three-click workflow. First, paste your JSON data into the **Raw JSON Input** pane. Our tool supports both individual objects and large arrays of objects. Second, select your **Delimiter**. While commas are the global standard, some European regions prefer semicolons for Excel compatibility. Third, click **Transform to CSV**. Our engine will recursively scan your JSON, build a unified header row, and populate the data rows.</p>
+            
+            <p>The resulting table will appear in the right-hand pane. If your JSON is valid, the **Save as .CSV** button will appear, allowing you to download the file directly to your computer. For developers working with huge datasets, we've optimized our flattening algorithm to handle thousands of rows without browser latency, ensuring a professional, uninterrupted experience.</p>
+
+            <h2>Privacy and Technical Sovereignty</h2>
+            <p>NestHub understands that JSON data often contains sensitive customer information, financial records, or proprietary product lists. That is why our converter is built to be **100% Serverless**. Your data stays in your browser's RAM throughout the entire transformation. No data is stored, and no data is transmitted to an external server. It is a premium, free utility that enables technical professionals to maintain total data sovereignty while achieving maximum productivity. Transform your data today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: What happens to nested arrays in my JSON?</strong><br>
+                A: Our "Smart Flattener" converts nested objects into dot-notated headers. For nested arrays, it serializes them into a single string within the cell to ensure the CSV maintains its row-per-object integrity.</p>
+                
+                <p><strong>Q: Does the tool handle 'null' or 'missing' values?</strong><br>
+                A: Yes. If an object in your array is missing a key found in others, the corresponding CSV cell will be left blank, maintaining a perfectly aligned table.</p>
+                
+                <p><strong>Q: Is there a maximum file size for conversion?</strong><br>
+                A: The limit is your browser's memory. Most modern systems can handle JSON files up to 10-20MB (approx. 50,000+ rows) with ease.</p>
+                
+                <p><strong>Q: Can I use this for non-English characters?</strong><br>
+                A: Absolutely. Our tool uses UTF-8 encoding for both the input analysis and the final `.csv` file export, ensuring full support for international character sets.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/json-csv.js"></script>
+</body>
+</html>

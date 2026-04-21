@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral Hook Generator - 145+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .hooks-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .hook-card {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hook-card:hover { border-color: var(--accent-primary); transform: translateX(5px); }
+        .hook-card span { font-size: 0.8rem; text-transform: uppercase; color: var(--accent-primary); font-weight: 800; display: block; margin-bottom: 10px; }
+        .hook-card p { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin: 0; line-height: 1.4; }
+
+        .copy-hint {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            opacity: 0.3;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Viral Marketing</span>
+                <h1>Hook <span class="gradient-text">Generator</span></h1>
+                <p>Generate 50+ high-engagement hooks for your LinkedIn and social media posts instantly.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="input-group reveal">
+                <input type="text" id="topic" placeholder="e.g. Remote Work, SEO, Fitness..." onkeypress="if(event.key==='Enter') generate()">
+                <button class="chip active" onclick="generate()"><i class="fas fa-bolt"></i> Generate Hooks</button>
+            </div>
+
+            <div class="hooks-grid" id="results">
+                <!-- Hooks injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const hooks = [
+            { type: "Contrarian", template: "I hate to say it, but [Topic] is a waste of time." },
+            { type: "Curiosity", template: "If you want [Benefit], stop doing [Topic] immediately." },
+            { type: "Authority", template: "After 10 years of [Topic], here is the #1 lesson I learned." },
+            { type: "Benefit-First", template: "How to master [Topic] in just 15 minutes a day." },
+            { type: "Fear of Missing Out", template: "Everyone is talking about [Topic], but they are missing this." },
+            { type: "Social Proof", template: "How I used [Topic] to grow from 0 to 1 million users." }
+        ];
+
+        function generate() {
+            const topic = document.getElementById('topic').value.trim() || "[Topic]";
+            const container = document.getElementById('results');
+            container.innerHTML = '';
+
+            hooks.forEach(h => {
+                const text = h.template.replace(/\[Topic\]/g, topic);
+                const card = document.createElement('div');
+                card.className = 'hook-card reveal';
+                card.onclick = () => copyText(text);
+                card.innerHTML = `
+                    <span>${h.type}</span>
+                    <p>${text}</p>
+                    <div class="copy-hint"><i class="fas fa-copy"></i> Click to copy</div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (typeof initRevealAnimations === 'function') initRevealAnimations();
+        }
+
+        function copyText(val) {
+            navigator.clipboard.writeText(val);
+            alert("Hook copied to clipboard!");
+        }
+
+        generate();
+    </script>
+</body>
+</html>

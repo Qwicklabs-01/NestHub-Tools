@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>NDA Generator - Professional Non-Disclosure Agreement Tool | NestHub</title>
+    <meta name="description" content="Generate a professional Non-Disclosure Agreement (NDA) instantly. Secure your business ideas and confidential information with our free legal template generator.">
+    <meta name="keywords" content="nda generator, non-disclosure agreement tool, free legal templates, business confidentiality agreement, professional nda builder, legal utility online">
+    <link rel="canonical" href="https://multitool.example.com/tools/nda-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .nda-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .form-section { margin-bottom: 35px; background: var(--bg-secondary); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
+        
+        .input-box label { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; opacity: 0.6; }
+        .input-box input, .input-box select { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); }
+
+        .preview-area { 
+            display: none; background: #fff; color: #1a1a1a; padding: 60px; border: 1px solid #ddd; position: relative; margin-top: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            font-family: 'Times New Roman', Times, serif; line-height: 1.5; font-size: 1.1rem;
+        }
+        .preview-area h2 { text-align: center; margin-bottom: 40px; text-decoration: underline; color: #000; }
+        .preview-area p { margin-bottom: 20px; }
+        .preview-area strong { font-weight: 700; }
+
+        .signature-line { margin-top: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .sig-box { border-top: 1px solid #000; padding-top: 10px; font-size: 0.9rem; }
+
+        .actions-bar { display: none; margin-top: 30px; justify-content: center; gap: 20px; }
+        
+        @media print {
+            body * { visibility: hidden; }
+            .preview-area, .preview-area * { visibility: visible; }
+            .preview-area { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; padding: 0; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional NDA Generator</h1>
+            <p>Secure your competitive edge. Generate high-quality Non-Disclosure Agreements for partnerships, hiring, or business discussions instantly in your browser. Private and secure.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="nda-container">
+                <div class="form-section">
+                    <div class="form-grid" style="margin-bottom:20px;">
+                        <div class="input-box">
+                            <label>Disclosing Party (Company/Name)</label>
+                            <input type="text" id="discloser" placeholder="e.g. Acme Hub Inc.">
+                        </div>
+                        <div class="input-box">
+                            <label>Receiving Party (Company/Name)</label>
+                            <input type="text" id="receiver" placeholder="e.g. Jane Smith">
+                        </div>
+                    </div>
+                    <div class="form-grid" style="margin-bottom:20px;">
+                        <div class="input-box">
+                            <label>Governing Law (State/Country)</label>
+                            <input type="text" id="law" placeholder="e.g. California">
+                        </div>
+                        <div class="input-box">
+                            <label>Agreement Date</label>
+                            <input type="date" id="date">
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <label>Purpose of Disclosure</label>
+                        <input type="text" id="purpose" placeholder="e.g. Discussing a potential software development partnership">
+                    </div>
+                </div>
+
+                <div style="text-align:center;">
+                    <button class="btn-wiz primary" id="btn-gen" style="padding:15px 40px; background:var(--accent-primary); color:white; border:none; border-radius:30px; cursor:pointer; font-weight:800; font-size:1.1rem;">GENERATE AGREEMENT</button>
+                    <p style="font-size:0.65rem; color:#e74c3c; margin-top:15px; font-weight:700;">
+                        <i class="fas fa-exclamation-triangle"></i> DISCLAIMER: Not legal advice. Consult an attorney before signing.
+                    </p>
+                </div>
+
+                <div class="preview-area" id="preview">
+                    <h2>NON-DISCLOSURE AGREEMENT</h2>
+                    <p>This Non-Disclosure Agreement (the "Agreement") is entered into on this <strong id="p-date">[DATE]</strong> (the "Effective Date"), by and between <strong id="p-discloser">[DISCLOSER]</strong> ("Disclosing Party") and <strong id="p-receiver">[RECEIVER]</strong> ("Receiving Party") (collectively, the "Parties").</p>
+                    
+                    <p><strong>1. Purpose:</strong> The Disclosing Party and Receiving Party wish to discuss and evaluate a potential business opportunity regarding <strong id="p-purpose">[PURPOSE]</strong> (the "Purpose"). In connection with the Purpose, the Disclosing Party may disclose certain confidential and proprietary information to the Receiving Party.</p>
+                    
+                    <p><strong>2. Confidential Information:</strong> "Confidential Information" shall mean all information disclosed by the Disclosing Party to the Receiving Party, whether orally or in writing, that is designated as confidential or that reasonably should be understood to be confidential given the nature of the information and the circumstances of disclosure.</p>
+                    
+                    <p><strong>3. Use of Confidential Information:</strong> The Receiving Party agrees to use the Confidential Information solely for the Purpose and to protect such information from unauthorized use, publication, or disclosure with the same degree of care that it uses to protect its own confidential information of a similar nature.</p>
+                    
+                    <p><strong>4. Governing Law:</strong> This Agreement shall be governed by and construed in accordance with the laws of <strong id="p-law">[LAW]</strong>, without regard to its conflict of laws principles.</p>
+                    
+                    <div class="signature-line">
+                        <div class="sig-box">
+                            BY: _________________________<br>
+                            Name: <span id="s-discloser"></span><br>
+                            Title: Disclosing Party
+                        </div>
+                        <div class="sig-box">
+                            BY: _________________________<br>
+                            Name: <span id="s-receiver"></span><br>
+                            Title: Receiving Party
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-bar" id="actions">
+                    <button id="btn-copy" style="background:var(--bg-secondary); border:1px solid var(--border-color); padding:10px 20px; border-radius:8px; cursor:pointer;"><i class="fas fa-copy"></i> Copy Text</button>
+                    <button id="btn-print" style="background:var(--accent-primary); color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;"><i class="fas fa-print"></i> Print to PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Importance of Confidentiality in Modern Business</h2>
+            <p>In the high-stakes world of entrepreneurship, innovation is your most valuable asset. Whether you have developed a groundbreaking software algorithm, a unique manufacturing process, or a strategic marketing plan, your "Trade Secrets" are what define your competitive advantage. However, to scale a business, you inevitably need to share these secrets with potential partners, employees, investors, and contractors. This creates a fundamental paradox: you must disclose your secrets to grow, but disclosure without protection is synonymous with loss of ownership. The Non-Disclosure Agreement (NDA), also known as a Confidentiality Agreement, is the legal instrument designed to resolve this paradox. It creates a binding "Trust Zone" that allows for professional transparency while ensuring that your proprietary data remains legally tethered to your authority.</p>
+            
+            <p>The NestHub Professional NDA Generator is a high-fidelity document utility designed for the speed of modern business. It allows you to generate a standardized, airtight agreement tailored to your specific engagement in seconds. Because our tool runs **entirely in your local browser**, your proprietary project names, partner identities, and agreement dates remain 100% confidential. No data is ever transmitted to a server, providing a secure sanctuary for your legal drafting.</p>
+
+            <h2>The Core Clauses of a Robust NDA</h2>
+            <p>To use this generator like a professional legal officer, you should understand the logic behind the clauses we include:</p>
+            
+            <ul>
+                <li><strong>Identification of Parties:</strong> Precisely defining who is giving and who is receiving information ensures that the legal "Veil" extends to the correct corporate entities or individuals.</li>
+                <li><strong>The "Reasonable Care" Standard:</strong> Traditional NDAs require the receiving party to protect the information with the same level of care they use for their own secrets. This creates a standard of professional duty that is recognized in courts globally.</li>
+                <li><strong>The Specific Purpose:</strong> By defining a "Purpose" (e.g., "Evaluating a merger"), you limit the use of the information. If the receiver uses your data to build a competing product, you have a clear breach of this specific clause.</li>
+                <li><strong>Governing Law:</strong> This defines which court system has jurisdiction over the agreement. Choosing a familiar jurisdiction (like your home state) simplifies any potential enforcement actions.</li>
+            </ul>
+
+            <h2>How to Generate Your Agreement</h2>
+            <p>Drafting your NDA is a seamless process. First, identify the **Disclosing and Receiving Parties**. Ensure names match their official business registrations. Second, define the **Purpose of Disclosure**. Be specific but broad enough to cover the conversation. Third, select the **Governing Law**. Fourth, click **GENERATE AGREEMENT**. Our engine instantly interpolates your data into a professional legal template designed for readability and enforcement.</p>
+            
+            <p>Observe the **Preview Area**. We use a high-contrast serif font to match the appearance of established legal documents. You can click **Print to PDF** to generate a clean, signature-ready document for your records, or **Copy Text** to move the agreement into your favorite word processor for further customization. Because NestHub is a "Zero-Knowledge" platform, your business relationships and contract terms are never tracked, saved, or indexed. It is a premium, free utility that provides enterprise-level protection for everyone. Secure your future today with NestHub.</p>
+
+            <h2>Safeguarding Innovation for Entrepreneurs</h2>
+            <p>NestHub provides this utility as part of its "Legal & Contract" suite to help the global community innovate with confidence. We believe that professional-grade legal templates should be fast, visual, and altamente secure. It is a premium, free utility that simplifies the protection of Every single idea in your mind. Shield your vision today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is this NDA legally binding?</strong><br>
+                A: When properly signed by both parties, this document is a contract. However, enforceability depends on local laws and the specific circumstances of the disclosure. We always recommend an attorney's review for high-value transactions.</p>
+                
+                <p><strong>Q: can I use this for employee hiring?</strong><br>
+                A: Yes. Many founders use a simple NDA during the interview phase before a full employment contract is signed to protect sensitive internal repositories or roadmaps.</p>
+                
+                <p><strong>Q: What is a "Mutual" NDA?</strong><br>
+                A: A mutual NDA protects both parties' information. Our tool currently generates a standard "One-Way" agreement, where one party discloses and the other receives. Mutual logic is planned for our next update.</p>
+                
+                <p><strong>Q: Where is my data saved?</strong><br>
+                A: Nowhere. The tool calculates the text in your browser's RAM and clears it once you refresh or close the page. We have no database of your agreements.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/nda-gen.js"></script>
+</body>
+</html>

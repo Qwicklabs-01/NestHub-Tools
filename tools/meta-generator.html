@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Meta Tag Generator - Create Google & Social SEO Meta Tags | NestHub</title>
+    <meta name="description" content="Generate professional SEO meta tags, OpenGraph tags, and Twitter cards for free online. Optimize your website's search and social presence with our easy-to-use meta tag creator.">
+    <meta name="keywords" content="meta tag generator, seo tag creator, opengraph generator, twitter card creator, meta description generator, free seo tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/meta-generator.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .meta-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .form-section { margin-bottom: 30px; }
+        .form-section h3 { font-size: 1.1rem; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; color: var(--text-secondary); }
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .sticky-output {
+            position: sticky;
+            top: 100px;
+        }
+        .output-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            border: 1px solid #333;
+            max-height: 500px;
+        }
+        .btn-copy {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        
+        /* Preview Simulators */
+        .preview-header { font-size: 0.9rem; font-weight: 700; margin-bottom: 15px; margin-top: 30px; display: flex; align-items: center; gap: 10px; }
+        .google-preview {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            color: #1a0dab;
+            max-width: 600px;
+        }
+        .google-preview .title { font-size: 1.25rem; text-decoration: none; display: block; margin-bottom: 4px; }
+        .google-preview .url { color: #006621; font-size: 0.85rem; margin-bottom: 4px; }
+        .google-preview .description { color: #545454; font-size: 0.85rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>SEO Meta Tag Generator</h1>
+            <p>The easiest way to generate perfectly formatted HTML meta tags for Google, Facebook, and Twitter.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="meta-container">
+                <div class="main-layout">
+                    <div class="form-pane">
+                        <div class="form-section">
+                            <h3><i class="fas fa-search"></i> Search Engine Meta</h3>
+                            <div class="input-group">
+                                <label>Site Title</label>
+                                <input type="text" id="meta-title" placeholder="e.g. My Awesome Website | Best Tools Online">
+                            </div>
+                            <div class="input-group">
+                                <label>Meta Description (Max 160 chars)</label>
+                                <textarea id="meta-description" rows="3" placeholder="A brief summary of your page for search results."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label>Meta Keywords (Comma separated)</label>
+                                <input type="text" id="meta-keywords" placeholder="tools, utility, free, online">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fab fa-facebook-square"></i> Open Graph (Facebook/LinkedIn)</h3>
+                            <div class="input-group">
+                                <label>OG Title</label>
+                                <input type="text" id="og-title" placeholder="Title for social sharing">
+                            </div>
+                            <div class="input-group">
+                                <label>OG URL</label>
+                                <input type="url" id="og-url" placeholder="https://yourwebsite.com">
+                            </div>
+                            <div class="input-group">
+                                <label>OG Image URL</label>
+                                <input type="url" id="og-image" placeholder="https://yourwebsite.com/og-image.jpg">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fab fa-twitter"></i> Twitter Cards</h3>
+                            <div class="input-group">
+                                <label>Twitter Site Handle</label>
+                                <input type="text" id="twitter-handle" placeholder="@YourBrand">
+                            </div>
+                            <div class="input-group">
+                                <label>Card Type</label>
+                                <select id="twitter-card">
+                                    <option value="summary_large_image">Summary with Large Image</option>
+                                    <option value="summary">Summary</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sticky-output">
+                        <div class="pane-label" style="font-weight:700; margin-bottom:10px;">Generated HTML Code</div>
+                        <div class="output-box" id="html-output">
+                            <!-- HTML generated here -->
+                        </div>
+                        <button id="btn-copy" class="btn-copy"><i class="fas fa-copy"></i> Copy HTML to Clipboard</button>
+
+                        <div class="preview-header"><i class="fab fa-google"></i> Google Search Preview</div>
+                        <div class="google-preview">
+                            <span class="url" id="prev-url">https://yourwebsite.com/</span>
+                            <span class="title" id="prev-title">Your Page Title Appears Here</span>
+                            <span class="description" id="prev-description">Your meta description will appear here in search engine results. Make it descriptive and engaging to increase your CTR (Click-Through Rate).</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What are SEO Meta Tags?</h2>
+            <p>Meta tags are short snippets of HTML code that communicate vital information about a webpage to search engines, social media platforms, and browsers. Although they are not visible to the average user on the front-end of the page, they live within the `<head>` section of the document. These tags tell Google what your page is about, how it should be indexed, and how it should be displayed when shared on platforms like Facebook (OpenGraph) and Twitter (Twitter Cards).</p>
+            
+            <p>The NestHub Meta Tag Generator is a professional architect for this invisible scaffolding. Leveraging modern SEO best practices, our tool allows you to build a complete, high-performance metadata suite without touching a single line of code. Whether you're launching a new blog post, a product landing page, or a corporate homepage, having correct meta tags is the foundational first step of any successful digital marketing strategy.</p>
+
+            <h2>Key Features of Our Generator</h2>
+            <p>We've combined technical precision with modern visual preview features to ensure your site looks professional in every environment.</p>
+            
+            <ul>
+                <li><strong>Search Index Optimization:</strong> Easily define your Title and Meta Description, ensuring they fit within the recommended character limits (approx. 60 for titles and 160 for descriptions).</li>
+                <li><strong>OpenGraph Support:</strong> Professional fields for Facebook and LinkedIn metadata, including OG images and URLs, to ensure your content looks "premium" when shared.</li>
+                <li><strong>Twitter Card Creator:</strong> Generate the specific tags required for Twitter's unique rich media previews, including large image support.</li>
+                <li><strong>Real-time Search Preview:</strong> See an accurate simulation of your page in a Google search results snippet as you type.</li>
+                <li><strong>Instant Code Export:</strong> Our tool generates clean, minimized HTML that you can copy and paste directly into your CMS or code editor.</li>
+                <li><strong>Zero-Knowledge Privacy:</strong> None of your proprietary business descriptions or marketing keywords are sent to our servers. All generation happens locally in your browser.</li>
+            </ul>
+
+            <h2>How to Use the Meta Tag Tool</h2>
+            <p>The process is designed for speed and accuracy. First, fill out the **Search Engine Meta** section. This is the most important part for organic traffic. Use a title that includes your primary keyword and a description that encourages a click. Second, complete the **Social Sharing** sections. By providing a high-quality OG Image URL, you ensure that your post stands out in a crowded social feed.</p>
+            
+            <p>Third, watch the **Google Search Preview** on the right update in real-time. This helps you catch awkward cropping of your title or description. Finally, once satisfied, click "Copy HTML to Clipboard." Paste this snippet into the header of your website. If you're using WordPress or a similar platform, most SEO plugins have fields where you can paste these specific values to ensure your site is fully optimized for the open web.</p>
+
+            <h2>Meta Tags and the Multi-Channel Web</h2>
+            <p>In today's multi-channel internet, your website is often consumed outside of the browser—in chat apps like Slack, in social feeds, and in search snippets. Each of these environments relies on meta tags to render a preview of your link. Without proper tags, your link might show up as a generic, unappealing URL. By using NestHub to generate these professional pointers, you're investing in your brand's "shareability" and overall digital authority. It's a free, premium utility that every web developer and marketer needs in their bookmarks.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Are meta keywords still important?</strong><br>
+                A: While Google has officially ignored meta keywords for years, some smaller search engines and internal site search tools still use them. Including a few highly relevant terms doesn't hurt.</p>
+                
+                <p><strong>Q: Why is my OG Image not showing?</strong><br>
+                A: Ensure the URL you provide is absolute (starts with `https://`) and pointing to a valid image file. Also, remember that social platforms cache these images; you may need to use their "debugger" tools to refresh the preview.</p>
+                
+                <p><strong>Q: Does this tool work with mobile SEO?</strong><br>
+                A: Yes. The tags generated are universally recognized by both desktop and mobile user-agents.</p>
+                
+                <p><strong>Q: Can I use this for a Shopify or Wix site?</strong><br>
+                A: Absolutely. While those platforms have their own editors, using our generator helps you see the "Search Preview" more accurately before you commit changes to your live site.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/meta-generator.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Ideal Weight Calculator - Compare All Top Medical Formulas | NestHub</title>
+    <meta name="description" content="Calculate your ideal body weight based on height and gender. compare results from Devine, Robinson, Miller, and Hamwi formulas. Free professional health tool.">
+    <meta name="keywords" content="ideal weight calculator, devine formula, robinson formula, miller formula, hamwi formula, healthy weight range, free health utility, body weight estimater">
+    <link rel="canonical" href="https://multitool.example.com/tools/ideal-weight.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .ideal-weight-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .main-grid { display: grid; grid-template-columns: 350px 1fr; gap: 40px; }
+        @media (max-width: 800px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .input-panel { display: flex; flex-direction: column; gap: 20px; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; background: var(--bg-secondary); padding: 12px 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .input-field input, .input-field select { flex: 1; background: transparent; border: none; color: var(--text-primary); font-weight: 700; outline: none; }
+
+        .res-table { width: 100%; border-collapse: collapse; margin-top: 20px; border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; }
+        .res-table th { background: var(--bg-secondary); text-align: left; padding: 15px; font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); }
+        .res-table td { padding: 15px; border-bottom: 1px solid var(--border-color); font-weight: 600; font-size: 1rem; }
+        .res-table tr:last-child td { border-bottom: none; }
+
+        .consensus-box {
+            background: var(--accent-primary); color: white; padding: 30px; border-radius: 15px; text-align: center; margin-bottom: 30px;
+        }
+        .consensus-val { font-size: 2.5rem; font-weight: 800; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Ideal Weight Calculator</h1>
+            <p>Define your destination. Calculate your ideal body weight using four internationally recognized clinical formulas and find the consensus range for your height.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="ideal-weight-container">
+                <div class="main-grid">
+                    <div class="input-panel">
+                        <div class="input-group">
+                            <label>Gender</label>
+                            <div class="input-field">
+                                <i class="fas fa-venus-mars"></i>
+                                <select id="gender">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Height (cm)</label>
+                            <div class="input-field">
+                                <i class="fas fa-arrows-alt-v"></i>
+                                <input type="number" id="height-cm" value="180">
+                            </div>
+                        </div>
+                        <div style="background:var(--bg-secondary); padding:20px; border-radius:12px; border:1px solid var(--border-color); font-size:0.75rem; line-height:1.6; color:var(--text-secondary);">
+                            <i class="fas fa-info-circle"></i> These formulas are based on the "Metropolitan Life Insurance" tables and modern updates for clinical drug dosing.
+                        </div>
+                    </div>
+
+                    <div class="result-area">
+                        <div class="consensus-box">
+                            <div style="font-size:0.75rem; font-weight:800; opacity:0.8; margin-bottom:10px;">CONSENSUS HEALTHY WEIGHT</div>
+                            <div class="consensus-val" id="res-range">72 - 76 kg</div>
+                        </div>
+
+                        <table class="res-table">
+                            <thead>
+                                <tr>
+                                    <th>Formula</th>
+                                    <th>Ideal Weight</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Devine (1974)</td>
+                                    <td id="res-devine">0 kg</td>
+                                </tr>
+                                <tr>
+                                    <td>Robinson (1983)</td>
+                                    <td id="res-robinson">0 kg</td>
+                                </tr>
+                                <tr>
+                                    <td>Miller (1983)</td>
+                                    <td id="res-miller">0 kg</td>
+                                </tr>
+                                <tr>
+                                    <td>Hamwi (1964)</td>
+                                    <td id="res-hamwi">0 kg</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The History of Ideal Body Weight (IBW)</h2>
+            <p>The concept of "Ideal Body Weight" (IBW) has evolved significantly over the last century. Originally developed based on mortality tables from the Metropolitan Life Insurance Company in the 1940s, IBW was designed to help insurance underwriters estimate the risk Profile of applicants. However, in the 1960s and 70s, medical researchers like Dr. Benjamin J. Devine adapted these tables into mathematical formulas for clinical use—specifically for calculating appropriate drug dosages in hospital settings (such as anesthesia and chemotherapy), where fat-soluble and water-soluble medications must be balanced against lean body mass.</p>
+            
+            <p>The NestHub Ideal Weight Calculator is a professional-grade clinical utility designed for health seekers and medical professionals. It provides a comprehensive analysis by aggregating four of the most respected formulas in physiological history. Because our tool runs **entirely in your local browser**, your private height and weight targets remain 100% confidential. No data is ever transmitted to a server, providing a secure sanctuary for your health planning.</p>
+
+            <h2>Comparing the Four Standard Formulas</h2>
+            <p>To use this calculator like a professional clinician, you should understand the slight variations in these mathematical models:</p>
+            
+            <ul>
+                <li><strong>Devine Formula (1974):</strong> The industry standard used in clinical pharmacy. It treats weight based on height increments above a "Base" of 5 feet. Most modern calculators use this as their primary output.</li>
+                <li><strong>Robinson Formula (1983):</strong> A more conservative update to the Devine model. It tends to produce slightly lower targets for men and is often cited in studies regarding general healthy weight ranges.</li>
+                <li><strong>Miller Formula (1983):</strong> Another 1983 refinement that uses slightly different coefficients. It often sits in the middle of the consensus range and is popular in academic biological research.</li>
+                <li><strong>Hamwi Formula (1964):</strong> The "Original" linear formula. While simpler, it is still used by many registered dietitians for a quick baseline estimation.</li>
+            </ul>
+
+            <h2>How to Establish Your Health Benchmarks</h2>
+            <p>Defining your target is a seamless process. First, select your **Gender**. Biological differences in bone density and muscle-to-fat ratios mean that the "Base" calculations differ by roughly 10% between males and females. Second, enter your **Height** in centimeters. Our engine works on a precision decimal scale, so even minor height variations are accounted for. Third, observe the **Consensus Box**. This provides an aggregated "Healthy Range" by looking at the lowest and highest values produced by all four formulas.</p>
+            
+            <p>Use the **Comparison Table** to see how the different models interpret your height. If you are an athlete with a higher-than-average bone density or muscle mass, you may find the higher end of the range is more realistic for your frame. Because NestHub is a "Zero-Knowledge" platform, your biometric profile is never tracked or saved. It is a premium, free utility that transforms mathematical history into a personal health roadmap. Plan your peak fitness today with NestHub.</p>
+
+            <h2>Biological Context: Beyond the Number</h2>
+            <p>While these formulas provide a valuable mathematical baseline, they do not account for muscle mass, frame size, or age. A "Large-Framed" person may have an ideal weight that is 10% higher than the Devine target, while a "Small-Framed" person may be 10% lower. This is why our tool emphasizes a **Range** rather than a single fixed digit. Always view IBW as a guide for discussion with your doctor, not an absolute rule. Empowerment comes through understanding the data behind your body. Master your metrics today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Why is there more than one formula?</strong><br>
+                A: Because different researchers used different sets of data to define "Healthy." By showing you all four, we provide a more balanced and accurate picture of what clinical science considers ideal.</p>
+                
+                <p><strong>Q: What if I am very short (under 5 feet)?</strong><br>
+                A: Most of these formulas are designed for heights above 5 feet (152.4 cm). If you enter a height below this, the results may be less accurate, as the base subtraction becomes a significant factor.</p>
+                
+                <p><strong>Q: Is this the same as BMI?</strong><br>
+                A: No. BMI measures your *current* status based on your *current* weight. The Ideal Weight Calculator tells you what your weight *should* be for your height to fall into a healthy BMI range.</p>
+                
+                <p><strong>Q: Can I use this during pregnancy?</strong><br>
+                A: No. Pregnancy fundamentally shifts the body's mass requirements. These formulas are for non-pregnant adults only.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/ideal-weight.js"></script>
+</body>
+</html>

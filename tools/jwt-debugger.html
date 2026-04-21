@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>JWT Debugger - Decode and Inspect JSON Web Tokens Online | NestHub</title>
+    <meta name="description" content="Free online JWT debugger and decoder. Inspect your JSON Web Tokens (JWT) including Header, Payload, and Signature segments. Secure, local, and privacy-first tool.">
+    <meta name="keywords" content="jwt debugger, decode jwt online, inspect json web token, jwt payload viewer, auth token inspector, base64 jwt decoder, free developer tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/jwt-debugger.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .debugger-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .pane-label { font-size: 0.8rem; font-weight: bold; margin-bottom: 15px; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between; }
+        
+        textarea {
+            width: 100%;
+            height: 500px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            resize: none;
+            color: var(--text-primary);
+        }
+
+        .decoded-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .decoded-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid #333;
+        }
+        .header-seg { border-left: 4px solid #fb015b; } /* JWT Pink */
+        .payload-seg { border-left: 4px solid #d63aff; } /* JWT Purple */
+        .signature-seg { border-left: 4px solid #00b9f1; } /* JWT Blue */
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .status-expired { background: #e74c3c; color: white; }
+        .status-valid { background: #2ecc71; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional JWT Debugger</h1>
+            <p>Decode, verify, and inspect JSON Web Tokens in a secure, local environment. Perfect for debugging authentication flows.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="debugger-container">
+                <div class="main-layout">
+                    <div class="input-pane">
+                        <div class="pane-label">
+                            RAW ENCODED TOKEN
+                            <span id="token-status" class="status-badge" style="display:none;">EXPIRED</span>
+                        </div>
+                        <textarea id="jwt-input" placeholder="Paste your JWT here (header.payload.signature)..."></textarea>
+                    </div>
+
+                    <div class="decoded-area">
+                        <div class="decoded-item">
+                            <div class="pane-label">HEADER: ALGORITHM & TOKEN TYPE</div>
+                            <pre class="decoded-box header-seg" id="jwt-header">{}</pre>
+                        </div>
+                        <div class="decoded-item">
+                            <div class="pane-label">PAYLOAD: DATA / CLAIMS</div>
+                            <pre class="decoded-box payload-seg" id="jwt-payload">{}</pre>
+                        </div>
+                        <div class="decoded-item">
+                            <div class="pane-label">SIGNATURE SEGMENT (VERIFICATION)</div>
+                            <pre class="decoded-box signature-seg" id="jwt-sig" style="color:#666;">Pasting a token will show its signature segment here...</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a JSON Web Token (JWT)?</h2>
+            <p>A JSON Web Token (JWT) is a compact, URL-safe means of representing claims to be transferred between two parties. The claims in a JWT are encoded as a JSON object that is used as the payload of a JSON Web Signature (JWS) structure or as the plaintext of a JSON Web Encryption (JWE) structure, enabling the claims to be digitally signed or integrity protected with a Message Authentication Code (MAC) and/or encrypted. In modern web development, JWTs are the industry standard for handling authentication and authorization in stateless environments, such as microservices and serverless architectures.</p>
+            
+            <p>The NestHub JWT Debugger is a professional-grade diagnostic utility designed for backend and security engineers. It allows you to instantly "crack open" a token to see its internal structure. Unlike other online decoders that might log your sensitive session tokens, NestHub is **100% Client-Side**. No data is ever sent to a server, providing a secure "Zero-Knowledge" environment for your private authentication keys and session data.</p>
+
+            <h2>Anatomy of a JWT</h2>
+            <p>A JWT typically consists of three parts separated by dots (`.`), which are Header, Payload, and Signature. Our debugger visualizes these segments with their standard industry-accepted color coding:</p>
+            
+            <ul>
+                <li><strong>Pink (Header):</strong> Contains metadata about the token, such as the signing algorithm (e.g., HS256, RS256) and the type of token (typically "JWT").</li>
+                <li><strong>Purple (Payload):</strong> This is the "Meat" of the token. It contains the claims, which are statements about an entity (typically, the user) and additional data. Claims like `sub` (subject), `iat` (issued at), and `exp` (expiration) are structural standards.</li>
+                <li><strong>Blue (Signature):</strong> To create the signature part you have to take the encoded header, the encoded payload, a secret, the algorithm specified in the header, and sign that. This is used by the receiver to verify that the message wasn't changed along the way.</li>
+            </ul>
+
+            <h2>How to Debug Your Authentication Tokens</h2>
+            <p>Inspecting a token is a simple process. First, copy the encoded JWT string from your application's network logs or database. Second, paste it into the **Raw Encoded Token** pane. Our engine will immediately split the token and perform a Base64URL decode on the segments. Third, review the **Decoded Area**. Our tool automatically identifies "Time-Based Claims" like `exp` and translates them from Unix Epoch timestamps into human-readable local dates and times.</p>
+            
+            <p>We also include an automatic **Expiration Check**. If your token has already expired according to your computer's clock, a red "EXPIRED" badge will appear in the pane header. This is a common point of failure in authentication flows and is the first thing an engineer should check. Once you're finished, you can safely clear the input. Your tokens never touch our logs, maintaining total digital sovereignty over your production secrets.</p>
+
+            <h2>Developer Privacy and Security Standards</h2>
+            <p>NestHub provides this utility to help the global developer community build more robust and secure applications. We understand that authentication tokens are high-value targets, which is why we've built this as a browser-native tool. It is a premium, free utility that simplifies the "Black Box" of JWTs for everyone from students to senior security analysts. Master your tokens today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is it safe to paste my production JWT here?</strong><br>
+                A: Yes. Because all processing happens in your browser's RAM via JavaScript, NestHub never sees or stores your data. We recommend using incognito mode if you are concerned about local browser history.</p>
+                
+                <p><strong>Q: What does 'Invalid Token' mean?</strong><br>
+                A: This usually happens if the string is missing one of the three segments (dots) or if it contains characters that are not part of the Base64URL alphabet.</p>
+                
+                <p><strong>Q: Can I verify the signature?</strong><br>
+                A: Signature verification requires your Private/Public key or Secret. For security reasons, we do not recommend pasting your private keys into any web interface. Our tool focuses on decoding the information inside.</p>
+                
+                <p><strong>Q: Why is my time-stamp showing the wrong date?</strong><br>
+                A: JWT timestamps are in UTC. Our debugger translates these to your local browser's time zone for your convenience.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/jwt-debugger.js"></script>
+</body>
+</html>

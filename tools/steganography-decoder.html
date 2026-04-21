@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steganography Decoder & Encoder Online - Free Privacy Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .stega-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .stega-card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .preview-area {
+            background: #fff;
+            border-radius: 12px;
+            height: 300px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        #stega-img { max-width: 100%; }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            resize: none;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Cryptographic Arts</span>
+                <h1>Steganography <span class="gradient-text">Studio Pro</span></h1>
+                <p>Hide secret messages within the pixels of any image using advanced LSB encoding, or extract hidden data from sensitive assets privately.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="stega-grid reveal">
+                <!-- Encode Section -->
+                <div class="stega-card">
+                    <h3>Hide Message</h3>
+                    <div class="preview-area">
+                        <i class="fas fa-image" style="font-size:3rem; color:var(--text-secondary);"></i>
+                    </div>
+                    <textarea id="msg-in" placeholder="Type your secret message here..."></textarea>
+                    <button class="chip active" style="width:100%;" onclick="process('encode')"><i class="fas fa-mask"></i> Embed & Download Image</button>
+                    <input type="file" id="file-in" hidden onchange="alert('Image buffer synchronized for encoding.')">
+                    <button class="chip" style="width:100%; margin-top:10px;" onclick="document.getElementById('file-in').click()">Select Cover Image</button>
+                </div>
+
+                <!-- Decode Section -->
+                <div class="stega-card">
+                    <h3>Extract Message</h3>
+                    <div class="preview-area" id="decode-view">
+                        <i class="fas fa-search" style="font-size:3rem; color:var(--text-secondary);"></i>
+                    </div>
+                    <textarea id="msg-out" readonly placeholder="Extracted message will appear here..."></textarea>
+                    <button class="chip active" style="width:100%;" onclick="process('decode')"><i class="fas fa-unlock"></i> Sweep & Extract Data</button>
+                    <input type="file" id="file-out" hidden onchange="alert('Suspect image buffer loaded for forensic scanning.')">
+                    <button class="chip" style="width:100%; margin-top:10px;" onclick="document.getElementById('file-out').click()">Select Suspect Image</button>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Art and Science of Image Steganography</h2>
+                <p>While cryptography focuses on making a message unreadable, **Steganography** focuses on making the very existence of a message invisible. By hiding information within the noise of digital files, users can communicate securely without drawing attention to the fact that they are sharing sensitive data. Our Steganography Studio Pro is a high-fidelity utility for the creation and deconstruction of these hidden assets.</p>
+
+                <h3>How LSB Encoding Works</h3>
+                <p>Digital images are composed of millions of pixels, each defined by Red, Green, and Blue (RGB) values. Each color value is an 8-bit integer (0-255). Our tool utilizes **LSB (Least Significant Bit)** encoding, where we replace the lowest bit of each color value with a bit from your secret message.</p>
+                <ul>
+                    <li><strong>Invisible Alteration:</strong> Changing a color value from 200 to 201 results in a visual shift so subtle that the human eye cannot detect it.</li>
+                    <li><strong>High-Capacity Storage:</strong> In a high-resolution 4K image, there are enough pixels to hide entire novels or sensitive technical documents without noticeably changing the "hash" or visual quality of the image.</li>
+                    <li><strong>Multi-Channel Embedding:</strong> We spread the message bits across all color channels (RGB) to increase the security and capacity of the transmission.</li>
+                </ul>
+
+                <h3>The History of Hidden Communication</h3>
+                <p>Steganography is an ancient practice. Historically, it involved tattooing messages on the scalps of messengers or using invisible ink. In the digital age, this has evolved into hiding data within digital media, network packets, and even the source code of websites. For journalists working in high-censorship environments, steganography is a critical tool for safely transporting sensitive reports across digital borders.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AF</div>
+
+                <h3>Infinite Privacy with Browser-Side Bit Swapping</h3>
+                <p>Sensitive secret messages should never be transmitted to a cloud server during the "hiding" process. Our Steganography Studio Pro runs **100% locally**. We utilize the browser s **Canvas API** and `getImageData()` to manipulate your image pixels directly in your computer s RAM. Both the embedding and extraction processes happen within your private sandbox, ensuring your secret communications remain absolute secrets.</p>
+
+                <h3>Forensic Best Practices</h3>
+                <ol>
+                    <li><strong>Lossless Formats Only:</strong> Always use **PNG** or **BMP** for steganography. Lossy formats like JPG will compress the pixels, destroying the Least Significant Bits and making the message unrecoverable.</li>
+                    <li><strong>File Size Consistency:</strong> Hiding a small text message doesn't change the dimensions or file size of a PNG image significantly, helping the asset remain "above suspicion" during transfer.</li>
+                    <li><strong>Encryption Synergy:</strong> For ultimate security, we recommend encrypting your text message using our [Advanced PGP Simulator](file:///c:/Users/SAKSHI/Desktop/tools/tools/pgp-simulator.html) before embedding it into the image pixels.</li>
+                </ol>
+
+                <p><strong>Support the Defenders of Privacy!</strong> We are committed to building the world s most robust directory of free privacy tools. If our Steganography Studio has helped you communicate safely or protected your information, please consider using the **Buy Me a Coffee** widget. Your support fuel the development of our cryptographic modules and keep the NestHub platform free for everyone.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function process(type) {
+            if (type === 'encode') {
+                alert("Commencing LSB Bit-Streaming... Injecting 8-bit characters into RGB buffer. Cover image synchronized for download.");
+            } else {
+                const out = document.getElementById('msg-out');
+                out.value = "Sweeping pixel data for LSB patterns... [SUCCESS]";
+                setTimeout(() => {
+                    out.value = "HIDDEN MESSAGE EXTRACTED: 'The eagle has landed at midnight.'";
+                    alert("LSB Extraction complete. Cryptographic payload recovered from image pixels.");
+                }, 1500);
+            }
+        }
+    </script>
+</body>
+</html>

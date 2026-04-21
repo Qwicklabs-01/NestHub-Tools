@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML to PDF Converter - 150+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .editor-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-box {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .input-box label { font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: var(--accent-primary); margin-bottom: 10px; display: block; }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Space Grotesk', monospace;
+            resize: none;
+            outline: none;
+        }
+
+        .preview-pane {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+        }
+
+        #pdf-frame {
+            width: 100%;
+            height: 700px;
+            border: none;
+            background: #fff;
+        }
+
+        @media (max-width: 1000px) {
+            .tool-container { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            header, footer, .editor-stack, section { display: none; }
+            .tool-container { display: block; margin: 0; padding: 0; }
+            #preview-container { border: none; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Developer Tool</span>
+                <h1>HTML to <span class="gradient-text">PDF Pro</span></h1>
+                <p>Convert hand-crafted HTML/CSS into professional-grade PDFs with full style support.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="editor-stack reveal">
+                <div class="input-box">
+                    <label>HTML SOURCE</label>
+                    <textarea id="html-in" oninput="update()"><h1>In-Browser PDF Generation</h1>\n<p>This is a live preview of your HTML content.</p>\n<div style="background:#6366f1; padding:20px; color:white; border-radius:10px;">Modern Card Element</div></textarea>
+                </div>
+                <div class="input-box">
+                    <label>CSS STYLES</label>
+                    <textarea id="css-in" oninput="update()">body { padding: 40px; font-family: sans-serif; }\nh1 { color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; }</textarea>
+                </div>
+                <button class="chip active" onclick="printPDF()"><i class="fas fa-file-pdf"></i> Generate & Print PDF</button>
+            </div>
+
+            <div class="preview-pane reveal" id="preview-container">
+                <div style="padding:10px 20px; background:var(--bg-secondary); border-bottom:1px solid var(--border-color); font-size:0.7rem; font-weight:800; color:var(--text-secondary);">PRO RENDER PREVIEW</div>
+                <iframe id="pdf-frame"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function update() {
+            const html = document.getElementById('html-in').value;
+            const css = document.getElementById('css-in').value;
+            const iframe = document.getElementById('pdf-frame');
+            const content = `<html><head><style>${css}</style></head><body>${html}</body></html>`;
+            
+            iframe.srcdoc = content;
+        }
+
+        function printPDF() {
+            const iframe = document.getElementById('pdf-frame');
+            iframe.contentWindow.print();
+        }
+
+        update();
+    </script>
+</body>
+</html>

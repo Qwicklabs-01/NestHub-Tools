@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Content Calendar - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: var(--bg-card);
+            padding: 20px 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: var(--border-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .calendar-day-header {
+            background: var(--bg-secondary);
+            padding: 15px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .calendar-day {
+            background: var(--bg-card);
+            min-height: 120px;
+            padding: 10px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .calendar-day:hover {
+            background: var(--bg-secondary);
+        }
+
+        .day-num {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .calendar-day.today .day-num {
+            color: var(--accent-primary);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.4;
+        }
+
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .event-item {
+            background: hsla(var(--h), 80%, 60%, 0.1);
+            border-left: 3px solid var(--accent-primary);
+            color: var(--accent-primary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            word-break: break-all;
+        }
+
+        .event-item:hover { filter: brightness(0.9); }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-xl);
+            width: 400px;
+            max-width: 90%;
+            border: 1px solid var(--border-color);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Strategy Tool</span>
+                <h1>Content <span class="gradient-text">Calendar</span></h1>
+                <p>Plan your social media strategy with an interactive, private content planner.</p>
+            </div>
+        </section>
+
+        <div class="calendar-header reveal">
+            <h2 id="current-month">October 2023</h2>
+            <div style="display:flex; gap:10px;">
+                <button class="chip" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                <button class="chip" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="calendar-grid reveal" id="calendar-grid">
+            <!-- Headers and Days will be injected here -->
+        </div>
+    </main>
+
+    <div class="modal" id="event-modal">
+        <div class="modal-content">
+            <h3>Add Content Idea</h3>
+            <p style="margin-bottom:15px; font-size:0.9rem; color:var(--text-secondary);">What are you planning for this day?</p>
+            <input type="text" id="event-title" placeholder="e.g., 'Instagram Reel about UI/UX'">
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button class="format-btn" onclick="closeModal()">Cancel</button>
+                <button class="chip active" onclick="saveEvent()">Save Idea</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let currentDate = new Date();
+        let events = JSON.parse(localStorage.getItem('content_calendar_events') || '{}');
+        let selectedDayKey = null;
+
+        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const monthLabel = document.getElementById('current-month');
+            grid.innerHTML = '';
+
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            monthLabel.textContent = `${monthNames[month]} ${year}`;
+
+            // Add Headers
+            ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(day => {
+                const h = document.createElement('div');
+                h.className = 'calendar-day-header';
+                h.textContent = day;
+                grid.appendChild(h);
+            });
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // Previous month tail
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            for (let i = firstDay - 1; i >= 0; i--) {
+                createDayElement(daysInPrevMonth - i, true);
+            }
+
+            // Current month
+            for (let i = 1; i <= daysInMonth; i++) {
+                createDayElement(i, false);
+            }
+
+            // Next month tail
+            const totalCells = firstDay + daysInMonth;
+            const remaining = (7 - (totalCells % 7)) % 7;
+            for (let i = 1; i <= remaining; i++) {
+                createDayElement(i, true);
+            }
+        }
+
+        function createDayElement(num, isOtherMonth) {
+            const grid = document.getElementById('calendar-grid');
+            const dayDiv = document.createElement('div');
+            dayDiv.className = `calendar-day ${isOtherMonth ? 'other-month' : ''}`;
+            
+            const dayKey = `${currentDate.getFullYear()}-${currentDate.getMonth()}-${num}`;
+            if (!isOtherMonth) {
+                dayDiv.onclick = () => openModal(dayKey);
+            }
+
+            dayDiv.innerHTML = `
+                <div class="day-num">${num}</div>
+                <div class="event-list" id="list-${dayKey}"></div>
+            `;
+
+            grid.appendChild(dayDiv);
+
+            if (!isOtherMonth && events[dayKey]) {
+                const list = dayDiv.querySelector('.event-list');
+                events[dayKey].forEach(evt => {
+                    const eDiv = document.createElement('div');
+                    eDiv.className = 'event-item';
+                    eDiv.textContent = evt;
+                    list.appendChild(eDiv);
+                });
+            }
+        }
+
+        function changeMonth(dir) {
+            currentDate.setMonth(currentDate.getMonth() + dir);
+            renderCalendar();
+        }
+
+        function openModal(key) {
+            selectedDayKey = key;
+            document.getElementById('event-modal').style.display = 'flex';
+            document.getElementById('event-title').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('event-modal').style.display = 'none';
+            document.getElementById('event-title').value = '';
+        }
+
+        function saveEvent() {
+            const title = document.getElementById('event-title').value;
+            if (title) {
+                if (!events[selectedDayKey]) events[selectedDayKey] = [];
+                events[selectedDayKey].push(title);
+                localStorage.setItem('content_calendar_events', JSON.stringify(events));
+                renderCalendar();
+            }
+            closeModal();
+        }
+
+        renderCalendar();
+    </script>
+</body>
+</html>

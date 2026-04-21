@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Keyword Permutation Generator - PPC & SEO Long-Tail Keyword Tool | NestHub</title>
+    <meta name="description" content="Free online keyword permutation generator. Combine multiple lists of words to create thousands of long-tail keyword combinations for Google Ads (PPC) and SEO.">
+    <meta name="keywords" content="keyword permutation generator, long tail keyword tool, combine keyword lists, ppc keyword builder, seo keyword mixer, google ads keyword tool, free marketing tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/keyword-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .keyword-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .lists-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 800px) { .lists-grid { grid-template-columns: 1fr; } }
+
+        .list-pane h4 { font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; }
+        textarea {
+            width: 100%; height: 250px; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);
+            background: var(--bg-secondary); color: var(--text-primary); font-family: 'Fira Code', monospace;
+            font-size: 0.85rem; resize: none;
+        }
+
+        .match-types {
+            display: flex; gap: 20px; margin-bottom: 25px; padding: 15px;
+            background: var(--bg-secondary); border-radius: 8px; font-size: 0.85rem;
+        }
+        .match-types label { cursor: pointer; display: flex; align-items: center; gap: 8px; }
+
+        .result-pane {
+            margin-top: 30px; border-top: 2px dashed var(--border-color); padding-top: 30px;
+        }
+        #result-display { width: 100%; height: 300px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Keyword Permutation Generator</h1>
+            <p>Master the art of long-tail search. Combine multiple lists of words to generate exhaustive keyword combinations for your PPC campaigns and SEO silos.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="keyword-container">
+                <div class="lists-grid">
+                    <div class="list-pane">
+                        <h4>List A (Category)</h4>
+                        <textarea id="list-a" placeholder="Best&#10;Cheap&#10;Professional"></textarea>
+                    </div>
+                    <div class="list-pane">
+                        <h4>List B (Product)</h4>
+                        <textarea id="list-b" placeholder="Running Shoes&#10;Basketball Shoes&#10;Tennis Shoes"></textarea>
+                    </div>
+                    <div class="list-pane">
+                        <h4>List C (Modifier)</h4>
+                        <textarea id="list-c" placeholder="Online&#10;Near Me&#10;For Sale"></textarea>
+                    </div>
+                </div>
+
+                <div class="match-types">
+                    <span style="font-weight:700; color:var(--text-secondary);">MATCH TYPES:</span>
+                    <label><input type="checkbox" id="m-broad" checked> Broad</label>
+                    <label><input type="checkbox" id="m-phrase"> "Phrase"</label>
+                    <label><input type="checkbox" id="m-exact"> [Exact]</label>
+                </div>
+
+                <div style="text-align:center; margin-bottom:15px;">
+                    <button class="btn-wiz primary" id="btn-generate" style="padding:12px 40px; background:var(--accent-primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:800;">Generate Combinations</button>
+                </div>
+
+                <div class="result-pane" id="result-area" style="display:none;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span id="res-count" style="font-size:0.8rem; font-weight:800; opacity:0.6;">0 COMBINATIONS GENERATED</span>
+                        <button id="btn-copy" style="background:none; border:none; color:var(--accent-primary); cursor:pointer; font-weight:700;"><i class="fas fa-copy"></i> Copy to Clipboard</button>
+                    </div>
+                    <textarea id="result-display" readonly></textarea>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is Keyword Permutation?</h2>
+            <p>Keyword permutation (also known as keyword mixing or keyword braiding) is a strategic process used by digital marketers to generate every possible combination of words from multiple relevant lists. For example, if you have a list of adjectives (Best, Online, Fast), a list of products (Coffee Maker, Espresso Machine), and a list of locations (New York, London), a permutation tool will automatically generate every combination like "Best Coffee Maker New York" and "Online Espresso Machine London." This technique is essential for building large-scale Google Ads (PPC) campaigns and comprehensive SEO content structures.</p>
+            
+            <p>The NestHub Keyword Permutation Generator is a professional-grade SEO utility designed for scale. It allows you to transform a handful of core concepts into thousands of "Long-Tail" keyword opportunities in seconds. By automating this "Cartesian Product," our tool eliminates the tedious manual labor of spreadsheet formulas, allowing you to focus on high-level strategy. Because NestHub operates **entirely in your local browser**, your proprietary keyword lists and competitive research data remain 100% private and secure.</p>
+
+            <h2>Dominating the Long-Tail Search Market</h2>
+            <p>Implementing an exhaustive keyword permutation strategy offers several competitive advantages in modern search marketing:</p>
+            
+            <ul>
+                <li><strong>Discovering Low-Competition Gems:</strong> Highly specific "long-tail" queries often have lower competition and higher intent than broad keywords. By testing every combination, you can find the "Gold Mine" keywords your competitors missed.</li>
+                <li><strong>Exhaustive PPC Coverage:</strong> Ensure that your Google Ads campaigns are triggered for every relevant variation of your service. This is particularly vital for e-commerce stores with large catalogs.</li>
+                <li><strong>SEO Content Silos:</strong> Use predicted permutations to plan your site's information architecture. Knowing every possible search query helps you build more relevant landing pages and sub-categories.</li>
+                <li><strong>Local Search Dominance:</strong> Easily combine your services with a list of target cities to ensure you capture local intent across an entire region or country.</li>
+            </ul>
+
+            <h2>How to Use the Keyword Mixer Tool</h2>
+            <p>Generating your target keyword list is a seamless process. First, populate the **Word Lists**. We provide three distinct panes (Category, Product, Modifier), though you can use them for any groupings. List A might be "Reviews," "Best," and "Compare." List B might be your specific products. Second, select your **Match Types**. If you are building a list for Google Ads, our tool can automatically wrap your permutations in quotes (" ") for phrase match or brackets ([ ]) for exact match. This saves hours of manual formatting.</p>
+            
+            <p>Third, click **Generate Combinations**. Our engine instantly runs the cross-multiplication across all active lists and renders the results in the **Result Display**. Fourth, use the **Copy to Clipboard** button to move your new keywords directly into your PPC editor or keyword research software. Because NestHub is a "Zero-Knowledge" platform, your secret niche keywords and launch strategies never leave your device. Start expanding your digital footprint today with NestHub.</p>
+
+            <h2>Professional Precision for Modern Marketers</h2>
+            <p>NestHub provides this utility as part of its "Marketing Data & Analytics" suite to help search specialists achieve maximum efficiency. We believe that professional-grade research tools should be fast, visual, and highly secure. It is a premium, free utility that transforms the complexity of keyword research into a simple mathematical operation. Scale your reach today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is there a limit to how many keywords I can generate?</strong><br>
+                A: Browser memory allows for tens of thousands of permutations. However, for the best performance and to avoid cluttering your ad campaigns, we recommend generating around 5,000-10,000 at a time.</p>
+                
+                <p><strong>Q: Does this tool check search volume?</strong><br>
+                A: This tool is a **Mixer/Generator**. To check the actual "Search Volume" or "Competition" of these generated keywords, we recommend importing them into Google Keyword Planner or a tool like Ahrefs/Semrush.</p>
+                
+                <p><strong>Q: What happens if I leave a list empty?</strong><br>
+                A: Our tool is smart enough to skip empty lists. It will only combine the lists that contain at least one word, ensuring you don't end up with broken or redundant results.</p>
+                
+                <p><strong>Q: Why should I use "Exact Match"?</strong><br>
+                A: Exact match [keyword] ensures your ad only shows when someone searches for that *exact* phrase. It is the most expensive match type but usually yields the highest ROI because it is the most relevant.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/keyword-gen.js"></script>
+</body>
+</html>

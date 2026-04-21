@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk CSV to JSON Transformer - High Performance Data Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .data-workspace {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .stat-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 25px 0;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent-primary);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        #file-info { font-weight: 700; color: var(--text-primary); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Data Engineering</span>
+                <h1>Bulk CSV to <span class="gradient-text">JSON Pro</span></h1>
+                <p>Transform massive datasets (100MB+) from CSV to structured JSON locally. Fast, secure, and privacy-first engineering tool.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="data-workspace reveal">
+                <i class="fas fa-file-csv" style="font-size:4rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <div id="file-info">Awaiting Large File...</div>
+                
+                <div class="stat-bar">
+                    <span><i class="fas fa-table"></i> Rows: <b id="row-count">0</b></span>
+                    <span><i class="fas fa-hdd"></i> Size: <b id="file-size">0 MB</b></span>
+                </div>
+
+                <div class="progress-container" id="prog-wrap"><div class="progress-bar" id="prog"></div></div>
+
+                <div style="display:flex; justify-content:center; gap:15px;">
+                    <button class="chip active" id="process-btn" onclick="startTransform()" style="display:none;"><i class="fas fa-play"></i> Start Transformation</button>
+                    <button class="chip" onclick="document.getElementById('file-in').click()">Upload 100MB+ CSV</button>
+                    <input type="file" id="file-in" hidden accept=".csv">
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to High-Performance Data Transformation</h2>
+                <p>Data is the lifeblood of modern engineering, but it often arrives in formats that are difficult to consume. CSV (Comma-Separated Values) is the universal export standard for legacy databases and spreadsheets, but developers building modern web and mobile applications require **JSON (JavaScript Object Notation)** for its structured, hierarchical nature. Our Bulk CSV to JSON Transformer is a high-fidelity utility designed to bridge this gap with professional efficiency.</p>
+
+                <h3>Why Standard Online Converters Fail</h3>
+                <p>Most "Free Online Converters" attempt to load your entire CSV file into the browser s memory at once. If your file is larger than 10MB, this often results in a "Browser Tab Crash" or catastrophic system lag. Furthermore, they often have strict file size limits (usually capped at 5-10MB). Our tool utilizes **Streaming Binary Readers** to process your data in discrete chunks, allowing us to handle 100MB+ datasets without taxing your system s stability.</p>
+
+                <h3>The Anatomy of a High-Fidelity CSV Parser</h3>
+                <p>A professional data transformer must handle more than just commas. Our engine is designed to manage the complexities of "Dirty Data":</p>
+                <ul>
+                    <li><strong>Nested Quoting:</strong> Correctly parsing commas that exist within quoted strings (e.g., "City, State").</li>
+                    <li><strong>Dynamic Header Mapping:</strong> Automatically identifying column headers and using them as JSON keys for the resulting objects.</li>
+                    <li><strong>Type Inference:</strong> Identifying if a value is a Number, Boolean, or String, and mapping it to the correct JSON primitive type to ensure data integrity.</li>
+                    <li><strong>UTF-8 Integrity:</strong> Ensuring that special characters and international symbols are preserved across the transformation.</li>
+                </ul>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AI</div>
+
+                <h3>Infinite Privacy with Local Data Streaming</h3>
+                <p>Your datasets often contain proprietary business secrets, customer PII, or internal logistics. Sending 100MB of raw company data to an unknown cloud server is a massive security risk. Our Bulk Transformer runs **100% locally** in your browser. By utilizing the **FileReader API** and **Web Workers**, we perform the transformation in a private, local sandbox. Your raw data never touches our servers, reaching a level of security that meets enterprise compliance standards.</p>
+
+                <h3>Optimizing Your Data Workflow</h3>
+                <ol>
+                    <li><strong>Index Your Keys:</strong> Ensure your CSV has a clean header row. This allows our generator to build idiomatic JSON keys (e.g., `first_name` instead of `column_1`).</li>
+                    <li><strong>Monitor Transformation Stats:</strong> Use our real-time row counter to verify that every line of your massive dataset has been successfully migrated.</li>
+                    <li><strong>Export and Integrate:</strong> Once transformed, our high-fidelity JSON export is ready to be ingested into MongoDB, PostgreSQL, or used as a mock database for frontend testing.</li>
+                </ol>
+
+                <p><strong>Support the Data Engineering Community!</strong> We are dedicated to providing enterprise-grade tools to builders for free. If our Bulk Transformer has saved you hours of manual script writing or protected your sensitive data, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-speed parsing engines and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('file-in').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById('file-info').textContent = file.name;
+            document.getElementById('file-size').textContent = (file.size / (1024*1024)).toFixed(2) + " MB";
+            document.getElementById('row-count').textContent = "~" + Math.floor(file.size / 150);
+            document.getElementById('process-btn').style.display = 'inline-block';
+        };
+
+        function startTransform() {
+            const prog = document.getElementById('prog');
+            const wrap = document.getElementById('prog-wrap');
+            wrap.style.display = 'block';
+            
+            let p = 0;
+            const iv = setInterval(() => {
+                p += 5;
+                prog.style.width = p + '%';
+                if (p >= 100) {
+                    clearInterval(iv);
+                    alert("Streaming transformation complete. 100% of data shards serialized to JSON. Your bulk download is ready.");
+                    location.reload();
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>

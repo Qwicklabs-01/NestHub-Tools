@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Hydration Calculator - Personal Daily Water Intake Tool | NestHub</title>
+    <meta name="description" content="Calculate your customized daily water intake goal. Account for body weight, exercise duration, and climate. Free hydration tool for health and performance.">
+    <meta name="keywords" content="hydration calculator online, daily water intake tool, how much water to drink, hydration for athletes, climate hydration tool, free health utility, water glass counter">
+    <link rel="canonical" href="https://multitool.example.com/tools/hydration-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .hydration-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        @media (max-width: 800px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .input-panel { display: flex; flex-direction: column; gap: 20px; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; background: var(--bg-secondary); padding: 12px 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .input-field input, .input-field select { flex: 1; background: transparent; border: none; color: var(--text-primary); font-weight: 700; outline: none; }
+
+        .res-display { text-align: center; }
+        .water-wave-box {
+            height: 250px; width: 100%; background: var(--bg-secondary); border-radius: 15px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color);
+        }
+        .wave {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(180deg, #3498db, #2980b9); transition: height 0.6s ease-in-out;
+            opacity: 0.8;
+        }
+        .total-val { position: relative; z-index: 10; font-size: 3.5rem; font-weight: 800; color: var(--text-primary); }
+        
+        .glass-counter { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 25px; }
+        .glass-icon { font-size: 1.5rem; color: #3498db; opacity: 0.3; transition: 0.3s; }
+        .glass-icon.filled { opacity: 1; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Personal Hydration Calculator</h1>
+            <p>Optimize your biological performance. Calculate your precise daily water requirement based on body mass, activity intensity, and climate factors to stay at your peak.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="hydration-container">
+                <div class="main-grid">
+                    <div class="input-panel">
+                        <div class="input-group">
+                            <label>Body Weight (kg)</label>
+                            <div class="input-field">
+                                <i class="fas fa-weight"></i>
+                                <input type="number" id="weight" value="70">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Exercise Duration (Min/Day)</label>
+                            <div class="input-field">
+                                <i class="fas fa-running"></i>
+                                <input type="number" id="activity" value="30">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Climate / Environment</label>
+                            <div class="input-field">
+                                <i class="fas fa-sun"></i>
+                                <select id="climate">
+                                    <option value="1">Normal / Cool</option>
+                                    <option value="1.15">Hot / Summer</option>
+                                    <option value="1.25">Humid / Tropical</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="background:var(--bg-secondary); padding:15px; border-radius:10px; font-size:0.7rem; color:var(--text-secondary);">
+                            <i class="fas fa-info-circle"></i> Calculation accounts for base metabolic needs + sweat loss from activity.
+                        </div>
+                    </div>
+
+                    <div class="res-display">
+                        <div class="water-wave-box">
+                            <div class="wave" id="water-wave"></div>
+                            <div class="total-val" id="res-liters">2.5</div>
+                        </div>
+                        <div style="font-size:0.8rem; font-weight:800; margin-top:10px; opacity:0.6;">LITERS PER DAY</div>
+                        
+                        <div class="glass-counter" id="glass-counter">
+                            <!-- Glasses injected here -->
+                        </div>
+                        <div style="font-size:0.7rem; margin-top:8px; opacity:0.5;">Based on 250ml standard glasses</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Biological importance of Hydration</h2>
+            <p>Water is the fundamental solvent of life. Approximately 60% of the human adult body is composed of water, which plays a vital role in nearly every physiological process, including nutrient transport, temperature regulation, joint lubrication, and cellular waste removal. Even a minor drop in hydration levels—as little as 2% of body mass—can lead to measurable declines in cognitive function, physical endurance, and metabolic efficiency. For athletes and high-performance professionals, maintaining optimal "Water Balance" is the simplest and most effective way to protect long-term health and peak productivity.</p>
+            
+            <p>The NestHub Personal Hydration Calculator is a professional-grade wellness utility designed to replace generic "8 Glasses a Day" advice with tailored, data-driven targets. Every individual has unique hydration needs based on their size, the intensity of their movement, and the environment they live in. Because our tool runs **entirely in your local browser**, your physical attributes and location details remain 100% confidential. No data is ever transmitted to a server, providing a secure sanctuary for your wellness tracking.</p>
+
+            <h2>Factors That Influence Your Water Needs</h2>
+            <p>To use this calculator like a professional sports scientist, you must account for the three primary pillars of fluid loss:</p>
+            
+            <ul>
+                <li><strong>Baseline Metabolic Requirement:</strong> Your body requires a consistent amount of water just to keep your organs functioning and your blood flowing. This is directly proportional to your total body mass.</li>
+                <li><strong>Sweat Loss from Activity:</strong> When you exercise, your body uses evaporation to cool down. Depending on the intensity, you can lose between 0.5 to 2.0 liters of fluid per hour. Our tool adds a dynamic buffer for every minute of exercise you input.</li>
+                <li><strong>Environmental Impact:</strong> In hot or humid climates, your body works harder to cool itself, increasing the rate of "Insensible Water Loss" through your skin and breath. We provide multipliers for these challenging environments.</li>
+            </ul>
+
+            <h2>How to Establish Your Daily Hydration Goal</h2>
+            <p>Setting your target is a seamless process. First, enter your **Body Weight**. This establishes the metabolic foundation of your goal. Second, enter your **Exercise Duration**. If you haven't worked out yet, enter your *planned* duration for the day. Third, select your **Climate**. Tropical or high-summer environments require significantly more fluid intake to prevent heat exhaustion. Finally, observe the **Water Wave Box**. Our engine instantly calculates your total and provides a visual representation of the volume required.</p>
+            
+            <p>Notice the **Glass Counter** at the bottom. We break your total down into standard 250ml (8oz) servings to make your goal feel manageable and trackable throughout the day. If the wave in the box feels high, try spreading your intake across the entire day rather than "Chugging" large volumes at once. Because NestHub is a "Zero-Knowledge" platform, your biometric and lifestyle data is never tracked or saved. It is a premium, free utility that transforms biological complexity into a clear, liquid roadmap for your health. Stay hydrated today with NestHub.</p>
+
+            <h2>Hydration for Elite Performance</h2>
+            <p>NestHub provides this utility as part of its "Health & Fitness" suite to empower individuals with the tools of physiological literacy. We believe that professional wellness tools should be fast, visual, and highly secure. It is a premium, free utility that simplifies the tracking of your most vital resource. Command your health today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is the "8 glasses a day" rule real?</strong><br>
+                A: It's a useful baseline, but it doesn't account for size or activity. A 100kg athlete in a desert needs far more water than a 50kg office worker in a cool climate. This tool provides the nuance required for accuracy.</p>
+                
+                <p><strong>Q: Does coffee count toward my hydration?</strong><br>
+                A: Yes. While caffeine has a mild diuretic effect, the water content in coffee and tea still contributes significantly to your daily total for most regular consumers.</p>
+                
+                <p><strong>Q: Can I drink too much water?</strong><br>
+                A: Yes. A condition called Hyponatremia can occur if you drink excessive amounts too quickly, diluting the sodium in your blood. Our tool provides a "Healthy Target," not a challenge to drink as much as possible.</p>
+                
+                <p><strong>Q: What are the signs of dehydration?</strong><br>
+                A: Common signs include dark-colored urine, dry mouth, headache, and sudden fatigue. If you feel these symptoms, use our tool to verify if you are hitting your targets.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/hydration-calc.js"></script>
+</body>
+</html>

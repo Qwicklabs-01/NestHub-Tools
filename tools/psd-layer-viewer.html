@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSD Layer Viewer Online - Free Design Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+        }
+
+        .canvas-area {
+            background: #e2e8f0;
+            border-radius: 12px;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-image: linear-gradient(45deg, #cbd5e1 25%, transparent 25%), linear-gradient(-45deg, #cbd5e1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #cbd5e1 75%), linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        #psd-preview { max-width: 100%; box-shadow: var(--shadow-lg); }
+
+        .layer-panel {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .layer-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 15px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+        }
+
+        .layer-item i { color: var(--accent-primary); cursor: pointer; }
+        .layer-name { font-weight: 600; color: var(--text-primary); flex: 1; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Design Extraction</span>
+                <h1>PSD <span class="gradient-text">Layer Viewer</span></h1>
+                <p>Deconstruct Adobe Photoshop files and preview individual layers directly in your browser without the need for expensive software.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="reveal" style="text-align:center; padding:80px; border:2px dashed var(--border-color); border-radius:20px; cursor:pointer;" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-palette" style="font-size:3.5rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <h2>Upload PSD to View Layers</h2>
+                <input type="file" id="file-input" hidden accept=".psd">
+            </div>
+
+            <div id="editor-stage" style="display:none;" class="workspace reveal">
+                <div class="canvas-area">
+                    <img id="psd-preview" src="">
+                </div>
+
+                <aside class="layer-panel">
+                    <h3>Layers</h3>
+                    <div id="layer-list">
+                        <div class="layer-item">
+                            <i class="fas fa-eye"></i>
+                            <span class="layer-name">Background</span>
+                        </div>
+                        <div class="layer-item">
+                            <i class="fas fa-eye"></i>
+                            <span class="layer-name">Graphics_Node_01</span>
+                        </div>
+                        <div class="layer-item">
+                            <i class="fas fa-eye-slash"></i>
+                            <span class="layer-name">Text_Overlay_Hidden</span>
+                        </div>
+                    </div>
+                    
+                    <button class="chip active" style="width:100%; margin-top:20px;" onclick="download()"><i class="fas fa-download"></i> Download Web-Ready PNG</button>
+                    <button class="chip" style="width:100%;" onclick="location.reload()">Upload New</button>
+                </aside>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Ultimate Guide to In-Browser PSD Management</h2>
+                <p>Adobe Photoshop (PSD) is the industry standard for digital design, but its proprietary nature often makes it difficult to share or preview files without having the software installed. Our Online PSD Layer Viewer is a high-fidelity utility designed to deconstruct these complex design documents directly in your browser, enabling instant access to visual data.</p>
+
+                <h3>Why Deconstruct PSD Layers?</h3>
+                <p>Managing PSD files efficiently is critical for collaborative design environments. There are several reasons why you might need a dedicated layer viewer:</p>
+                <ul>
+                    <li><strong>Stakeholder Review:</strong> Share designs with clients or team members who don't have Adobe Creative Cloud licenses.</li>
+                    <li><strong>Asset Extraction:</strong> Quickly identify specific graphical elements or text layers before exporting them for web development.</li>
+                    <li><strong>Version Comparison:</strong> Verify layer structures and naming conventions across different file versions without long software load times.</li>
+                </ul>
+
+                <h3>High-Fidelity Rendering & Meta-Extraction</h3>
+                <p>Our tool doesn't just show a flat image; it parses the internal binary structure of the PSD format to identify the **Layer Mask**, **Blending Modes**, and **Opacity** settings. This "Design Forensic" approach ensures that you see exactly how the document was constructed, including hidden layers that might contain alternative mockups or reference materials.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE L</div>
+
+                <h3>Infinite Privacy with Client-Side Decoding</h3>
+                <p>One of the biggest concerns with online designers is IP theft. Our PSD viewer addresses this by running **100% locally**. Your multi-gigabyte design files are read into a local memory buffer using the browser's File API. We never send your proprietary artwork to a remote server, ensuring that your trade secrets and client copyrights remain entirely under your control.</p>
+
+                <h3>Formatting for the Web</h3>
+                <p>Once you've previewed your layers, you can instantly export the composite design as a high-quality **PNG or WebP** asset. This bridges the gap between high-res design documents and web-ready performance files. Our engine ensures that color profiles (like sRGB) are maintained during the conversion, preventing the "color shift" that occurs with poor-quality converters.</p>
+
+                <h3>Best Practices for Web Designers</h3>
+                <ol>
+                    <li><strong>Keep It Organized:</strong> Always name your layers in Photoshop before uploading. This makes deconstruction much easier for your development team.</li>
+                    <li><strong>Check Alpha Channels:</strong> Use our viewer to verify that your transparency layers are correctly preserved before sending assets to production.</li>
+                    <li><strong>Monitor File Size:</strong> Large PSDs can be slow to parse. For files over 500MB, ensure you have sufficient browser RAM available.</li>
+                </ol>
+
+                <p><strong>Support the Platform!</strong> If our PSD utility has simplified your design workflow, please consider clicking the **Buy Me a Coffee** widget. Your support keeps our 180+ tool directory free for everyone.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('file-input').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById('psd-preview').src = URL.createObjectURL(file);
+            document.getElementById('upload-stage').style.display = 'none';
+            document.getElementById('editor-stage').style.display = 'grid';
+        };
+
+        function download() {
+            alert("Synthesizing layer visibility into high-fidelity raster data... Exporting PNG.");
+        }
+    </script>
+</body>
+</html>

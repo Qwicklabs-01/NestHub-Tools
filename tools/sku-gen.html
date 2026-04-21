@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>SKU Generator - Professional Inventory Identification Tool | NestHub</title>
+    <meta name="description" content="Free online SKU generator. Create standardized stock keeping units for your products. Ideal for Shopify, Amazon, and warehouse inventory management.">
+    <meta name="keywords" content="sku generator online, stock keeping unit tool, inventory id builder, product code generator, e-commerce inventory tool, free warehouse tool, barcode id generator">
+    <link rel="canonical" href="https://multitool.example.com/tools/sku-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .sku-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .schema-builder {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        .segment-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .segment-item {
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .segment-item input {
+            padding: 6px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-secondary); color: var(--text-primary); font-size: 0.8rem; width: 100px;
+        }
+
+        .preview-bar {
+            text-align: center; margin: 30px 0; padding: 20px; background: rgba(52, 152, 219, 0.05); border: 2px dashed var(--accent-primary); border-radius: 12px;
+        }
+        #sku-preview { font-size: 2rem; font-weight: 800; color: var(--accent-primary); letter-spacing: 2px; }
+
+        .sku-table {
+            width: 100%; border-collapse: collapse; margin-top: 30px; border: 1px solid var(--border-color);
+        }
+        .sku-table th { background: var(--bg-secondary); text-align: left; padding: 12px; font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); }
+        .sku-table td { padding: 12px; border-bottom: 1px solid var(--border-color); font-family: monospace; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional SKU Generator</h1>
+            <p>Standardize your inventory. Create meaningful Stock Keeping Units (SKUs) for your product catalog to streamline shipping, tracking, and warehouse operations.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="sku-container">
+                <div class="schema-builder">
+                    <div style="font-size:0.75rem; font-weight:800; color:var(--text-secondary); margin-bottom:15px; text-transform:uppercase;">Build Your SKU Schema</div>
+                    <div class="segment-list" id="segment-list">
+                        <!-- Segment items added here -->
+                        <div class="segment-item">
+                            <label style="font-size:0.6rem; font-weight:bold;">BRAND</label>
+                            <input type="text" class="sku-seg" value="MT" maxlength="4">
+                        </div>
+                        <div class="segment-item">
+                            <label style="font-size:0.6rem; font-weight:bold;">COLOR</label>
+                            <input type="text" class="sku-seg" value="BLK" maxlength="3">
+                        </div>
+                        <div class="segment-item">
+                            <label style="font-size:0.6rem; font-weight:bold;">SIZE</label>
+                            <input type="text" class="sku-seg" value="LRG" maxlength="3">
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button id="btn-add-seg" style="padding:8px 15px; background:none; border:1px solid var(--border-color); border-radius:6px; cursor:pointer; font-size:0.75rem;"><i class="fas fa-plus"></i> Add Segment</button>
+                    </div>
+                </div>
+
+                <div class="preview-bar">
+                    <div style="font-size:0.7rem; font-weight:800; margin-bottom:8px; opacity:0.6;">SKU PREVIEW</div>
+                    <div id="sku-preview">MT-BLK-LRG</div>
+                </div>
+
+                <div style="display:flex; justify-content:center; gap:15px;">
+                    <button class="btn-wiz primary" id="btn-add-table" style="padding:12px 30px; background:var(--accent-primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:800;">Add to List</button>
+                    <button class="btn-wiz" id="btn-export" style="padding:12px 20px; background:none; border:1px solid var(--border-color); color:var(--text-secondary); border-radius:6px; cursor:pointer; font-weight:700;">Export CSV</button>
+                </div>
+
+                <table class="sku-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Generated SKU</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sku-tbody">
+                        <!-- Table rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is an SKU?</h2>
+            <p>SKU stands for "Stock Keeping Unit." It is a unique alphanumeric identifier used by retailers to identify and track inventory or services. Unlike a UPC (Universal Product Code) or EAN barcode, which is standard across all retailers globally for a specific product, an SKU is usually internal to a specific business. A well-designed SKU system provides instant information about a product's attributes—such as brand, style, color, and size—without needing to open the product's database record. This makes SKUs essential for efficient warehouse picking, inventory reconciliation, and multichannel sales management.</p>
+            
+            <p>The NestHub Professional SKU Generator is a high-utility organizational tool designed for e-commerce entrepreneurs. It allows you to build a logical "Schema" for your product identifiers, ensuring that your inventory naming remains consistent as your business scales. Because our tool runs **entirely in your local browser**, your proprietary product structures and vendor codes remain 100% private. No data is ever transmitted to a server, providing a secure sanctuary for your inventory logistics.</p>
+
+            <h2>The Anatomy of a High-Performance SKU</h2>
+            <p>To use this SKU builder like a professional logistics manager, you should follow standard industry best practices for your schema:</p>
+            
+            <ul>
+                <li><strong>Start with the Broadest Category:</strong> A good SKU usually starts with a code for the brand or high-level category (e.g., `APP` for Apparel).</li>
+                <li><strong>Use Alphanumeric Characters:</strong> Avoid using special characters like `@`, `#`, or `*`, as these can cause errors in spreadsheet software or barcode printers. Our tool focuses on clean alphanumeric segments.</li>
+                <li><strong>Consistent Length:</strong> Try to keep your SKUs within a similar character count (e.g., 8-12 characters). This makes your inventory lists easier to read and scan.</li>
+                <li><strong>Human-Readable:</strong> A code like `NIKE-RED-LRG` is much more valuable than a random string like `739201-AX`. It allows your staff to quickly verify if they have the right item in hand during the fulfillment process.</li>
+            </ul>
+
+            <h2>How to Generate Your Inventory Library</h2>
+            <p>Standardizing your catalog is a seamless process. First, define your **SKU Schema**. Use the "Add Segment" button to create as many attributes as your product requires. We recommend segments for Brand, Category, and Varient (Color/Size). Second, adjust the **Segment Values**. As you type into the segment boxes, the **SKU Preview** will update in real-time, showing how the final identifier will look. Third, click **Add to List**. This "Saves" the current SKU into a temporary session table below.</p>
+            
+            <p>Repeat this process for all your product variations. Once your list is complete, use the **Export CSV** button to download a standardized file. This file can be imported directly into platforms like Shopify, Amazon Seller Central, or Woocommerce, saving you hours of manual data entry. Because NestHub is a "Zero-Knowledge" platform, your product catalog details are purged the moment you close the tab. This is the professional standard for fast, secure, and intuitive inventory management. Organize your warehouse today with NestHub.</p>
+
+            <h2>Operational Excellence for Modern Brands</h2>
+            <p>NestHub provides this utility as part of its "E-commerce Utilities" suite to help the global community of entrepreneurs scale with precision. We believe that professional-grade logistics tools should be fast, visual, and highly secure. It is a premium, free utility that transforms the chaos of inventory into a structured, scalable system. Master your logistics today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Should I use my SKU as my Barcode?</strong><br>
+                A: While you *can* print your SKU as a barcode (like Code 39) for internal use, for retail selling, you will likely need a GS1-standard EAN or UPC code. Use our "Barcode Generator" for that purpose.</p>
+                
+                <p><strong>Q: Can I use dashes or underscores?</strong><br>
+                A: Yes. Dashes (-) are the industry standard for separating SKU segments as they are highly readable and safe for almost all software systems.</p>
+                
+                <p><strong>Q: Why is my SKU list gone after I refresh?</strong><br>
+                A: To maintain 100% privacy, we do not store your product catalog on a server. Always use the "Export CSV" feature to save your work before closing the session.</p>
+                
+                <p><strong>Q: Is there a maximum SKU length?</strong><br>
+                A: Most e-commerce platforms allow up to 40 characters, but for operational efficiency, we recommend keeping SHUs under 15 characters.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/sku-gen.js"></script>
+</body>
+</html>

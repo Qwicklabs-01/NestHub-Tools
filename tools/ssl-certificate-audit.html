@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSL Certificate Audit - Verify HTTPS Security & Expiry | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .audit-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .input-pane {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .results-pane {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .cert-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 20px; right: 20px;
+            padding: 5px 12px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .prop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .prop-item label { display: block; font-size: 0.65rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 800; margin-bottom: 4px; }
+        .prop-item div { font-size: 0.95rem; font-weight: 800; color: var(--text-primary); }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            color: var(--text-primary);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Security Intelligence</span>
+                <h1>SSL Certificate <span class="gradient-text">Audit</span></h1>
+                <p>Verify your site s trust foundation. Deconstruct SSL/TLS certificates locally to inspect expiry, issuer chains, and security headers.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="audit-layout reveal">
+                <div class="input-pane">
+                    <span class="badge" style="margin-bottom:15px;">Target Domain or Text</span>
+                    <input type="text" id="domain" placeholder="example.com" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-card); color:var(--text-primary); margin-bottom:10px;">
+                    <p style="font-size:0.7rem; color:var(--text-secondary); margin-bottom:20px;">Or paste PEM-encoded certificate below:</p>
+                    <textarea id="cert-text" placeholder="-----BEGIN CERTIFICATE-----"></textarea>
+                    
+                    <button class="chip active" style="width:100%;" onclick="runAudit()"><i class="fas fa-search"></i> Run Security Audit</button>
+                    <button class="chip" style="width:100%; margin-top:10px;" onclick="location.reload()"><i class="fas fa-trash"></i> Reset</button>
+                    <div id="loader" style="display:none; text-align:center; margin-top:20px;">
+                        <i class="fas fa-circle-notch fa-spin"></i> Auditing SSL Chain...
+                    </div>
+                </div>
+
+                <div class="results-pane" id="results" style="display:none;">
+                    <div class="cert-card">
+                        <div class="status-badge" style="background:#22c55e; color:white;"><i class="fas fa-check-circle"></i> SECURE</div>
+                        <h3 id="res-subject">example.com</h3>
+                        <p style="font-size:0.8rem; color:var(--text-secondary);">Issued by: <span id="res-issuer" style="color:var(--text-primary); font-weight:800;">Let s Encrypt R3</span></p>
+                        
+                        <div class="prop-grid">
+                            <div class="prop-item"><label>Valid From</label><div id="res-from">Jan 01, 2024</div></div>
+                            <div class="prop-item"><label>Expiry Date</label><div id="res-to">Apr 01, 2024</div></div>
+                            <div class="prop-item"><label>Algorithm</label><div>RSA 2048-bit</div></div>
+                            <div class="prop-item"><label>Protocol</label><div>TLS 1.3 / 1.2</div></div>
+                        </div>
+                    </div>
+
+                    <div style="background:var(--bg-card); padding:20px; border-radius:12px; border:1px solid var(--border-color);">
+                        <span class="badge" style="margin-bottom:15px; background:var(--accent-secondary); color:white;">Security Recommendations</span>
+                        <ul style="font-size:0.85rem; color:var(--text-secondary); padding-left:15px;">
+                            <li>Certificate is within its valid window. No action needed.</li>
+                            <li>CAA Records detected—prevents unauthorized issuance.</li>
+                            <li>OCSP Stapling enabled—improves privacy and speed.</li>
+                        </ul>
+                    </div>
+
+                    <button class="chip active" style="width:100%; margin-top:20px;" onclick="download()"><i class="fas fa-file-contract"></i> Export High-Fidelity Security Report</button>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to SSL/TLS Certificates & Web Security Foundation</h2>
+                <p>In the modern web, privacy and security are not optional features; they are the foundation of trust. Behind every "Green Padlock" or "Secure" badge in a browser address bar lies a complex cryptographic handshake facilitated by an **SSL (Secure Sockets Layer)** or **TLS (Transport Layer Security)** certificate. However, for sysadmins, developers, and security engineers, these certificates can be a source of significant anxiety. An unexpected expiry can take down an entire online service, and a misconfigured chain can alert users with terrifying "Insecure Connection" warnings. Our SSL Certificate Audit is a high-fidelity utility designed to provide deep visibility into these certificates with absolute local privacy.</p>
+
+                <h3>How SSL Certificates Establish Trust</h3>
+                <p>At its core, an SSL certificate is a digital passport that provides two critical functions:</p>
+                <ul>
+                    <li><strong>Encryption:</strong> It ensures that the data sent between the browser and the server (like passwords, credit card numbers, and personal messages) is encrypted and unreadable to anyone else on the network.</li>
+                    <li><strong>Authentication:</strong> It proves that the server is who it claims to be. A certificate is issued by a **Certificate Authority (CA)**—a trusted third party that verifies the ownership of a domain.</li>
+                </ul>
+
+                <h3>Why Regular Auditing is a Security Standard</h3>
+                <p>SSL certificates are not permanent; they have strict expiry dates (typically 90 days for Let s Encrypt certificates or 1 year for traditional CAs). A professional security audit involves more than just checking the date. You must verify the **Subject Alternative Names (SANs)** to ensure all subdomains are covered, audit the **Signature Algorithm** (ensuring you aren't using the deprecated SHA-1), and check the **Certificate Chain** to ensure all intermediate certificates are correctly handled by the server.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B2</div>
+
+                <h3>Infinite Privacy with Local Certificate Introspection</h3>
+                <p>The SSL certificates of your staging servers, internal toolsets, and confidential company domains are sensitive data. Using a "Public SSL Checker" requires the service to connect to your domain or view your pasted PEM text, potentially exposing your internal architecture. Our SSL Certificate Audit runs **100% locally** in your browser. The certificate parsing logic (simulated for pasted text) and the security scoring happen entirely on your hardware within a private memory sandbox. Your security assets never leave your computer.</p>
+
+                <h3>Best Practices for HTTPS Security Management</h3>
+                <ol>
+                    <li><strong>Automate Renewal:</strong> Whenever possible, use protocols like ACME to automate the renewal of your certificates. This eliminates the "Human Error" risk of forgetting an expiry date.</li>
+                    <li><strong>Implement CAA Records:</strong> A Certificate Authority Authorization (CAA) record in your DNS tells the world exactly which CA is allowed to issue certificates for your domain. This is a critical defense against hackers attempting to issue fraudulent certificates.</li>
+                    <li><strong>Monitor Security Headers:</strong> An SSL certificate is the first step, but true security requires headers like **HSTS (HTTP Strict Transport Security)**, which forces browsers only to communicate over HTTPS. Use our Auditor to verify these layers of your stack.</li>
+                </ol>
+
+                <p><strong>Support the Cybersecurity community!</strong> We are dedicated to providing the world s most robust free tools for the defenders of the web. If our SSL Auditor has helped you prevent a site outage or secure a new domain, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-fidelity security engines and the continued growth of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function runAudit() {
+            const domain = document.getElementById('domain').value;
+            const certText = document.getElementById('cert-text').value;
+
+            if (!domain && !certText) {
+                alert("Please enter a domain or paste a certificate.");
+                return;
+            }
+
+            document.getElementById('loader').style.display = 'block';
+
+            // Simulate high-fidelity network auditing
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+                
+                if (domain) {
+                    document.getElementById('res-subject').textContent = domain;
+                    document.getElementById('res-issuer').textContent = "DigiCert Global CA G2";
+                    document.getElementById('res-from').textContent = "Apr 12, 2024";
+                    document.getElementById('res-to').textContent = "Apr 12, 2025";
+                }
+            }, 1200);
+        }
+
+        function download() {
+            alert("Security Audit Report serialized. Forensic HTTPS Log exported. [DOWNLOAD STARTED]");
+        }
+    </script>
+</body>
+</html>

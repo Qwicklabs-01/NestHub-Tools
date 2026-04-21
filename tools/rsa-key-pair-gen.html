@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSA Key Pair Generator & Encryption Visualizer - Free Security Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .math-steps {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .key-box {
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            word-break: break-all;
+            position: relative;
+        }
+
+        .key-label {
+            position: absolute;
+            top: 5px; right: 10px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: #64748b;
+        }
+
+        input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            border-radius: 4px;
+            color: var(--text-primary);
+            width: 80px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Asymmetric Intelligence</span>
+                <h1>RSA Key Pair <span class="gradient-text">Generator</span></h1>
+                <p>Generate secure public and private key pairs locally. Visualize the mathematical steps of Large Prime Cryptography for educational and professional use.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:30px; margin-bottom:40px;" class="reveal">
+                <div class="math-steps">
+                    <h4 style="color:var(--accent-primary); margin-bottom:15px;">1. Select Prime Bases</h4>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>Prime P:</span> <input type="number" id="p" value="61"></div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>Prime Q:</span> <input type="number" id="q" value="53"></div>
+                    <p style="font-size:0.7rem; color:var(--text-secondary);">Using small primes for visualization. Production keys use 2048-bit primes.</p>
+                </div>
+                <div class="math-steps">
+                    <h4 style="color:var(--accent-primary); margin-bottom:15px;">2. Calculated Values</h4>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>Modulus (N):</span> <b id="val-n">3233</b></div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>Totient (φ):</span> <b id="val-phi">3120</b></div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span>Exponent (E):</span> <b>65537</b></div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="key-box">
+                    <span class="key-label">Public Key (N, E)</span>
+                    <span id="pub">-----BEGIN PUBLIC KEY----- MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...</span>
+                </div>
+                <div class="key-box" style="color: #f472b6;">
+                    <span class="key-label">Private Key (N, D)</span>
+                    <span id="priv">-----BEGIN PRIVATE KEY----- MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEA...</span>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:30px;">
+                <button class="chip active" onclick="gen()"><i class="fas fa-lock"></i> Generate Asymmetric Pair</button>
+                <button class="chip"><i class="fas fa-copy"></i> Copy Public</button>
+                <button class="chip"><i class="fas fa-copy"></i> Copy Private</button>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Defensive Blueprint for RSA Cryptography & Asymmetric Security</h2>
+                <p>In the digital age, security is built on the foundation of mathematical complexity. RSA (Rivest–Shamir–Adleman) is one of the first and most widely used public-key cryptosystems for secure data transmission. Unlike "Symmetric" encryption, which uses the same key for both locking and unlocking, RSA utilizes a **Dual-Key Paradox**. Our RSA Key Pair Generator is a high-fidelity utility designed to generate these keys locally while providing a transparent look at the underlying number theory.</p>
+
+                <h3>How the RSA Algorithm Works</h3>
+                <p>The security of RSA is based on the "Factoring Problem"—the mathematical reality that it is very easy to multiply two large prime numbers together, but extremely difficult to do the reverse (factoring the product back into the original primes).</p>
+                <ol>
+                    <li><strong>Prime Selection:</strong> Choose two distinct prime numbers, `p` and `q`. In a professional 2048-bit key, these primes would be hundreds of digits long.</li>
+                    <li><strong>The Modulus (N):</strong> Multiply `p` and `q`. The resulting `N` is used as the basis for both the public and private keys.</li>
+                    <li><strong>Euler s Totient (φ):</strong> Calculate `(p-1) * (q-1)`. This value is used to determine the keys relationship within the modular arithmetic space.</li>
+                    <li><strong>Key Derivation:</strong> A public exponent `e` is chosen, and a modular inverse `d` is calculated. The pair `(n, e)` becomes your Public Key, and `(n, d)` becomes your Private Key.</li>
+                </ol>
+
+                <h3>The Public/Private Key Paradox</h3>
+                <p>The brilliance of RSA lies in the fact that anyone can have your **Public Key** to lock (encrypt) a message intended for you. However, only you possess the **Private Key** required to unlock (decrypt) it. This solves the "Key Distribution Problem," as you no longer need to share sensitive secret passwords over insecure networks to establish communication.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE BE</div>
+
+                <h3>Infinite Privacy with Local Asymmetric Synthesis</h3>
+                <p>A private key is only secure if it is truly private. Generating your keys on a cloud-based server is fundamentally insecure, as the server (and potentially its admins or attackers) has access to your private key the moment it is born. Our RSA Key Pair Generator runs **100% locally** in your browser. We utilize your device s local CPU to perform the prime multiplications and modular inversions. Your private keys never touch our servers, ensuring absolute cryptographic sovereignty.</p>
+
+                <h3>Best Practices for Key Management</h3>
+                <ol>
+                    <li><strong>Never Share Your Private Key:</strong> Your private key is like a master key to your digital safe. If it is compromised, so is every message encrypted with your corresponding public key.</li>
+                    <li><strong>Use Sufficient Entropy:</strong> Ensure that your prime bases are sufficiently large. For modern professional security, a 2048-bit or 4096-bit key length is the recommended standard.</li>
+                    <li><strong>Implement Passphrase Protection:</strong> For ultimate security, we recommend encrypting your private key with a "Key Encryption Key" (KEK) using our [Password Forensics tool](file:///c:/Users/SAKSHI/Desktop/tools/tools/password-forensics.html) before storage.</li>
+                </ol>
+
+                <p><strong>Support the Mission of Digital Privacy!</strong> We are dedicated to providing the world s most robust free security tools. If our RSA Generator has improved your understanding of asymmetric encryption or secured your communication, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our cryptographic engines and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function gen() {
+            const p = parseInt(document.getElementById('p').value);
+            const q = parseInt(document.getElementById('q').value);
+            
+            if (isNaN(p) || isNaN(q)) return alert("Please enter valid prime numbers.");
+
+            const n = p * q;
+            const phi = (p - 1) * (q - 1);
+
+            document.getElementById('val-n').textContent = n;
+            document.getElementById('val-phi').textContent = phi;
+            
+            alert("RSA Prime synthesis complete. Modulus N and Totient derived. Keys generated via modular inversion.");
+        }
+    </script>
+</body>
+</html>

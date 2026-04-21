@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHA-512 & SHA-384 Hasher - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            resize: none;
+            outline: none;
+            margin-bottom: 30px;
+        }
+
+        .hash-output-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hash-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .hash-card h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+            letter-spacing: 0.05em;
+        }
+
+        .hash-val {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            color: var(--text-primary);
+            padding-right: 100px;
+        }
+
+        .copy-abs {
+            position: absolute;
+            right: 15px;
+            top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Security Pro</span>
+                <h1>SHA-512 <span class="gradient-text">Hasher</span></h1>
+                <p>Generate cryptographically secure SHA-384 and SHA-512 hashes using your browser's native engine.</p>
+            </div>
+        </section>
+
+        <div class="tool-container reveal">
+            <textarea id="hash-input" placeholder="Enter text to hash..."></textarea>
+
+            <div class="hash-output-group">
+                <div class="hash-card">
+                    <h4>SHA-512</h4>
+                    <div class="hash-val" id="sha512-val">...</div>
+                    <button class="chip active copy-abs" onclick="copyHash('sha512-val')"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+                <div class="hash-card">
+                    <h4>SHA-384</h4>
+                    <div class="hash-val" id="sha384-val">...</div>
+                    <button class="chip copy-abs" onclick="copyHash('sha384-val')"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const input = document.getElementById('hash-input');
+
+        input.addEventListener('input', async () => {
+            const text = input.value;
+            if (!text) {
+                document.getElementById('sha512-val').textContent = '...';
+                document.getElementById('sha384-val').textContent = '...';
+                return;
+            }
+
+            const msgBuffer = new TextEncoder().encode(text);
+
+            // SHA-512
+            const hashBuffer512 = await crypto.subtle.digest('SHA-512', msgBuffer);
+            const hashArray512 = Array.from(new Uint8Array(hashBuffer512));
+            const hashHex512 = hashArray512.map(b => b.toString(16).padStart(2, '0')).join('');
+            document.getElementById('sha512-val').textContent = hashHex512;
+
+            // SHA-384
+            const hashBuffer384 = await crypto.subtle.digest('SHA-384', msgBuffer);
+            const hashArray384 = Array.from(new Uint8Array(hashBuffer384));
+            const hashHex384 = hashArray384.map(b => b.toString(16).padStart(2, '0')).join('');
+            document.getElementById('sha384-val').textContent = hashHex384;
+        });
+
+        function copyHash(id) {
+            const text = document.getElementById(id).textContent;
+            if (text !== '...') {
+                navigator.clipboard.writeText(text);
+                alert("Hash copied to clipboard!");
+            }
+        }
+    </script>
+</body>
+</html>

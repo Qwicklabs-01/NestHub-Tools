@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Book Reader - Free Online eBook & PDF Reader | NestHub</title>
+    <meta name="description" content="Read EPUB and PDF books online with our free Book Reader tool. Features dark mode, font size controls, and professional reading interface. Private and serverless.">
+    <meta name="keywords" content="book reader online, free epub reader, pdf reader online, read books in browser, ebook viewer">
+    <link rel="canonical" href="https://multitool.example.com/tools/book-reader.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .reader-wrapper {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 800px;
+            box-shadow: var(--shadow-soft);
+        }
+        .reader-toolbar {
+            padding: 10px 20px;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+        .reader-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .reader-controls button {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        .reader-controls button:hover { border-color: var(--accent-primary); }
+        
+        .main-reader-area {
+            flex: 1;
+            display: flex;
+            height: 700px;
+            background-color: #f4f4f4;
+        }
+        .reader-sidebar {
+            width: 250px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            overflow-y: auto;
+            display: none; /* Shown when book is loaded */
+        }
+        #viewer {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+        }
+        /* Reading Themes */
+        .theme-sepia #viewer { background-color: #f4ecd8; color: #5b4636; }
+        .theme-dark #viewer { background-color: #1a1a1a; color: #d1d1d1; }
+        .theme-light #viewer { background-color: #ffffff; color: #333; }
+
+        #epub-viewer-container {
+            width: 100%;
+            max-width: 800px;
+            height: 100%;
+        }
+        .upload-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Book Reader</h1>
+            <p>A professional reading environment for your eBooks and documents. Privacy-first and free.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reader-section reveal">
+            <div class="reader-wrapper" id="reader-root">
+                <div class="reader-toolbar">
+                    <div class="reader-controls">
+                        <label for="book-upload" style="cursor:pointer; background: var(--accent-primary); color:white; padding: 5px 12px; border-radius:4px;"><i class="fas fa-file-upload"></i> Open Book</label>
+                        <input type="file" id="book-upload" accept=".epub,.pdf" style="display:none;">
+                        
+                        <div id="paging-controls" style="display:none; gap: 5px;">
+                            <button id="prev-page"><i class="fas fa-chevron-left"></i></button>
+                            <span id="page-info" style="font-size: 0.9rem;">Page 1</span>
+                            <button id="next-page"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="reader-controls">
+                        <select id="reader-theme">
+                            <option value="light">Light Theme</option>
+                            <option value="sepia">Sepia Theme</option>
+                            <option value="dark">Dark Theme</option>
+                        </select>
+                        <button id="font-decrease"><i class="fas fa-minus"></i></button>
+                        <button id="font-increase"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="main-reader-area" id="drop-zone">
+                    <div class="reader-sidebar" id="toc-view">
+                        <h3>Contents</h3>
+                        <ul id="toc-list" style="margin-top:15px; font-size: 0.9rem; list-style:none;"></ul>
+                    </div>
+                    
+                    <div id="viewer">
+                        <div class="upload-screen" id="upload-prompt">
+                            <i class="fas fa-book-open fa-4x" style="opacity: 0.2; margin-bottom: 20px;"></i>
+                            <h3>Select an EPUB or PDF file to start reading</h3>
+                            <p>Files are processed locally in your browser.</p>
+                        </div>
+                        <div id="epub-viewer-container" style="display:none;"></div>
+                        <canvas id="pdf-viewer-canvas" style="display:none; box-shadow: 0 0 20px rgba(0,0,0,0.1);"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online Book Reader?</h2>
+            <p>Our online Book Reader is a premium, browser-based ebook and document viewer designed for readers who value accessibility, privacy, and a high-quality reading experience. Whether you are studying an academic PDF, enjoying an EPUB novel, or reviewing a business report, this tool provides a distraction-free environment that adapts to your personal reading preferences.</p>
+            
+            <p>The core advantage of the NestHub Book Reader is its **serverless architecture**. Traditionally, many online readers require you to upload your personal library to their servers, where your reading habits can be tracked and your files potentially exposed. By contrast, our tool uses client-side technologies like <strong>epub.js</strong> and <strong>pdf.js</strong> to render your books directly on your device. Your literature stays private, and your reading data never leaves your computer.</p>
+
+            <h2>Key Features of Our Online Reader</h2>
+            <p>We've implemented features that cater to both casual and power readers, ensuring that your digital reading experience is as comfortable as reading a physical book.</p>
+            
+            <ul>
+                <li><strong>Multi-Format Support:</strong> One tool for both EPUB ebooks and PDF documents.</li>
+                <li><strong>Customizable Themes:</strong> Choose from Light, Dark, or Sepia themes to reduce eye strain in different lightning conditions.</li>
+                <li><strong>Font Size Control:</strong> Adjust the text size to your comfort level with easy-to-use plus and minus controls.</li>
+                <li><strong>Automatic Table of Contents:</strong> Seamlessly navigate through chapters with a dynamically generated sidebar (for EPUBs).</li>
+                <li><strong>Private and Offline:</strong> Read anywhere, even without an internet connection once the page is loaded.</li>
+                <li><strong>Responsive Interface:</strong> A professional layout that looks great on laptops, tablets, and smartphones.</li>
+            </ul>
+
+            <h2>How to Use the Book Reader</h2>
+            <p>To begin reading, simply click the "Open Book" button or drag and drop your file directly into the reader area. For EPUB files, the reader will automatically load the book's metadata and generate a table of contents in the sidebar. You can use the arrows at the top or the arrow keys on your keyboard to flip through pages.</p>
+            
+            <p>For PDF files, the reader provides a high-fidelity continuous scroll or page-by-page view. You can use the "Theme" dropdown to switch to Sepia mode for a warmer, paper-like feel during long reading sessions, or Dark mode for nighttime reading. Your font size preferences are applied in real-time, allowing you to find the perfect setting for your screen.</p>
+
+            <h2>Why Choose a Browser-Based Reader?</h2>
+            <p>A browser-based reader eliminates the friction of managing dedicated ebook software. You don't need to worry about library synchronization or software updates. Additionally, because NestHub is a web application, it provides a consistent experience across all your devices. Whether you're at your desk or on the train, your professional reading toolkit is only a URL away.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does this tool store my books?</strong><br>
+                A: No. We do not have a server-side database for user files. When you close the tab, the book is removed from your browser's temporary memory. We recommend keeping your files backed up locally.</p>
+                
+                <p><strong>Q: Can I read DRM-protected books?</strong><br>
+                A: Like most independent readers, our tool supports DRM-free EPUB and PDF files. Books purchased from some major retailers may have encryption that prevents third-party viewing.</p>
+                
+                <p><strong>Q: Does it support bookmarks?</strong><br>
+                A: Currently, the tool is a viewer. Bookmark and annotation persistence features (via localStorage) are planned for our next version.</p>
+                
+                <p><strong>Q: Why is Sepia mode recommended for reading?</strong><br>
+                A: Sepia mode reduces blue light and provides a warmer background, which many users find more comfortable for the eyes during extended reading sessions compared to high-contrast white pages.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Reading Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.5/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/book-reader.js"></script>
+</body>
+</html>

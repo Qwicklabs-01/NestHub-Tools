@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>JS Sandbox - Secure Online JavaScript Execution Environment | NestHub</title>
+    <meta name="description" content="Test your JavaScript snippets in a safe, isolated sandbox. Features console output, error reporting, and real-time execution. Free online JavaScript runner for developers.">
+    <meta name="keywords" content="js sandbox online, javascript runner, secure js playground, test javascript code, console log viewer, web developer script tester, free dev tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/js-sandbox.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .sandbox-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 0;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            height: 700px;
+            overflow: hidden;
+        }
+        
+        .main-layout {
+            display: grid; grid-template-columns: 1fr 1fr; flex: 1; overflow: hidden;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+        .editor-pane { display: flex; flex-direction: column; border-right: 1px solid var(--border-color); }
+        .pane-header { padding: 10px 20px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .pane-lbl { font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; }
+
+        #js-editor {
+            flex: 1; width: 100%; border: none; padding: 25px;
+            background: #1e1e1e; color: #d4d4d4; font-family: 'Fira Code', monospace;
+            font-size: 1rem; line-height: 1.5; resize: none; outline: none;
+        }
+
+        .output-pane { display: flex; flex-direction: column; background: #000; color: #0f0; }
+        #console-output {
+            flex: 1; padding: 20px; overflow-y: auto; font-family: 'Fira Code', monospace; font-size: 0.9rem; line-height: 1.6;
+        }
+        .log-item { border-bottom: 1px solid #111; padding: 5px 0; }
+        .log-error { color: #f44336; }
+        .log-warn { color: #ffeb3b; }
+
+        .btn-run { background: #2ecc71; color: #fff; border: none; padding: 6px 15px; border-radius: 4px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .btn-run:hover { background: #27ae60; }
+        .btn-clear { background: none; border: 1px solid #555; color: #999; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>JavaScript Logic Sandbox</h1>
+            <p>Develop and test your JavaScript functions in an isolated environment. Capture console logs and debug logic faster without polluting your global scope.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="sandbox-container">
+                <div class="main-layout">
+                    <div class="editor-pane">
+                        <div class="pane-header">
+                            <span class="pane-lbl">Javascript Input</span>
+                            <button class="btn-run" id="btn-run"><i class="fas fa-play"></i> RUN CODE</button>
+                        </div>
+                        <textarea id="js-editor" spellcheck="false">// Try some logic here
+const items = [1, 2, 3, 4, 5];
+const doubled = items.map(n => n * 2);
+
+console.log("Doubled values:", doubled);
+console.log("Sum:", doubled.reduce((a, b) => a + b));
+
+// Testing an Error
+// throw new Error("Sample validation failure!");</textarea>
+                    </div>
+
+                    <div class="output-pane">
+                        <div class="pane-header" style="background:#111; border-color:#222;">
+                            <span class="pane-lbl" style="color:#0f0;">Console Output</span>
+                            <button class="btn-clear" id="btn-clear">Clear Console</button>
+                        </div>
+                        <div id="console-output">
+                            <!-- Logs appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Hidden iframe for sandboxed execution -->
+            <iframe id="sandbox-iframe" sandbox="allow-scripts" style="display:none;"></iframe>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a JavaScript Sandbox?</h2>
+            <p>A JavaScript Sandbox is a secure, isolated execution environment where code can be run without affecting the surrounding application or the user's browser environment. In web development, sandboxing is critical for testing third-party scripts, debugging complex algorithms, or simply prototyping logic in a "Clean Room" state. By using an isolated context (typically an `iframe` with strict security attributes), a sandbox prevents accidental global variable pollution and protects the main thread from malicious or poorly written code that might cause the browser tab to hang.</p>
+            
+            <p>The NestHub JS Sandbox is a professional-grade development utility that provides a real-time playground for your scripts. Built with a "Virtual Console" system, our tool captures all `console.log`, `console.warn`, and `console.error` calls and renders them in a formatted output pane. Because all execution happens **locally in your browser's RAM**, your proprietary logic and business formulas are never sent to a server, ensuring 100% data privacy and secure prototyping.</p>
+
+            <h2>Why Every Developer Needs a Playground</h2>
+            <p>Using a sandbox during the development lifecycle offers several strategic advantages for quality assurance and rapid iteration:</p>
+            
+            <ul>
+                <li><strong>Logic Verification:</strong> Quickly test how a complex `.reduce()` or `.filter()` operation behaves with actual data before implementing it in your main project files.</li>
+                <li><strong>Error Isolation:</strong> If a piece of code is causing an issue, isolation in the sandbox allows you to strip away external dependencies and identify the exact line where the failure occurs.</li>
+                <li><strong>Prototype Speed:</strong> Avoid the overhead of creating a new `.js` file and linking it to an `index.html`. Simply paste, run, and refine your logic in seconds.</li>
+                <li><strong>Learning and Empathy:</strong> Sandboxes are excellent environments for junior developers to learn the language's quirks without the risk of breaking a production environment.</li>
+            </ul>
+
+            <h2>How to Use the Secure Logic Runner</h2>
+            <p>Testing your code is a seamless process. First, enter your script into the **Javascript Input** editor. Our editor uses high-contrast syntax colors and a professional monospace font to make reading code-heavy snippets comfortable. Second, click the **Run Code** button. Our tool dynamically builds a "Virtual Script Environment" inside a hidden, restricted iframe. This environment captures every log and error generated by your code.</p>
+            
+            <p>Third, observe the **Console Output** pane. Successes are logged in green, while warnings and errors are highlighted in yellow and red, respectively. If your code contains a syntax error (like a missing brace), the sandbox will catch the exception and display the technical message, helping you fix the issue instantly. Fourth, use the **Clear Console** button to wipe the history and start a fresh session. Because NestHub stores no logs and tracks no history, your technical prototypes remain confidential and secure. Build more resilient applications today with NestHub.</p>
+
+            <h2>Safeguarding Your Development Environment</h2>
+            <p>NestHub provides this utility as part of its "Unit Testing & QA" suite to help the global engineering community maintain high standards of code quality. We believe that professional diagnostic tools should be fast, intuitive, and highly secure. It is a premium, free utility that transforms the way you approach programming logic. Play safe and code better with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Can my code access my personal data?</strong><br>
+                A: No. The sandbox uses the `sandbox` attribute for the iframe, which strictly isolates the code from your browser's cookies, local storage, and the parent window's DOM.</p>
+                
+                <p><strong>Q: Does this support ES6 features?</strong><br>
+                A: Yes. Because the code runs in your own browser's V8 engine, it supports all modern JavaScript features (Arrow functions, Destructuring, async/await) that your browser supports.</p>
+                
+                <p><strong>Q: Can I run an infinite loop?</strong><br>
+                A: If your code infinite loops, it may暂时freeze the sandbox iframe. However, because it is an isolated frame, most modern browsers allow you to "Kill" the tab or wait for the script timeout without crashing your entire computer.</p>
+                
+                <p><strong>Q: Can I use NPM packages?</strong><br>
+                A: This version of the sandbox is for "Pure JavaScript" logic. Stay tuned for our future updates which will allow you to import external libraries via CDN.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/js-sandbox.js"></script>
+</body>
+</html>

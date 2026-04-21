@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Password Strength Checker - Free Online Security Analyzer | NestHub</title>
+    <meta name="description" content="Check your password strength and entropy for free online. Use our professional password analyzer to detect common patterns and estimate time to crack using modern security standards.">
+    <meta name="keywords" content="password strength checker, password analyzer, check password security online, entropy calculator, time to crack password, free security tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/pass-checker.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .checker-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .input-wrap {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        #password-input {
+            width: 100%;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+        }
+        #password-input:focus { border-color: var(--accent-primary); }
+        
+        .strength-indicator {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+        }
+        .strength-segment {
+            flex: 1;
+            margin-right: 4px;
+            background: transparent;
+            transition: background 0.3s;
+        }
+        .strength-segment:last-child { margin-right: 0; }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        @media (max-width: 600px) { .analysis-grid { grid-template-columns: 1fr; } }
+        
+        .metric-card {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .metric-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 5px; }
+        .metric-value { font-weight: 700; font-size: 1.1rem; }
+
+        .suggestions {
+            margin-top: 25px;
+            background: rgba(108, 99, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-primary);
+        }
+        .suggestions h4 { font-size: 0.9rem; margin-bottom: 10px; }
+        .suggestion-list { list-style: none; font-size: 0.85rem; }
+        .suggestion-list li { margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        .suggestion-list li i { font-size: 0.7rem; color: var(--accent-primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Password Strength Checker</h1>
+            <p>Analyze your security. Get deep insights into your password's entropy, complexity, and estimated crack time.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="checker-container">
+                <div class="input-wrap">
+                    <input type="password" id="password-input" placeholder="Type your password to see its strength...">
+                    <button id="toggle-visible" style="position:absolute; right:20px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--text-secondary);">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="strength-indicator">
+                    <div class="strength-segment" id="seg-1"></div>
+                    <div class="strength-segment" id="seg-2"></div>
+                    <div class="strength-segment" id="seg-3"></div>
+                    <div class="strength-segment" id="seg-4"></div>
+                </div>
+
+                <div id="strength-label" style="text-align:center; font-weight:700; font-size:1.1rem; margin-bottom:30px;">Waiting...</div>
+
+                <div class="analysis-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Time to Crack</div>
+                        <div class="metric-value" id="res-time">Instant</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Entropy Score</div>
+                        <div class="metric-value" id="res-entropy">0 bits</div>
+                    </div>
+                </div>
+
+                <div class="suggestions" id="suggestion-box" style="display:none;">
+                    <h4><i class="fas fa-lightbulb"></i> Recommendations to Improve</h4>
+                    <ul class="suggestion-list" id="suggestion-list">
+                        <!-- Dynamic tips -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Password Strength Checker?</h2>
+            <p>A Password Strength Checker is a security utility that evaluates the "computational cost" for an attacker to successfully predict or guess a specific string of characters. While many users believe that simply adding a capital letter or a number makes a password secure, modern cyber-security standards rely on a concept called **Entropy**. Entropy measures the unpredictability and randomness of your password. Our tool calculates this entropy in real-time, providing an objective score of how well your secrets are protected against automated hacking attempts.</p>
+            
+            <p>The NestHub Strength Checker is a high-performance analyzer that uses client-side logic to protect your privacy. Unlike tools that send your password to a server for analysis—which is a major security risk—our application processes everything **locally in your browser**. We use advanced algorithms to detect common patterns, dictionary words, and keyboard sequences that hackers exploit in "Brute Force" and "List-based" attacks.</p>
+
+            <h2>Key Features of Our Security Analyzer</h2>
+            <p>We've implemented a suite of metrics that provide a comprehensive view of your digital defense, going beyond simple "Strong/Weak" labels.</p>
+            
+            <ul>
+                <li><strong>Entropy Bit Calculation:</strong> Get a professional score based on the mathematical complexity of your character set and length. 100+ bits is the industry standard for "unbreakable."</li>
+                <li><strong>Crack Time Estimation:</strong> See how long it would take a standard modern computer performing billions of guesses per second to find your password.</li>
+                <li><strong>Pattern Recognition:</strong> Detects common vulnerabilities like "12345", "qwerty", and "password" that are instantly identified by hacking tools.</li>
+                <li><strong>Privacy centric:</strong> Since the analysis is 100% client-side, your plain-text password never leaves your device. We do not log or store any input.</li>
+                <li><strong>Improvement Suggestions:</strong> Receive dynamic, tailored advice on how to increase your entropy—such as adding unique symbols or increasing length.</li>
+                <li><strong>Real-time Validation:</strong> Your security score updates instantly as you type, allowing for immediate experimentation with different security patterns.</li>
+            </ul>
+
+            <h2>How to Test Your Password Security</h2>
+            <p>Using the tool is simple and safe. Type your current password (or a hypothetical one) into the main input field. You can use the "Eye Icon" to toggle visibility if you are in a private space. As you type, the **Strength Indicator** will light up from Red (Critical) to Green (Exceptional). Look at the **Time to Crack** metric; if it shows "Seconds" or "Days," your password is dangerously weak for modern standards.</p>
+            
+            <p>If your score is low, consult the **Recommendations** box at the bottom. It might suggest adding non-repeating characters or mixing in specific symbol sets. A high-quality password should typically be 16 characters or longer and avoid any personal information like your name, birthday, or pet's name. Our tool helps you verify these best practices in seconds.</p>
+
+            <h2>Privacy Standards in Security Testing</h2>
+            <p>NestHub operates on a "Zero-Knowledge" principle. We believe that the most secure place for your password analysis is within your own computer's memory. By using native JavaScript processing, we ensure that no networking occurs during the analysis phase. Combined with our AdSense-optimized and mobile-responsive design, we provide a premium, enterprise-grade security utility that is free for everyone. Protect your digital identity by verifying every secret with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is it safe to type my real password here?</strong><br>
+                A: Yes, because the calculations happen entirely in your browser. However, as a general security rule, never type your active passwords on *any* website if you don't trust the source. You can test "similar" patterns to get a feel for the strength.</p>
+                
+                <p><strong>Q: What is a "Strong" entropy score?</strong><br>
+                A: Anything above 80 bits is considered "Strong", and above 100 bits is "Exceptional." For comparison, a 16-character truly random password usually has about 100 bits of entropy.</p>
+                
+                <p><strong>Q: Why does my password show "Centuries" to crack?</strong><br>
+                A: This means the mathematical search space is so vast that even with massive computing power, the probability of guessing it randomly is virtually zero. This is the gold standard for security.</p>
+                
+                <p><strong>Q: Does the tool check for breached passwords?</strong><br>
+                A: This specific tool analyzes the *theoretical* strength. To check if your password has been in a data breach, we recommend services like "Have I Been Pwned" (Batch 19 integration planned).</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/pass-checker.js"></script>
+</body>
+</html>

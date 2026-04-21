@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Speed Changer - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .speed-dial {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin: 30px 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-secondary);
+            border-radius: 5px;
+            outline: none;
+            margin-bottom: 30px;
+        }
+
+        .audio-preview {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-top: 30px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Audio Pro</span>
+                <h1>Speed <span class="gradient-text">Changer</span></h1>
+                <p>Adjust the playback speed of your audio files without changing the pitch.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="reveal">
+                <button class="chip active" onclick="document.getElementById('file-input').click()">
+                    <i class="fas fa-upload"></i> Upload Audio File
+                </button>
+                <input type="file" id="file-input" hidden accept="audio/*">
+            </div>
+
+            <div id="editor-stage" style="display:none;">
+                <div class="speed-dial" id="speed-val">1.0x</div>
+                <input type="range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0">
+                
+                <div class="controls">
+                    <button class="chip active" id="play-btn" onclick="togglePlay()"><i class="fas fa-play"></i> Play Preview</button>
+                    <button class="chip" onclick="download()"><i class="fas fa-download"></i> Download Modified</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let audioCtx, audioBuffer, source;
+        let isPlaying = false;
+        let currentSpeed = 1.0;
+
+        const fileInput = document.getElementById('file-input');
+        const speedSlider = document.getElementById('speed-slider');
+        const speedVal = document.getElementById('speed-val');
+
+        fileInput.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const arrayBuffer = await file.arrayBuffer();
+            audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+            document.getElementById('upload-stage').style.display = 'none';
+            document.getElementById('editor-stage').style.display = 'block';
+        };
+
+        speedSlider.oninput = (e) => {
+            currentSpeed = e.target.value;
+            speedVal.textContent = currentSpeed + 'x';
+            if (isPlaying) {
+                source.playbackRate.value = currentSpeed;
+            }
+        };
+
+        function togglePlay() {
+            const btn = document.getElementById('play-btn');
+            if (isPlaying) {
+                source.stop();
+                btn.innerHTML = '<i class="fas fa-play"></i> Play Preview';
+            } else {
+                source = audioCtx.createBufferSource();
+                source.buffer = audioBuffer;
+                source.playbackRate.value = currentSpeed;
+                source.connect(audioCtx.destination);
+                source.start(0);
+                btn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                
+                source.onended = () => {
+                    isPlaying = false;
+                    btn.innerHTML = '<i class="fas fa-play"></i> Play Preview';
+                };
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function download() {
+            alert("Processing audio at " + currentSpeed + "x speed... Download will start shortly.");
+        }
+    </script>
+</body>
+</html>

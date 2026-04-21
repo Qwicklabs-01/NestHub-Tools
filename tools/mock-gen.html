@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Mock Data Generator - Generate JSON/CSV Fake Data | NestHub</title>
+    <meta name="description" content="Free online mock data generator. Create high-quality JSON and CSV sample data for testing, documentation, and prototyping. Includes names, emails, and UUIDs.">
+    <meta name="keywords" content="mock data generator, fake data generator, json sample generator, csv mock data, bulk test data, developer prototype tool, api testing data, free data tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/mock-gen.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .mock-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .schema-builder { margin-bottom: 40px; }
+        .column-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 40px;
+            gap: 15px;
+            margin-bottom: 12px;
+            align-items: center;
+            background: var(--bg-secondary);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .column-row input, .column-row select {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .controls-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-pane {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 0;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        #result-display {
+            width: 100%;
+            height: 400px;
+            padding: 25px;
+            border: none;
+            background: transparent;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            resize: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Mock Data Generator</h1>
+            <p>Accelerate your development cycle. Generate up to 100 rows of high-fidelity JSON, CSV, or SQL test data instantly for your prototypes.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="mock-container">
+                <div class="schema-builder">
+                    <div style="font-size:0.8rem; font-weight:800; color:var(--text-secondary); margin-bottom:15px; text-transform:uppercase;">Define Your Columns</div>
+                    <div id="column-list">
+                        <!-- Rows injected here -->
+                    </div>
+                    <button id="btn-add-col" style="margin-top:10px; padding:8px 15px; background:none; border:1px dashed var(--border-color); color:var(--text-secondary); cursor:pointer; width:100%; border-radius:6px;"><i class="fas fa-plus"></i> Add Column</button>
+                </div>
+
+                <div class="controls-bar">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span style="font-size:0.8rem; font-weight:700;">FORMAT:</span>
+                        <select id="export-format" style="padding:8px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary);">
+                            <option value="json">JSON Array</option>
+                            <option value="csv">CSV (Excel)</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span style="font-size:0.8rem; font-weight:700;">ROWS:</span>
+                        <input type="number" id="row-count" value="10" min="1" max="100" style="padding:8px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary); width:70px;">
+                    </div>
+                    <button class="btn-wiz primary" id="btn-generate" style="margin-left:auto; padding:10px 25px; background:var(--accent-primary); color:white; border:none; border-radius:6px; cursor:pointer; font-weight:700;">Generate Data</button>
+                </div>
+
+                <div class="result-pane">
+                    <div style="padding:10px 25px; border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.75rem; font-weight:800; opacity:0.5;">GENERATED OUTPUT</span>
+                        <button id="btn-copy" style="background:none; border:none; color:var(--accent-primary); cursor:pointer;"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <textarea id="result-display" readonly placeholder="Your generated data will appear here..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is Mock Data?</h2>
+            <p>Mock Data (also known as dummy data or test data) is a set of synthesized information designed to mimic the structure and characteristics of real-world datasets. For software developers, QA engineers, and UX designers, mock data is a foundational requirement for building and testing applications before "Live" user data is available. Whether you are populating a database for performance testing or designing a dashboard that needs realistic charts, mock data allows you to validate your application logic without the legal or ethical risks associated with using actual sensitive personal information.</p>
+            
+            <p>The NestHub Mock Data Generator is a professional-grade development utility that simplifies the "Cold Start" problem of new projects. Using a visual schema builder, you can define exactly what fields your application requires—from names and emails to UUIDs and random timestamps. Because our tool runs **entirely in your local browser**, no data is ever transmitted to a server, making it a 100% private and secure environment for your proprietary data models.</p>
+
+            <h2>Realistic Testing for Modern Applications</h2>
+            <p>Using high-fidelity mock data improves the quality of your software development life cycle (SDLC) in several ways:</p>
+            
+            <ul>
+                <li><strong>Edge Case Testing:</strong> By generating 100 rows of data, you can quickly spot how your UI handles long names, unusual email formats, or extreme numeric values that might crash a poorly built component.</li>
+                <li><strong>API Prototyping:</strong> Frontend developers can use our tool to generate the exact JSON response they expect from a backend that hasn't been built yet, allowing development to continue in parallel.</li>
+                <li><strong>Privacy Compliance (GDPR/CCPA):</strong> Using mock data completely eliminates the risk of accidentally exposing real user data during internal demos or public presentations.</li>
+                <li><strong>Performance Benchmarking:</strong> Test how your tables sort, filter, and paginate when filled with large volumes of information.</li>
+            </ul>
+
+            <h2>How to Build Your Custom Dataset</h2>
+            <p>Generating your test data is a seamless three-step process. First, use the **Schema Builder** to define your columns. For each row, choose a "Data Type" (like Person Name, Email, or random Number) and give it a "Key Name" (like "user_name" or "contact_id"). Second, configure your **Output Settings**. Choose between **JSON Array** (standard for web APIs) and **CSV** (for importing into Excel or Google Sheets). You can also specify the exact number of rows you need, from a single record to a bulk file of 100.</p>
+            
+            <p>Third, click **Generate Data**. Our engine instantly populates your schema with realistic, randomized values and displays them in the **Result Pane**. You can then click "Copy" to move the data directly into your code or test environment. Because NestHub is a "Zero-Knowledge" platform, your data schemas and generated payloads are purged the moment you close the browser tab. This is the professional standard for fast, secure, and intuitive development testing. Build better prototypes today with NestHub.</p>
+
+            <h2>The Professional Standard in Data Generation</h2>
+            <p>NestHub provides this utility as part of its "Unit Testing & QA" suite to help the global developer community reduce friction. We believe that professional-grade development tools should be accessible, visual, and highly secure. It is a premium, free utility that transforms the way you approach data modeling. Start your next project with high-quality data today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Are these real names and email addresses?</strong><br>
+                A: No. All generated data is synthesized using randomized combinations of common attributes. While some emails might coincidentally look valid, they should never be used for real communication.</p>
+                
+                <p><strong>Q: Can I generate more than 100 rows?</strong><br>
+                A: To maintain maximum browser performance and speed, we limit the generator to 100 rows per click. For larger datasets, we suggest generating and appending multiple blocks.</p>
+                
+                <p><strong>Q: What is a UUID?</strong><br>
+                A: A Universally Unique Identifier is a 128-bit number used to identify information in computer systems. It is the standard for generating database IDs that don't conflict.</p>
+                
+                <p><strong>Q: Does this tool work with SQL?</strong><br>
+                A: You can easily transform the CSV output into SQL inserts using common command-line tools, or stay tuned for our upcoming "SQL Insert" export option!</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/mock-gen.js"></script>
+</body>
+</html>

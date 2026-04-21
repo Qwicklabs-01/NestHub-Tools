@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Seating Chart Generator - Professional Table Assignment Tool | NestHub</title>
+    <meta name="description" content="Organize your event seating with our free seating chart generator. Assign guests to tables, manage unassigned attendees, and export your final floor plan.">
+    <meta name="keywords" content="seating chart generator, wedding seating tool, table assignment organizer, event floor planner, free event utility, guest seating manager">
+    <link rel="canonical" href="https://multitool.example.com/tools/seating-chart.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .seating-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            height: 750px;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        @media (max-width: 900px) { .seating-container { grid-template-columns: 1fr; height: auto; } }
+
+        .guest-sidebar { background: var(--bg-secondary); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .sidebar-header { padding: 25px; border-bottom: 1px solid var(--border-color); }
+        .sidebar-header h4 { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); }
+        
+        .guest-scroll { flex: 1; overflow-y: auto; padding: 15px; }
+        .guest-item {
+            background: var(--bg-card); padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 10px; cursor: grab; display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem;
+        }
+        .guest-item.assigned { opacity: 0.4; pointer-events: none; }
+        .guest-item:active { cursor: grabbing; }
+
+        .floor-plan { padding: 40px; overflow-y: auto; background: var(--bg-card); display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; align-content: start; }
+        
+        .table-card {
+            background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: 12px; min-height: 180px; padding: 15px; transition: 0.3s;
+        }
+        .table-card.drag-over { border-color: var(--accent-primary); background: #3498db11; }
+        .table-header { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; color: var(--accent-primary); display: flex; justify-content: space-between; }
+        
+        .assigned-list { list-style: none; padding: 0; }
+        .assigned-guest { font-size: 0.75rem; padding: 5px 8px; background: var(--bg-card); border-radius: 4px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .btn-unassign { color: #e74c3c; cursor: pointer; opacity: 0.6; }
+        .btn-unassign:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Seating Chart Generator</h1>
+            <p>Every guest in the right place. Drag and drop your confirmed attendees into table groups and manage your floor plan for a perfectly organized celebration.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="seating-container">
+                <aside class="guest-sidebar">
+                    <div class="sidebar-header">
+                        <h4>Unassigned Guests</h4>
+                        <p style="font-size:0.65rem; opacity:0.5; margin-top:5px;">Drag names to tables on the right</p>
+                    </div>
+                    <div class="guest-scroll" id="unassigned-list">
+                        <!-- Guests injected here -->
+                    </div>
+                </aside>
+
+                <div class="floor-plan" id="floor-plan">
+                    <!-- Tables 1-12 injected here -->
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Art and Logic of Event Seating</h2>
+            <p>Seating arrangements are notoriously one of the most stressful phases of planning a large celebration. It is the point where social dynamics, family history, and logistical constraints meet. A well-designed seating chart does more than just tell people where to sit; it facilitates conversation, manages crowd flow during dinner services, and ensures that everyone—from your closest relatives to your professional colleagues—feels comfortable and integrated into the event. Whether you are hosting a 150-guest wedding or a highly structured corporate awards banquet, having a visual tool to organize your "Floor Plan" is essential for modern hospitality.</p>
+            
+            <p>The NestHub Seating Chart Generator is a professional-grade organizational utility designed to simplify complex group dynamics. It allows you to visualize your guest list and assign individuals to specific tables with ease. Because our tool utilizes **Local Browser Storage**, your private guest lists, familial relationships, and table assignments remain 100% confidential. No data is ever transmitted to a server, providing a secure sanctuary for your event coordination.</p>
+
+            <h2>Best Practices for Table Organization</h2>
+            <p>To use this chart like a professional wedding coordinator or event director, follow these strategic seating tips:</p>
+            
+            <ul>
+                <li><strong>Group by Connection:</strong> Seats guests who already know each other near one another, but try to include one or two "New Faces" to encourage networking and social growth.</li>
+                <li><strong>Proximity to VIPs:</strong> In traditional weddings, the "Head Table" or "Family Tables" should be centrally located with the best sightlines to the stage or podium.</li>
+                <li><strong>Consider Physical Needs:</strong> Place elderly guests or those with mobility aids at tables that are closer to the entrance or the restrooms to minimize their travel distance through a crowded room.</li>
+                <li><strong>Balance Table Sizes:</strong> Most event venues use 60-inch round tables that seat between 8 and 10 guests. Try to keep your counts consistent across tables to ensure uniform service from the waitstaff.</li>
+            </ul>
+
+            <h2>How to Build Your Seating Plan</h2>
+            <p>Designing your room layout is a seamless process. First, our tool automatically imports any names you have added to the **Guest List Manager** (or you can add them manually). These appear in the "Unassigned Guests" sidebar. Second, observe the **Floor Plan** grid. We provide 12 standard table slots to get you started. Third, use **Drag and Drop** to move names from the sidebar into a specific table card. Fourth, monitor your assigned status. Once a guest is assigned a seat, they are greyed out in the sidebar to prevent "Double Seating."</p>
+            
+            <p>If you need to move someone, simply click the **Unassign** icon on their name within the table, and they will return to the sidebar immediately. Because NestHub is a "Zero-Knowledge" platform, your event logistics are never tracked or saved. It is a premium, free utility that transforms the complexity of social engineering into a clear, visual map of your big night. Master your guest experience today with NestHub.</p>
+
+            <h2>Hospitality Precision for Global Events</h2>
+            <p>NestHub provides this utility as part of its "Event Planning" suite to help the global community host with confidence. We believe that professional-grade coordination tools should be fast, visual, and altamente secure. It is a premium, free utility that simplifies the visualization of Every single guest's journey through your event. Plan your perfect room today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: can I import guests from a CSV?</strong><br>
+                A: Currently, the tool automatically syncs with the data from our "Guest List Manager" tool if you've already used it. We recommend adding your guests there first for the best experience.</p>
+                
+                <p><strong>Q: What is the maximum number of tables?</strong><br>
+                A: Our default layout provides 12 tables, which accommodates approximately 120 guests. For larger events, we suggest planning in "Batches" or exporting your data frequently.</p>
+                
+                <p><strong>Q: How do I save my progress?</strong><br>
+                A: The tool saves automatically to your "LocalStorage" every time you move a guest. You can close the tab and return later, and your tables will remain exactly as you left them.</p>
+                
+                <p><strong>Q: Can I change the table shape?</strong><br>
+                A: To maintain simplicity and speed, we use a universal square "Card" representation for tables. This serves as a logical grouping regardless of whether your physical tables are round, long, or square.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/seating-chart.js"></script>
+</body>
+</html>

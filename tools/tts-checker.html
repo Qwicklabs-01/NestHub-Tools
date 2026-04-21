@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Text to Speech Checker - Accessibility Content Auditor Online | NestHub</title>
+    <meta name="description" content="Listen to your content with our professional Text to Speech (TTS) auditor. Check for flow, accessibility, and reading errors with real-time word highlighting. Free online tool.">
+    <meta name="keywords" content="text to speech checker, tts auditor, content accessibility tool, read aloud online, screen reader tester, voice content checker, free a11y tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/tts-checker.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .tts-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        @media (max-width: 800px) { .controls-grid { grid-template-columns: 1fr; } }
+
+        .control-item label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; }
+        .control-item select, .control-item input { width: 100%; }
+
+        .playback-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .btn-play {
+            width: 60px; height: 60px; border-radius: 50%; border: none; background: var(--accent-primary); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease;
+        }
+        .btn-play:hover { transform: scale(1.1); }
+        .btn-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        .highlighter-pane {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            min-height: 200px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+        .tts-active-word { background-color: var(--accent-primary); color: white; border-radius: 4px; padding: 0 2px; }
+
+        textarea#tts-input {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            resize: none;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Text to Speech Auditor</h1>
+            <p>Auditory content checking at your fingertips. Verify your content's flow and structural accessibility with our interactive voice tool.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="tts-container">
+                <textarea id="tts-input" placeholder="Paste your content here to audit its auditory flow...">Digital accessibility is not just a feature; it is a fundamental right. Ensuring your content is readable by screen readers is a critical step in building a more inclusive world. Use this tool to hear your content exactly as your users will.</textarea>
+
+                <div class="controls-grid">
+                    <div class="control-item">
+                        <label>Select Voice</label>
+                        <select id="voice-select" style="padding:10px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-card); color:var(--text-primary);"></select>
+                    </div>
+                    <div class="control-item">
+                        <label>Speed (Rate)</label>
+                        <input type="range" id="rate-slider" min="0.5" max="2" step="0.1" value="1">
+                    </div>
+                    <div class="control-item">
+                        <label>Voice Pitch</label>
+                        <input type="range" id="pitch-slider" min="0" max="2" step="0.1" value="1">
+                    </div>
+                </div>
+
+                <div class="playback-bar">
+                    <button class="btn-secondary" id="btn-stop" title="Stop"><i class="fas fa-stop"></i></button>
+                    <button class="btn-play" id="btn-play" title="Play/Pause"><i class="fas fa-play"></i></button>
+                </div>
+
+                <div class="highlighter-pane" id="highlight-box">
+                    <!-- Text will be rendered here with spans for highlighting -->
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>Why Use a Text to Speech Auditor?</h2>
+            <p>Text to Speech (TTS) technology is a cornerstone of web accessibility, enabling individuals with visual impairments or learning disabilities to consume digital content through audio. For content creators, an "Auditory Audit" is a professional technique used to identify awkward phrasing, grammatical errors, and structural issues that might not be apparent when reading silently. If a sentence sounds "clunky" or difficult to follow when read by a speech engine, it likely needs to be simplified for all users.</p>
+            
+            <p>The NestHub Text to Speech Auditor provides a high-fidelity environment for testing and auditing your copy. By utilizing your browser's native **SpeechSynthesis API**, our tool simulates the experience of a screen reader. You can experiment with different voices, speeds, and pitches to ensure your content remains intelligible across various auditory contexts. Best of all, because all audio rendering happens **locally in your browser**, your private manuscripts and confidential business memos are never transmitted to any external server.</p>
+
+            <h2>Maximizing Content Inclusivity with Voice</h2>
+            <p>Testing your content with audio offers several strategic benefits for professional development and marketing:</p>
+            
+            <ul>
+                <li><strong>Structural Flow:</strong> Complex, multi-clause sentences can be exhausting for listeners. Hearing your content read aloud helps you identify where to break long paragraphs into punchy, digestible segments.</li>
+                <li><strong>Pronunciation and Phasing:</strong> Some technical terms or brand names might be mispronounced by standard engines. Using a TTS tool helps you decide if you need to provide phonetic hints or simpler alternatives.</li>
+                <li><strong>Accessibility Empathy:</strong> By listening to your content with real-time word highlighting, you can better understand the "pacing" of your brand and how it interacts with users who rely on assistive technology.</li>
+                <li><strong>Proofreading Efficiency:</strong> Your brain often "auto-corrects" errors when reading. An audio engine reads precisely what is on the page, making it much easier to catch doubled words or missing punctuation.</li>
+            </ul>
+
+            <h2>How to Use the TTS Checker Tool</h2>
+            <p>Auditing your text is a seamless four-step process. First, paste your article or website copy into the **Input Area**. Second, select your preferred **Voice**. Most modern operating systems (Windows, macOS, Android) provide high-quality "Neural" voices that sound remarkably human. Third, adjust the **Speed and Pitch** to match your target audience's needs. For accessibility testing, we recommend trying a slightly faster speed (1.2x to 1.5x), as many experienced screen reader users consume content at high velocities.</p>
+            
+            <p>Fourth, click the **Play** button. Our tool will instantly begin reading and will dynamically highlight the current word in the **Highlighter Pane**. This visualization is vital for focusing your audit on the exact phrase being processed. If you encounter an error, use the **Stop** button, correct the text in the input area, and restart the audit. This cycle of "Edit and Listen" is the professional standard for creating high-conversion, inclusive digital content.</p>
+
+            <h2>The Professional Standard in Content Quality</h2>
+            <p>NestHub provides this utility as part of its "Accessibility & Content Suite" to help build a more resilient and inclusive web. We believe that professional-grade accessibility testing should be intuitive, visual, and highly secure. It is a premium, free utility that ensures your digital infrastructure is as polished as your creative vision. Hear your message clearly today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Why are some voices missing?</strong><br>
+                A: TTS voices are provided by your operating system and browser. Different systems (e.g., Chrome on Windows vs. Safari on iPhone) will offer different sets of installed voices.</p>
+                
+                <p><strong>Q: Does this work offline?</strong><br>
+                A: Most native voices work entirely offline. However, some "Advanced" or "Google Cloud" voices in Chrome may require an active internet connection to stream the audio data.</p>
+                
+                <p><strong>Q: Can I use this for non-English text?</strong><br>
+                A: Yes. If your operating system has international voices installed (e.g., Spanish, French, Japanese), you can select them from the dropdown to audit translated content.</p>
+                
+                <p><strong>Q: What is the 'Highlighting' feature for?</strong><br>
+                A: It syncs your visual focus with the audio playback, which is excellent for proofreading and for users with cognitive or reading difficulties who benefit from multi-sensory input.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/tts-checker.js"></script>
+</body>
+</html>

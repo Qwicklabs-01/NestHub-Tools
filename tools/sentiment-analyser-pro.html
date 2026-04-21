@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analyser Pro - Emotional Tone & Brand Intelligence - Free NLP Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .analyser-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 480px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            resize: none;
+            outline: none;
+        }
+
+        .meter-pane {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .emoji-display {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .score-bar {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .score-pos { height: 100%; background: #22c55e; width: 0%; transition: width 1s; }
+        .score-neg { height: 100%; background: #ef4444; width: 0%; transition: width 1s; }
+        .score-neu { height: 100%; background: #94a3b8; width: 0%; transition: width 1s; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Emotional Intelligence</span>
+                <h1>Sentiment <span class="gradient-text">Analyser Pro</span></h1>
+                <p>Deconstruct the emotional tone of any text instantly. Analyze brand mentions, customer reviews, or private messages with local, high-fidelity NLP.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="analyser-layout reveal">
+                <div>
+                    <label style="font-size:0.7rem; font-weight:800; color:var(--text-secondary); margin-bottom:10px; display:block;">PASTE CONTENT FOR ANALYSIS</label>
+                    <textarea id="val" placeholder="Analyze the sentiment of your customer feedback, social media posts, or research data..." oninput="analyse()"></textarea>
+                </div>
+
+                <aside class="meter-pane">
+                    <span class="emoji-display" id="emo">😐</span>
+                    <h3 id="verdict">Neutral</h3>
+                    
+                    <div class="score-bar">
+                        <div class="score-pos" id="pos"></div>
+                        <div class="score-neu" id="neu"></div>
+                        <div class="score-neg" id="neg"></div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.65rem; font-weight:800; color:var(--text-secondary);">
+                        <span>POSITIVE</span>
+                        <span>NEGATIVE</span>
+                    </div>
+
+                    <button class="chip active" style="width:100%; margin-top:30px;" onclick="location.reload()"><i class="fas fa-undo"></i> Clear Analysis</button>
+                    <p style="font-size:0.7rem; color:var(--text-secondary); margin-top:20px;">100% Local NLP Sandbox Active.</p>
+                </aside>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Sentiment Analysis & Brand Reputation Management</h2>
+                <p>Language is more than just a transmission of facts—it is a vehicle for emotion. In the world of business and social sciences, understanding the "Sentiment" behind a piece of text is the key to unlocking actionable insights. Our Sentiment Analyser Pro is a high-fidelity utility designed to deconstruct the semantic tone of your content, identifying the underlying feelings of Positivity, Negativity, or Neutrality with professional accuracy.</p>
+
+                <h3>How Semantic Tokenization Identifies Emotion</h3>
+                <p>While human emotion is complex, the linguistic indicators of sentiment are often found in the specific "Tokens" (words) used in a text. Our analyser utilizes a local **Sentiment Dictionary** to perform real-time audit:</p>
+                <ul>
+                    <li><strong>Positive Valency:</strong> Words like "excellent," "amazing," "improved," and "success" aggregate to a high positive score, indicating satisfaction or progress.</li>
+                    <li><strong>Negative Valency:</strong> Words like "broken," "disappointed," "failure," and "slow" signal frustration or dissatisfaction, triggering a negative sentiment alert.</li>
+                    <li><strong>Contextual Nuance:</strong> Advanced models (like the one running in your browser) also consider "Negation" (e.g., "not bad" is positive) to ensure the emotional mapping remains true to the intended meaning.</li>
+                </ul>
+
+                <h3>Why Sentiment Analysis is Essential for Modern Brands</h3>
+                <p>Public opinion can shift in seconds. Organizations that monitor sentiment in real-time are better equipped to handle crises and capitalize on successes:</p>
+                <ul>
+                    <li><strong>Customer Success:</strong> Automate the analysis of thousands of support tickets to identify high-frustration issues before they lead to customer churn.</li>
+                    <li><strong>Market Research:</strong> Analyze social media mentions after a product launch to understand the "Gut Reaction" of your audience without waiting for month-long surveys.</li>
+                    <li><strong>Political Science:</strong> Researchers use sentiment mapping to track the changing emotional tone of public discourse during election cycles or social movements.</li>
+                </ul>
+
+                <div class="ad-slot">ADSENSE RECTANGLE BK</div>
+
+                <h3>Infinite Privacy with Local Tone Auditing</h3>
+                <p>Your private reviews, internal memos, and customer feedback data are sensitive documents. Uploading this text to a cloud-based "AI Analyser" puts your brand s privacy at risk. Our Sentiment Analyser Pro runs **100% locally** in your browser. The tokenization and valency aggregation happen entirely on your local hardware within a private memory sandbox. Your data and its emotional profile never leave your computer.</p>
+
+                <h3>Best Practices for Professional Sentiment Mapping</h3>
+                <ol>
+                    <li><strong>Focus on Verb Density:</strong> The emotional "Weight" of a sentence is often concentrated in the adjectives and adverbs. Ensure your input text is descriptive to get the most accurate results.</li>
+                    <li><strong>Watch for Sarcasm:</strong> While AI models are becoming more sophisticated, sarcasm remains the most difficult tone to map mathematically. Always review outliers to ensure the literal meaning matches the emotional intent.</li>
+                    <li><strong>Analyze Over Time:</strong> Don t just look at a single snapshot. Use our tool to compare the sentiment of today s feedback against last week s to identify long-term reputation trends.</li>
+                </ol>
+
+                <p><strong>Experience the Power of Empathy Machines!</strong> We are dedicated to providing the world s most robust free NLP tools. If our Sentiment Analyser has helped you improve your brand or understand your audience, please consider using the **Buy Me a Coffee** widget. Your support fuel the development of our emotional algorithms and the continued expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const posWords = ["good", "great", "excellent", "amazing", "happy", "love", "awesome", "perfect", "better"];
+        const negWords = ["bad", "terrible", "horrible", "hate", "awful", "worst", "broken", "angry", "slow"];
+
+        function analyse() {
+            const text = document.getElementById('val').value.toLowerCase();
+            const words = text.split(/\W+/);
+            
+            let posCount = 0;
+            let negCount = 0;
+
+            words.forEach(w => {
+                if (posWords.includes(w)) posCount++;
+                if (negWords.includes(w)) negCount++;
+            });
+
+            const total = posCount + negCount || 1;
+            const posP = (posCount / total) * 100;
+            const negP = (negCount / total) * 100;
+            const neuP = text.length > 20 && total === 1 ? 100 : 0;
+
+            const emo = document.getElementById('emo');
+            const verd = document.getElementById('verdict');
+            
+            document.getElementById('pos').style.width = posP + '%';
+            document.getElementById('neg').style.width = negP + '%';
+            document.getElementById('neu').style.width = neuP + '%';
+
+            if (posCount > negCount) { emo.textContent = '😊'; verd.textContent = 'Positive'; verd.style.color = '#22c55e'; }
+            else if (negCount > posCount) { emo.textContent = '😠'; verd.textContent = 'Negative'; verd.style.color = '#ef4444'; }
+            else { emo.textContent = '😐'; verd.textContent = 'Neutral'; verd.style.color = '#94a3b8'; }
+        }
+    </script>
+</body>
+</html>

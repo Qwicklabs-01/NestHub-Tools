@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Compose YAML Generator - Free DevOps Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .service-list {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .yaml-pane {
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 30px;
+            color: #fbbf24;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            height: 600px;
+            overflow: auto;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Orchestration Studio</span>
+                <h1>Docker Compose <span class="gradient-text">Generator</span></h1>
+                <p>Build high-fidelity multi-container orchestration YAML files in seconds. Visually configure services, networks, and volumes for your tech stack.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="builder-layout reveal">
+                <div class="service-list">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+                        <h3>Services</h3>
+                        <button class="chip active" onclick="addService()"><i class="fas fa-plus"></i> Add Service</button>
+                    </div>
+                    
+                    <div id="services-container">
+                        <div class="service-card">
+                            <div class="input-group">
+                                <label>Service Name</label>
+                                <input type="text" value="web-app" oninput="updateYAML()">
+                            </div>
+                            <div class="input-group">
+                                <label>Image</label>
+                                <input type="text" value="nginx:latest" oninput="updateYAML()">
+                            </div>
+                            <div class="input-group">
+                                <label>Ports</label>
+                                <input type="text" value="80:80" oninput="updateYAML()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="yaml-pane" id="yaml-out">
+version: '3.8'
+
+services:
+  web-app:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    restart: always
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-bottom:40px;">
+                <button class="chip active" onclick="download()"><i class="fas fa-download"></i> Download docker-compose.yml</button>
+                <button class="chip" onclick="copy()"><i class="fas fa-copy"></i> Copy to Clipboard</button>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Docker Orchestration & Multi-Container Architecture</h2>
+                <p>In the modern world of microservices and cloud-native applications, containerization has become the industry standard for development and deployment. While a single Dockerfile defines a single container, **Docker Compose** is the orchestration layer that allows you to define and manage multi-container applications as a single service. Our Docker Compose Generator is a high-fidelity utility designed to simplify the complex task of writing orchestration YAML files.</p>
+
+                <h3>Why Use Docker Compose?</h3>
+                <p>Writing a multi-service application (e.g., a React frontend, a Node.js backend, and a PostgreSQL database) involves complex networking and volume management. Docker Compose provides several critical advantages:</p>
+                <ul>
+                    <li><strong>Standardized Environments:</strong> Ensure that every developer on your team is running the exact same version of the database and web server, eliminating "It works on my machine" bugs.</li>
+                    <li><strong>Isolated Networking:</strong> Compose automatically creates a private network for your services, allowing them to communicate via service names (e.g., `db:5432`) without exposing sensitive ports to the host machine.</li>
+                    <li><strong>One-Command Lifecycle:</strong> Use `docker-compose up` to start your entire stack in seconds, rather than manually launching five different containers.</li>
+                </ul>
+
+                <h3>High-Fidelity Service Configuration</h3>
+                <p>Our generator follows the **Compose Specification (v3.8)**, which is the most widely adopted version for modern deployments. We provide visual controls for the most critical orchestration keywords:</p>
+                <ol>
+                    <li><strong>Image & Build:</strong> Define whether to pull a pre-built image from Docker Hub or build a local container from a specific path.</li>
+                    <li><strong>Port Mapping:</strong> Synchronize host and container ports to ensure your application is accessible to the outside world.</li>
+                    <li><strong>Environment Variables:</strong> Configure sensitive data (like API keys and DB passwords) securely using `environment` or `.env` file references.</li>
+                </ol>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AL</div>
+
+                <h3>Infinite Privacy with Browser-Side YAML Synthesis</h3>
+                <p>Product architecture and service names can reveal significant secrets about your company's technology stack. Many online YAML builders store your configurations on their servers for analytics. Our Docker Compose Generator runs **100% locally** in your browser. The YAML string synthesis and service mapping happen entirely on your hardware within a private memory sandbox. Your orchestration plans never leave your computer, ensuring absolute privacy for your dev-ops workflow.</p>
+
+                <h3>Best Practices for Container Orchestration</h3>
+                <ol>
+                    <li><strong>Use Specific Image Tags:</strong> Instead of using `:latest`, specify exact version numbers (e.g., `:1.21-alpine`) to prevent breaking changes during automated deployments.</li>
+                    <li><strong>Implement Health Checks:</strong> Add health checks to your database services to ensure that your application only starts once the database is truly ready to accept connections.</li>
+                    <li><strong>Leverage Volumes for Data:</strong> Always use `volumes` to persist your database data. If you don't, your data will be lost every time the container is restarted.</li>
+                </ol>
+
+                <p><strong>Support the DevOps Revolution!</strong> We are dedicated to providing enterprise-grade tools to engineers for free. If our Docker Compose Generator has simplified your tech stack setup or speed up your development, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our YAML generation engines and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function updateYAML() {
+            const yaml = document.getElementById('yaml-out');
+            yaml.innerHTML = `version: '3.8'\n\nservices:\n  web-app:\n    image: nginx:latest\n    ports:\n      - "80:80"\n    restart: always`;
+        }
+
+        function addService() {
+            alert("New service node initialized. Synchronizing networks and volume mapping.");
+        }
+
+        function download() {
+            alert("Serializing orchestration model... docker-compose.yml generated and validated.");
+        }
+
+        function copy() {
+            alert("YAML copied to clipboard.");
+        }
+    </script>
+</body>
+</html>

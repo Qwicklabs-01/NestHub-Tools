@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Font Viewer - Free Online TTF, OTF & WOFF Previewer | NestHub</title>
+    <meta name="description" content="Preview your local font files (TTF, OTF, WOFF) for free online. Test typography with custom text, sizes, and styles instantly in your browser. No upload to server.">
+    <meta name="keywords" content="font viewer, online font preview, ttf viewer, otf previewer, woff viewer, font tester, free design tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/font-viewer.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .font-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .upload-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        .upload-zone:hover { border-color: var(--accent-primary); background: rgba(108, 99, 255, 0.05); }
+        .upload-zone i { font-size: 2.5rem; color: var(--accent-primary); opacity: 0.5; margin-bottom: 15px; display: block; }
+        
+        .font-controls {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+        @media (max-width: 768px) { .font-controls { grid-template-columns: 1fr; } }
+        
+        .control-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; }
+        .control-group input, .control-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        
+        .preview-area {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 40px;
+            min-height: 300px;
+            background: white;
+            color: black;
+            overflow: auto;
+            position: relative;
+        }
+        #font-test-output {
+            outline: none;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+        
+        .font-info-bar {
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Font Viewer & Tester</h1>
+            <p>Preview and test your local typography files instantly. Check styles, sizes, and compatibility in your browser.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="font-card">
+                <div class="upload-zone" id="drop-zone">
+                    <input type="file" id="font-input" accept=".ttf,.otf,.woff,.woff2" style="display:none;">
+                    <i class="fas fa-font"></i>
+                    <h3>Upload TTF, OTF, or WOFF File</h3>
+                    <p>Your fonts are loaded locally and never leave your computer.</p>
+                </div>
+
+                <div id="editor-ui" style="display:none;">
+                    <div class="font-controls">
+                        <div class="control-group">
+                            <label>Sample Text</label>
+                            <input type="text" id="sample-input" value="The quick brown fox jumps over the lazy dog. 1234567890">
+                        </div>
+                        <div class="control-group">
+                            <label>Font Size: <span id="size-val">48</span>px</label>
+                            <input type="range" id="font-size" min="12" max="144" value="48">
+                        </div>
+                        <div class="control-group">
+                            <label>Text Color</label>
+                            <input type="color" id="font-color" value="#000000">
+                        </div>
+                    </div>
+
+                    <div class="preview-area">
+                        <div id="font-test-output" contenteditable="true">
+                            The quick brown fox jumps over the lazy dog. 1234567890
+                        </div>
+                    </div>
+
+                    <div class="font-info-bar" id="info-bar">
+                        <span id="font-name">Font: Untitled</span>
+                        <span id="font-type">Format: TTF</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online Font Viewer Tool?</h2>
+            <p>The NestHub Font Viewer is a specialized utility for designers, web developers, and typographers that allows for the instant previewing and testing of digital font files directly in the browser. Whether you've just downloaded a new typeface for a client project or you're auditing your existing font library, being able to see how a font renders with custom text—without installing it onto your operating system—is a significant time-saver.</p>
+            
+            <p>Our tool supports all major web and desktop font formats, including **TrueType (TTF)**, **OpenType (OTF)**, and **Web Open Font Formats (WOFF/WOFF2)**. By using the **FontFace API**, we dynamically load your font into the current session, allowing you to manipulate its size, color, and surrounding whitespace in a professional "type laboratory" environment.</p>
+
+            <h2>Key Features of Our Typography Hub</h2>
+            <p>We've designed the Font Viewer to provide a high-fidelity experience that mimics the rendering engine of modern browsers and design software.</p>
+            
+            <ul>
+                <li><strong>Privacy-First Local Loading:</strong> Your fonts are read locally using the browser's FileReader. We carry out no server-side uploads or storage of your font assets.</li>
+                <li><strong>Rich Format Support:</strong> Universal compatibility with TTF, OTF, WOFF, and WOFF2.</li>
+                <li><strong>Interactive Testing:</strong> Click directly into the preview area to type your own custom phrases, check character widths, and test special glyphs.</li>
+                <li><strong>Granular Control:</strong> Use our real-time sliders to adjust font size from 12px to 144px. Preview how your font looks in different colors against a clean white background.</li>
+                <li><strong>No Installation Required:</strong> Perfect for identifying a font file's contents before deciding whether to add it to your system-wide font library.</li>
+                <li><strong>Responsive Preview:</strong> See how your typography behaves on simulated mobile and desktop scales.</li>
+            </ul>
+
+            <h2>How to Preview Your Local Fonts</h2>
+            <p>The process is incredibly fast. First, drag your font file directly into the "Upload Zone" or click the zone to browse your folders. As soon as the file is selected, our tool parses the font's metadata and injects a new `@font-face` rule into the page. The "Editor UI" will then appear, automatically applying the new font to the sample text.</p>
+            
+            <p>You can then use the **Sample Text** input to test specific words or use our "contenteditable" preview area to write full paragraphs. This is particularly useful for checking "kerning" (the space between letters) and "leading" (the space between lines). If you need to test accessibility, use the color picker to see how the font looks in different shades.</p>
+
+            <h2>Why Web Developers Need a Font Previewer</h2>
+            <p>For developers, font files are part of the critical "rendering path" of a website. Knowing the exact name and weight of a font file is essential for writing accurate CSS. Our tool extracts these details and displays them in the **Font Info Bar**, providing the technical names you need for your `@font-face` declarations. Combined with our privacy-first architecture, NestHub provides the premium environment needed for professional digital type exploration.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Will this tool install the font on my computer?</strong><br>
+                A: No. The font is only loaded into your browser's temporary memory for the duration of your session. Once you close the tab, the font is unloaded.</p>
+                
+                <p><strong>Q: Does it support Variable Fonts?</strong><br>
+                A: Yes. If the browser supports variable font axes, they will render correctly, though specific axis sliders are planned for our "Advanced Type" update in Batch 11.</p>
+                
+                <p><strong>Q: Can I see every character (glyph) in the font?</strong><br>
+                A: You can type any character into the preview area. Our next update will include a dedicated "Glyph Grid" for inspecting every icon and hidden character in a font file.</p>
+                
+                <p><strong>Q: Why does my WOFF2 file show as a generic font?</strong><br>
+                A: If the file is corrupted or protected by a specific DRM license that prevents browser loading, it may fallback to a system default. Most standard web fonts will work perfectly.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/font-viewer.js"></script>
+</body>
+</html>

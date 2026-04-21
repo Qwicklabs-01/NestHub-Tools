@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Table Scraper - 140+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            color: var(--text-primary);
+            font-family: monospace;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+            margin-bottom: 25px;
+        }
+
+        .results-pane {
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: block;
+            overflow-x: auto;
+        }
+
+        .data-table th { background: var(--bg-secondary); padding: 12px; text-align: left; border: 1px solid var(--border-color); color: var(--text-secondary); }
+        .data-table td { padding: 10px; border: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Data & SEO</span>
+                <h1>Table <span class="gradient-text">Scraper</span></h1>
+                <p>Paste HTML code to instantly extract table data into CSV or JSON format.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <textarea id="html-input" placeholder="Paste <table> code or full HTML page source here..."></textarea>
+            <div style="display:flex; justify-content:center; gap:15px;">
+                <button class="chip active" onclick="scrape()"><i class="fas fa-filter"></i> Scrape Tables</button>
+                <button class="chip" onclick="downloadCSV()"><i class="fas fa-file-csv"></i> Download CSV</button>
+            </div>
+
+            <div class="results-pane reveal" id="results" style="display:none;">
+                <h3>Extracted Data</h3>
+                <div id="table-output"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let scrapedData = [];
+
+        function scrape() {
+            const html = document.getElementById('html-input').value;
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const table = doc.querySelector('table');
+
+            if (!table) {
+                alert("No table found in the provided HTML!");
+                return;
+            }
+
+            scrapedData = [];
+            const rows = table.querySelectorAll('tr');
+            
+            rows.forEach(row => {
+                const cols = row.querySelectorAll('td, th');
+                const rowData = Array.from(cols).map(c => c.innerText.trim());
+                if (rowData.length > 0) scrapedData.push(rowData);
+            });
+
+            renderTable();
+            document.getElementById('results').style.display = 'block';
+        }
+
+        function renderTable() {
+            const output = document.getElementById('table-output');
+            let html = '<table class="data-table">';
+            scrapedData.forEach((row, idx) => {
+                html += '<tr>';
+                row.forEach(cell => {
+                    html += idx === 0 ? `<th>${cell}</th>` : `<td>${cell}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</table>';
+            output.innerHTML = html;
+        }
+
+        function downloadCSV() {
+            if (scrapedData.length === 0) return;
+            const csv = scrapedData.map(row => row.map(cell => `"${cell.replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'scraped_data.csv';
+            a.click();
+        }
+    </script>
+</body>
+</html>

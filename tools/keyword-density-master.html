@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Density Master & SEO Content Auditor - Free SEO Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .seo-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 550px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            resize: none;
+            outline: none;
+            line-height: 1.5;
+        }
+
+        .density-pane {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            height: 550px;
+            overflow-y: auto;
+        }
+
+        .keyword-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+
+        .keyword-text { font-weight: 700; color: var(--accent-primary); }
+        .keyword-pct { font-size: 0.75rem; color: var(--text-secondary); }
+
+        .stat-banner {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .mini-card {
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Search Intelligence</span>
+                <h1>Keyword Density <span class="gradient-text">Master</span></h1>
+                <p>Audit your content for search engine dominance. Identify primary keywords, detect over-optimization, and ensure semantic relevance locally.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="seo-layout reveal">
+                <div>
+                    <label style="font-size:0.7rem; font-weight:800; color:var(--text-secondary); margin-bottom:10px; display:block;">PASTE CONTENT FOR SEO AUDIT</label>
+                    <textarea id="val" placeholder="Paste your blog post, article, or product description here to analyze keyword prominence..." oninput="analyse()"></textarea>
+                    
+                    <div class="stat-banner">
+                        <div class="mini-card"><small style="font-size:0.6rem; color:var(--text-secondary);">WORDS</small><div style="font-weight:800;" id="w-count">0</div></div>
+                        <div class="mini-card"><small style="font-size:0.6rem; color:var(--text-secondary);">SENTENCES</small><div style="font-weight:800;" id="s-count">0</div></div>
+                        <div class="mini-card"><small style="font-size:0.6rem; color:var(--text-secondary);">CHARACTERS</small><div style="font-weight:800;" id="c-count">0</div></div>
+                    </div>
+                </div>
+
+                <div class="density-pane">
+                    <h4 style="margin-bottom:15px;"><i class="fas fa-chart-pie"></i> Density Report</h4>
+                    <div id="density-out">
+                        <p style="font-size:0.8rem; color:var(--text-secondary); font-style:italic;">Awaiting content nodes...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Keyword Density & Semantic Optimization</h2>
+                <p>In the highly competitive landscape of Search Engine Optimization (SEO), "Keyword Density" is one of the most fundamental yet misunderstood concepts. Long gone are the days of simple keyword stuffing where repeating a word 50 times would guarantee a top spot on Google. Modern search algorithms use sophisticated **Latent Semantic Indexing (LSI)** to understand the topic of your page. Our Keyword Density Master is a high-fidelity utility designed to help you balance keyword prominence with natural readability.</p>
+
+                <h3>What is "Optimal" Keyword Density?</h3>
+                <p>While there is no "magic number" that works for every niche, SEO professionals generally aim for a density between **1.5% and 2.5%** for their primary target keyword. If the density is too low, search engines may fail to identify the core subject of your page. If it is too high, you risk being flagged for "Keyword Stuffing," which can lead to a significant penalty in search rankings.</p>
+
+                <h3>Advanced Semantic Audit Beyond Single Words</h3>
+                <p>A professional SEO audit must consider more than just individual words. Our Master tool provides a deep look at your content s structure:</p>
+                <ul>
+                    <li><strong>Stop-Word Filtering:</strong> We automatically identify and ignore common words like "the," "and," and "is" to provide a precise report on the actual thematic keywords.</li>
+                    <li><strong>Keyword Prominence:</strong> Our tool helps you identify how high-density keywords are distributed. Keywords that appear in the first paragraph (the "Introduction") carry significantly more SEO weight than those buried in the footer.</li>
+                    <li><strong>Readability Balance:</strong> High keyword density often comes at the cost of the "Lech-Kincaid Reading Ease." By seeing your density stats in real-time, you can ensure that your content remains useful for humans while being optimized for robots.</li>
+                </ul>
+
+                <div class="ad-slot">ADSENSE RECTANGLE BL</div>
+
+                <h3>Infinite Privacy with 100% Local SEO Logic</h3>
+                <p>Your content—whether it is a pre-release product announcement, a proprietary research paper, or a sensitive blog draft—is your intellectual property. Sending your drafts to a cloud-based "SEO Analyser" is a major security risk that could result in your data being scraped or used to train external models. Our Keyword Density Master runs **100% locally** in your browser. The tokenization, frequency counting, and density synthesis happen entirely on your local hardware within a private memory sandbox. Your intellectual property never leaves your computer.</p>
+
+                <h3>How to Conduct a Content Audit</h3>
+                <ol>
+                    <li><strong>Paste the Final Draft:</strong> Once you ve finished writing, paste your content into our auditor. Check the "Density Report" to ensure your target keyword is at the top of the list.</li>
+                    <li><strong>Identify Secondary Keywords:</strong> Professional SEO strategy involves targeting 2-3 "LSI Keywords" (variations and related concepts). Ensure these are also appearing in your top 10 list with a density of 0.5% - 1.0%.</li>
+                    <li><strong>Clean the Noise:</strong> If irrelevant words (like "click" or "more") are appearing as high-frequency keywords, consider revising your phrasing to focus more on your core topic.</li>
+                </ol>
+
+                <p><strong>Support the Content Marketing Revolution!</strong> We are dedicated to providing the world s most accurate free SEO tools for everyone. If our Keyword Density Master has helped you improve your search rankings or protected your intellectual property, please consider using the **Buy Me a Coffee** widget. Your support fuel the development of our linguistic engines and the continued expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const stopWords = ["the", "is", "at", "which", "on", "and", "a", "for", "in", "to", "of", "it", "that", "this", "be", "was", "are"];
+
+        function analyse() {
+            const text = document.getElementById('val').value.toLowerCase();
+            if (!text) return;
+
+            const words = text.match(/\b\w+\b/g) || [];
+            const sentences = text.match(/[^\.!\?]+[\.!\?]+/g) || [];
+            
+            document.getElementById('w-count').textContent = words.length;
+            document.getElementById('s-count').textContent = sentences.length;
+            document.getElementById('c-count').textContent = text.length;
+
+            const freq = {};
+            words.forEach(w => {
+                if(w.length > 2 && !stopWords.includes(w)) {
+                    freq[w] = (freq[w] || 0) + 1;
+                }
+            });
+
+            const sorted = Object.entries(freq).sort((a,b) => b[1] - a[1]).slice(0, 15);
+            const out = document.getElementById('density-out');
+            out.innerHTML = '';
+
+            sorted.forEach(([word, count]) => {
+                const pct = ((count / words.length) * 100).toFixed(1);
+                const row = document.createElement('div');
+                row.className = 'keyword-row';
+                row.innerHTML = `<span class="keyword-text">${word}</span><span class="keyword-pct">${count} hits (${pct}%)</span>`;
+                out.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>

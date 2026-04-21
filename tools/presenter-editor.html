@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Presenter Editor - Free Online Presentation Maker | NestHub</title>
+    <meta name="description" content="Create professional presentations and slides online for free. Use our browser-based Presenter Editor with slide management and fullscreen preview. No signup needed.">
+    <meta name="keywords" content="presenter editor, online slide maker, free presentation tool, create slides online, online ppt alternative">
+    <link rel="canonical" href="https://multitool.example.com/tools/presenter-editor.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .presenter-container {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 600px;
+            box-shadow: var(--shadow-soft);
+        }
+        .slide-list {
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .slide-thumb {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-color: white;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: relative;
+            transition: var(--transition);
+        }
+        .slide-thumb.active {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(108, 99, 255, 0.2);
+        }
+        .slide-thumb:hover .delete-slide { display: block; }
+        .delete-slide {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent-secondary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.6rem;
+            display: none;
+            text-align: center;
+            line-height: 20px;
+        }
+        .add-slide-btn {
+            padding: 10px;
+            border: 1px dashed var(--accent-primary);
+            color: var(--accent-primary);
+            background: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .slide-canvas {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #525659;
+            overflow-y: auto;
+        }
+        .slide-main {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16/9;
+            background-color: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            color: #333;
+        }
+        .slide-main h2[contenteditable="true"] {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        .slide-main p[contenteditable="true"] {
+            font-size: 1.5rem;
+            outline: none;
+        }
+        .slide-toolbar {
+            padding: 10px 20px;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        /* Fullscreen View */
+        .preview-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .preview-content {
+            width: 90vw;
+            aspect-ratio: 16/9;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            padding: 60px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Presenter Editor</h1>
+            <p>Design stunning presentations right in your browser. Fast, free, and no login required.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <div class="slide-toolbar reveal">
+            <div style="display: flex; gap: 10px;">
+                <button id="play-presentation" style="background-color: var(--accent-primary); color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;">
+                    <i class="fas fa-play"></i> Present
+                </button>
+                <button id="export-json" title="Download Source"><i class="fas fa-download"></i> Export</button>
+            </div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                <i class="fas fa-save"></i> Autosaved locally
+            </div>
+        </div>
+
+        <section class="presenter-section reveal">
+            <div class="presenter-container">
+                <div class="slide-list" id="thumbnail-list">
+                    <!-- Thumbnails generated here -->
+                    <button class="add-slide-btn" id="add-slide"><i class="fas fa-plus"></i> New Slide</button>
+                </div>
+                
+                <div class="slide-canvas">
+                    <div class="slide-main" id="editor-slide">
+                        <h2 contenteditable="true" id="slide-title">Double click to edit title</h2>
+                        <p contenteditable="true" id="slide-subtitle">Click to add subtitle</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Presenter Editor Tool?</h2>
+            <p>The Presenter Editor is an advanced, browser-based slide creation tool designed for speakers, students, and professionals who need to build presentations quickly and effectively. In an era where presentation software often comes with high subscription costs and complex installation requirements, our tool provides a lightweight, professional alternative that runs entirely on your device.</p>
+            
+            <p>Our philosophy focuses on **speed and focus**. We've removed the clutter of traditional office suites to give you an interface that prioritizes your content. Because the Presenter Editor is client-side, your presentation data is never uploaded to a server, ensuring that your business strategies, academic research, or personal stories remain completely private.</p>
+
+            <h2>Key Features of Our Online Presentation Tool</h2>
+            <p>Despite being browser-based, the NestHub Presenter Editor offers a rich feature set that allows you to create high-quality slide decks for meetings, webinars, or academic defenses.</p>
+            
+            <ul>
+                <li><strong>Slide Management:</strong> Easily add, reorder, or delete slides from your deck using the intuitive sidebar.</li>
+                <li><strong>Rich Formatting:</strong> Full control over headings and body text with inline editing functionality.</li>
+                <li><strong>Fullscreen Presentation Mode:</strong> Transition seamlessly from editing to presenting with a professional, distraction-free playback mode.</li>
+                <li><strong>Privacy centric:</strong> No cloud storage. No data harvesting. Your ideas belong to you.</li>
+                <li><strong>Instant Export:</strong> Save your presentation as a JSON data file to re-load later or share with colleagues.</li>
+                <li><strong>Responsive Design:</strong> Build your slides on a desktop and review them on your tablet or smartphone.</li>
+            </ul>
+
+            <h2>How to Create Professional Slides</h2>
+            <p>Starting your first presentation is simple. Click the "New Slide" button in the sidebar to add a blank canvas to your deck. You can then click directly on the title or subtitle areas to begin typing. The editor supports standard keyboard shortcuts for editing, and the sidebar provides a visual overview of your entire project.</p>
+            
+            <p>When you are ready to share your work, use the "Present" button. This will launch a fullscreen view of your slides, allowing you to navigate through your deck using the arrow keys or a clicker. For long-term storage, use the "Export" button to download a local copy of your presentation data that can be imported back into the tool at any time.</p>
+
+            <h2>Why Choose NestHub Presenter?</h2>
+            <p>Web-based presenting is the future. It eliminates compatibility issues ("will my PPT work on this Mac?") and ensures that your tools are always available as long as you have a web browser. By combining this accessibility with a modern, clean aesthetic, NestHub provides a premium experience that helps your message stand out without the distractions of legacy software.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Can I add images to my slides?</strong><br>
+                A: Currently, the editor supports text-based layouts. Image support and custom themes are planned for the next major update in our 디자인 suite.</p>
+                
+                <p><strong>Q: Is there a limit to the number of slides?</strong><br>
+                A: No. You can add as many slides as your browser's memory can handle. For most professional presentations (10-50 slides), the tool will remain lightning fast.</p>
+                
+                <p><strong>Q: Does it work offline?</strong><br>
+                A: Yes. Once you load the tool, you can continue to create and edit slides without an active internet connection as all processing is local.</p>
+                
+                <p><strong>Q: How do I save my presentation?</strong><br>
+                A: Use the "Export" button to download a file containing your presentation data. To continue working later, simply drag that file back into the tool.</p>
+            </div>
+        </article>
+    </main>
+
+    <!-- Preview Overlay -->
+    <div class="preview-overlay" id="preview-overlay">
+        <div class="preview-content" id="preview-inner">
+            <!-- Content filled by script -->
+        </div>
+        <div style="position: absolute; bottom: 20px; color: white; opacity: 0.5;">Press ESC to exit</div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/presenter.js"></script>
+</body>
+</html>

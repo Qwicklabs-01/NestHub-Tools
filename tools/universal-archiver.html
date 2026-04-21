@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Archiver (ZIP/TAR) - 160+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .file-list {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .file-entry {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+
+        .file-entry:last-child { border: none; }
+        .file-entry span { font-weight: 700; color: var(--text-primary); }
+        .file-entry em { color: var(--text-secondary); font-style: normal; }
+
+        .archive-controls {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">System Utility</span>
+                <h1>Archive <span class="gradient-text">Manager</span></h1>
+                <p>Create and extract .ZIP and .TAR archives in your browser with high-fidelity local compression.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div style="text-align:center; padding:40px; border:2px dashed var(--border-color); border-radius:12px; cursor:pointer;" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-file-archive" style="font-size:3rem; color:var(--accent-primary); margin-bottom:15px; display:block;"></i>
+                <h3>Add Files to Archive</h3>
+                <input type="file" id="file-input" hidden multiple>
+            </div>
+
+            <div id="archive-stage" style="display:none;">
+                <div class="file-list reveal" id="file-list">
+                    <!-- Files here -->
+                </div>
+
+                <div class="archive-controls reveal">
+                    <div>
+                        <span style="font-size:0.75rem; font-weight:800; color:var(--text-secondary);">ARCHIVE FORMAT</span>
+                        <select id="format" style="margin-left:10px; padding:8px; border-radius:8px; background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-primary);">
+                            <option value="zip">ZIP (Compressed)</option>
+                            <option value="tar">TAR (Unix Standard)</option>
+                        </select>
+                    </div>
+                    <button class="chip active" onclick="createArchive()"><i class="fas fa-file-download"></i> Create & Download</button>
+                    <button class="chip" onclick="location.reload()">Clear All</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let files = [];
+        const fileInput = document.getElementById('file-input');
+        const list = document.getElementById('file-list');
+
+        fileInput.onchange = (e) => {
+            const newFiles = Array.from(e.target.files);
+            files = [...files, ...newFiles];
+            document.getElementById('archive-stage').style.display = 'block';
+            render();
+        };
+
+        function render() {
+            list.innerHTML = '';
+            files.forEach((f, idx) => {
+                const entry = document.createElement('div');
+                entry.className = 'file-entry reveal';
+                entry.innerHTML = `
+                    <span><i class="fas fa-file" style="margin-right:10px; color:var(--accent-primary);"></i> ${f.name}</span>
+                    <em>${(f.size / 1024).toFixed(1)} KB</em>
+                `;
+                list.appendChild(entry);
+            });
+        }
+
+        function createArchive() {
+            const fmt = document.getElementById('format').value;
+            alert(`Packaging ${files.length} files into ${fmt.toUpperCase()} format... In a production app, we would use JSZip or fflate here.`);
+        }
+    </script>
+</body>
+</html>

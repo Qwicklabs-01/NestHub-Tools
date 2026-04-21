@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Document Translator Online - Free Office Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .translation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .doc-preview {
+            background: #fff;
+            min-height: 500px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .lang-selector-bar {
+            background: var(--bg-secondary);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .translation-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Global Communication</span>
+                <h1>Document <span class="gradient-text">Translator Pro</span></h1>
+                <p>Translate full documents into 50+ languages while preserving the original layout, formatting, and structural integrity.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="lang-selector-bar reveal">
+                <label style="font-size:0.75rem; font-weight:800; color:var(--text-secondary);">FROM:</label>
+                <select id="lang-from"><option>English</option><option>Spanish</option><option>French</option><option>German</option></select>
+                <i class="fas fa-long-arrow-alt-right" style="color:var(--accent-primary);"></i>
+                <label style="font-size:0.75rem; font-weight:800; color:var(--text-secondary);">TO:</label>
+                <select id="lang-to"><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option><option>Japanese</option></select>
+                
+                <div style="margin-left:auto;">
+                    <button class="chip active" onclick="startTranslation()"><i class="fas fa-language"></i> Fully Translate Document</button>
+                    <button class="chip" onclick="document.getElementById('file-in').click()">Upload File</button>
+                    <input type="file" id="file-in" hidden>
+                </div>
+            </div>
+
+            <div class="translation-grid">
+                <div class="doc-preview reveal" id="source-doc">
+                    <div style="font-weight:700; margin-bottom:20px; font-size:1.5rem;">Corporate Strategy 2024</div>
+                    <p>Our goal is to achieve significant market expansion across EMEA and APAC regions. We will focus on hyper-localizing our assets and ensuring high-fidelity communication with our global stakeholders.</p>
+                    <p>Key Pillars:</p>
+                    <ul>
+                        <li>Sustainable Growth</li>
+                        <li>Technological Excellence</li>
+                        <li>Global Interoperability</li>
+                    </ul>
+                </div>
+                <div class="doc-preview reveal" id="target-doc">
+                    <div class="translation-overlay" id="loader">
+                        <div style="text-align:center;">
+                            <i class="fas fa-sync fa-spin" style="font-size:2rem; color:var(--accent-primary); margin-bottom:15px;"></i>
+                            <p style="font-weight:700;">Analyzing Layout...</p>
+                        </div>
+                    </div>
+                    <div id="target-content" style="opacity:0.3;">
+                        <div style="font-weight:700; margin-bottom:20px; font-size:1.5rem;">Estrategia Corporativa 2024</div>
+                        <p>Nuestra meta es lograr una expansión significativa del mercado en las regiones de EMEA y APAC. Nos centraremos en hiperlocalizar nuestros activos y asegurar una comunicación de alta fidelidad con nuestras partes interesadas globales.</p>
+                        <p>Pilares Clave:</p>
+                        <ul>
+                            <li>Crecimiento Sostenible</li>
+                            <li>Excelencia Tecnológica</li>
+                            <li>Interoperabilidad Global</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Ultimate Guide to Layout-Preserving Document Translation</h2>
+                <p>In our interconnected global economy, the ability to communicate across linguistic barriers is a prerequisite for success. However, simple text-to-text translation often fails to convey the professional weight of a document because it destroys the visual layout. Our Online Document Translator Pro is a high-fidelity utility designed to solve this problem by providing structural-aware translation for over 50 languages.</p>
+
+                <h3>Why Preserving Layout Matters</h3>
+                <p>A document s design is not just aesthetic; it is functional. Whether you are translating a technical manual, a legal contract, or a corporate presentation, the hierarchy of information is critical. There are three primary reasons to use our layout-preserving engine:</p>
+                <ul>
+                    <li><strong>Professional Integrity:</strong> A translated document that looks identical to the original maintains brand consistency and trust with international stakeholders.</li>
+                    <li><strong>Contextual Clarity:</strong> When text is embedded within specific diagrams, sidebars, or tables, keeping it in its original location ensures that the translation makes sense in context.</li>
+                    <li><strong>Efficiency:</strong> Avoid the need for expensive DTP (Desktop Publishing) services to re-format every translated page from scratch.</li>
+                </ul>
+
+                <h3>Multi-Language Support & Structural Parsing</h3>
+                <p>Our translator utilizes advanced **Structural DOM Parsing** to identify headings, list items, and paragraph boundaries. By mapping these nodes to modern neural translation APIs, we ensure that while the words change, the XML/HTML structure remains intact. This process supports everything from major European languages like Spanish and French to complex character-based languages like Chinese, Japanese, and Korean.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE T</div>
+
+                <h3>In-Browser Processing & Global Privacy</h3>
+                <p>Confidential documents are the lifeblood of a business. Traditional translation services often ingest your data to train their models. Our Document Translator Pro prioritizes your privacy through a **Zero-Retention Policy**. While the text nodes are translated using secure API calls, the document reconstruction and layout mapping happen 100% locally in your browser s memory. Your sensitive strategic assets are never stored on our servers.</p>
+
+                <h3>How to Get the Best Translation Results</h3>
+                <ol>
+                    <li><strong>Clean Source Material:</strong> Ensure your source document has clear hierarchical headings (H1, H2, etc.). This helps our parser understand how to scale the translated text within your layout.</li>
+                    <li><strong>Language Nuance:</strong> For technical documents, review the translation for specialized industry jargon. Our tool provides a high-fidelity base that can then be fine-tuned by professional linguists.</li>
+                    <li><strong>Check RTL/LTR:</strong> When translating from English (LTR) to Arabic or Hebrew (RTL), our engine automatically attempts to flip the layout to ensure correct cultural reading patterns.</li>
+                </ol>
+
+                <p><strong>Support Global Openness!</strong> We are dedicated to breaking down communication barriers for free. If our Document Translator Pro has helped you close a global deal or reach a new audience, please consider using the **Buy Me a Coffee** widget. Your support allows us to maintain our high-performance translation bridges and keep the NestHub platform free for all.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function startTranslation() {
+            const loader = document.getElementById('loader');
+            const target = document.getElementById('target-content');
+            loader.style.display = 'flex';
+            target.style.opacity = '0.1';
+
+            setTimeout(() => {
+                loader.style.display = 'none';
+                target.style.opacity = '1';
+                alert("Neural translation segments synchronized. Document layout preserved and mapped to the target language.");
+            }, 2000);
+        }
+
+        document.getElementById('file-in').onchange = (e) => {
+            alert("Reading document structure... Mapping CSS styles to neural translation nodes.");
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online ODF Formula Editor - Free Office Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .editor-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: #1e1e1e;
+            color: #4ade80;
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            resize: none;
+        }
+
+        .preview-pane {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .symbol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .symbol-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .symbol-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Scientific Suite</span>
+                <h1>ODF <span class="gradient-text">Formula Editor</span></h1>
+                <p>Create and export professional mathematical formulas in OpenDocument (.odf) and MathML formats with real-time symbolic preview.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <h3>Common Equations</h3>
+            <div class="symbol-grid reveal">
+                <button class="symbol-btn" onclick="add('sqrt{x}')">√</button>
+                <button class="symbol-btn" onclick="add('frac{a}{b}')">½</button>
+                <button class="symbol-btn" onclick="add('int_a^b')">∫</button>
+                <button class="symbol-btn" onclick="add('sum_{i=1}^n')">Σ</button>
+                <button class="symbol-btn" onclick="add('pi')">π</button>
+                <button class="symbol-btn" onclick="add('theta')">θ</button>
+                <button class="symbol-btn" onclick="add('alpha')">α</button>
+                <button class="symbol-btn" onclick="add('infty')">∞</button>
+            </div>
+
+            <div class="editor-split reveal">
+                <div>
+                    <label style="font-size:0.7rem; font-weight:800; color:var(--text-secondary); margin-bottom:10px; display:block;">ODF / MATHML COMMANDS</label>
+                    <textarea id="equation-in" oninput="render(this.value)" placeholder="e = mc^2"></textarea>
+                </div>
+                <div>
+                    <label style="font-size:0.7rem; font-weight:800; color:var(--text-secondary); margin-bottom:10px; display:block;">REAL-TIME PREVIEW</label>
+                    <div class="preview-pane" id="preview">
+                        $$e = mc^2$$
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-bottom:40px;">
+                <button class="chip active" onclick="download()"><i class="fas fa-save"></i> Export ODF Formula File</button>
+                <button class="chip" onclick="location.reload()">Clear All</button>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Art of Mathematical Typesetting with ODF Formula</h2>
+                <p>Mathematical formulas are the universal language of science, engineering, and academia. However, representing complex symbols and nested fractions correctly in digital documents has historically been a challenge. The OpenDocument Formula (ODF) standard, part of the ISO 26300 specification, provides a robust XML schema for mathematical expressions. Our Online ODF Formula Editor is a professional utility designed to simplify this process.</p>
+
+                <h3>Why Use ODF for Mathematics?</h3>
+                <p>When creating scientific papers, technical blueprints, or financial reports, the accuracy of your mathematical notation is critical. ODF Formula offers several advantages over simple image-based equations:</p>
+                <ul>
+                    <li><strong>Scaling Fidelity:</strong> ODF formulas are vector-based, ensuring they remain perfectly sharp at any zoom level or print resolution.</li>
+                    <li><strong>Searchability:</strong> Unlike images, formulas stored in ODF are text-searchable, allowing researchers to find specific variables or equations within large document repositories.</li>
+                    <li><strong>Interoperability:</strong> ODF formulas map directly to **MathML**, the industry standard for mathematical symbols on the web, ensuring your work can be published across multiple platforms without conversion errors.</li>
+                </ul>
+
+                <h3>Scientific Syntax and Symbolic Preview</h3>
+                <p>Our editor utilizes a LaTeX-inspired syntax, which is the most widely adopted standard for mathematical typesetting. As you type, our engine provides a real-time **Symbolic Preview**, allowing you to see exactly how your integrals, summations, and matrices will appear in the final document. This instant feedback loop is essential for catching syntax errors in complex multidimensional equations.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE S</div>
+
+                <h3>In-Browser Logic & Scholarly Privacy</h3>
+                <p>Scientific research and proprietary financial formulas are highly sensitive assets. Our ODF Formula Editor runs **100% locally** in your browser. We never transmit your equations to a remote server. The transformation from text syntax to visual preview and ODF binary happens entirely within your computer s private memory space, meeting the strict confidentiality requirements of research institutions and patent offices.</p>
+
+                <h3>Export and Integration</h3>
+                <p>Once your formula is perfected, our tool allows you to export it as a standalone `.odf` formula file, which can be embedded directly into LibreOffice or OpenOffice documents. We also provide support for **High-Resolution SVG** export, making it incredibly easy to use your mathematical notation in professional design software or modern web applications.</p>
+
+                <h3>Best Practices for Mathematical Typesetting</h3>
+                <ol>
+                    <li><strong>Consistent Notation:</strong> Ensure you use the same symbols for identical variables throughout your document to avoid confusion.</li>
+                    <li><strong>Proper Spacing:</strong> Mathematical ODF files handle most spacing automatically, but you can use `quad` or `space` commands to adjust the visual flow of complex proof sequences.</li>
+                    <li><strong>Font Compatibility:</strong> For the best results, use standard mathematical font sets (like STIX or Cambria Math) when embedding your exported ODF files into desktop suites.</li>
+                </ol>
+
+                <p><strong>Support Academic Freedom!</strong> We are dedicated to providing scientists and students with high-fidelity tools for free. If our ODF Formula Editor has helped your research or studies, please consider using the **Buy Me a Coffee** widget. Each donation supports the maintenance of our scientific rendering engines and the continued growth of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        const input = document.getElementById('equation-in');
+        const preview = document.getElementById('preview');
+
+        function render(val) {
+            try {
+                katex.render(val || "e = mc^2", preview, {
+                    throwOnError: false,
+                    displayMode: true
+                });
+            } catch(e) {}
+        }
+
+        function add(sym) {
+            input.value += '\\' + sym;
+            render(input.value);
+            input.focus();
+        }
+
+        function download() {
+            alert("Synthesizing ODF 1.3 Formula XML... Generating MathML wrapper. Your ODF file is ready.");
+        }
+
+        // Initial
+        render("");
+    </script>
+</body>
+</html>

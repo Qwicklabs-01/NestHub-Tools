@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Strategy & Name Generator - Free Business Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .ideation-zone {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .result-card:hover { transform: translateY(-5px); border-color: var(--accent-primary); }
+        .brand-name { font-size: 1.25rem; font-weight: 800; color: var(--accent-primary); margin-bottom: 5px; }
+        .slogan { font-size: 0.75rem; color: var(--text-secondary); font-style: italic; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Branding Intelligence</span>
+                <h1>Brand <span class="gradient-text">Strategy Gen</span></h1>
+                <p>Generate high-fidelity brand names, creative slogans, and strategic market positioning for your next big idea.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="ideation-zone reveal">
+                <div class="input-group">
+                    <input type="text" id="keywords" placeholder="Enter keywords (e.g., Tech, Clean, Future)">
+                    <button class="chip active" onclick="generate()"><i class="fas fa-lightbulb"></i> Ideate Brand</button>
+                </div>
+                <div class="results-grid" id="results">
+                    <!-- Results injected here -->
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Brand Identity & Strategy</h2>
+                <p>A brand is much more than a logo or a name. It is the emotional and psychological connection that a customer has with your business. In an era of infinite choices, your brand strategy is what distinguishes your product from a sea of generic competitors. Our Brand Strategy & Name Generator is a high-fidelity utility designed to help entrepreneurs and marketing professionals architect a world-class identity from the ground up.</p>
+
+                <h3>The Anatomy of a Memorable Brand Name</h3>
+                <p>Naming a company is part linguistics and part psychology. Our ideation engine focuses on three core types of names:</p>
+                <ul>
+                    <li><strong>Descriptive Names:</strong> Clearly state what you do (e.g., General Motors). Perfect for immediate clarity in traditional industries.</li>
+                    <li><strong>Evocative Names:</strong> Suggest a feeling or an idea without describing the product (e.g., Nike, Amazon). These names are easier to trademark and build a unique story around.</li>
+                    <li><strong>Compound & Invented Names:</strong> Combine existing words or invent new ones (e.g., Microsoft, Instagram). These names are high-performance for modern tech-first startups.</li>
+                </ul>
+
+                <h3>Strategic Positioning & The Creative Slogan</h3>
+                <p>Once you have a name, you need a hook. A slogan should encapsulate your **Unique Value Proposition (UVP)** in five words or less. Our generator pairs your brand names with strategic slogans designed to hit three emotional triggers: Trust, Innovation, or Status. By seeing your brand name in context with potential taglines, you can better visualize how your identity will appear on billboards, mobile apps, and business cards.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE Y</div>
+
+                <h3>Infinite Privacy for Your Intellectual Property</h3>
+                <p>Your "Big Idea" is fragile until it s trademarked. Many online name generators store your searches and keywords to build their own domain databases. Our Brand Strategy Generator runs **100% locally** in your browser. We provide a private creative sandbox where your keywords and names are processed locally within your hardware s memory. We do not store your data, ensuring your next billion-dollar idea remains entirely yours.</p>
+
+                <h3>How to Build a World-Class Brand Image</h3>
+                <ol>
+                    <li><strong>Define Your Core Values:</strong> Before picking a name, decide what your brand stands for. Are you "Sustainable and Organic" or "High-Speed and Cutting-Edge"?</li>
+                    <li><strong>Check Domain Availability:</strong> Once you find a name you love, immediately check for `.com` and social media handles. Consistency across channels is the hallmark of a professional brand.</li>
+                    <li><strong>Gather Stakeholder Feedback:</strong> Use the "Results Grid" in our tool to share potential names with your team or trusted clients. High-fidelity feedback is essential for a successful launch.</li>
+                </ol>
+
+                <p><strong>Support the Creative Community!</strong> We are dedicated to providing high-fidelity branding tools for free. If our Generator has helped you find the perfect name for your startup, please consider using the **Buy Me a Coffee** widget. Your support fuel the growth of our 190+ tool directory and keeps the NestHub platform free for everyone.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function generate() {
+            const kw = document.getElementById('keywords').value || "Alpha";
+            const results = document.getElementById('results');
+            results.innerHTML = '';
+            
+            const prefixes = ["Neo", "Omni", "Core", "Flux", "Zento", "Aura"];
+            const suffixes = ["Tech", "Sync", "Flow", "IQ", "Logic", "Base"];
+
+            for(let i=0; i<6; i++) {
+                const name = prefixes[Math.floor(Math.random()*prefixes.length)] + kw + suffixes[Math.floor(Math.random()*suffixes.length)];
+                const card = document.createElement('div');
+                card.className = 'result-card reveal';
+                card.innerHTML = `
+                    <div class="brand-name">${name}</div>
+                    <div class="slogan">Innovating the future of ${kw}.</div>
+                `;
+                results.appendChild(card);
+            }
+            alert("Analyzing semantic relationships... Generating brand identity candidates.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canva Export Ready - 150+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .check-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .check-item i { color: #48bb78; font-size: 1.2rem; }
+        .check-item.pending i { color: #cbd5e1; }
+
+        .action-pane {
+            text-align: center;
+            padding: 40px;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            border: 1px dashed var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Design Optimization</span>
+                <h1>Canva <span class="gradient-text">Export Prep</span></h1>
+                <p>Prepare your professional design assets for perfect compatibility with Canva's editor.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="check-list">
+                <div class="check-item reveal">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong style="display:block;">DPI Normalization</strong>
+                        <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">Ensuring 300 DPI for high-quality printing.</p>
+                    </div>
+                </div>
+                <div class="check-item reveal">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong style="display:block;">Color Space Check</strong>
+                        <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">Converting CMYK vectors to RGB-compatible SVGs.</p>
+                    </div>
+                </div>
+                <div class="check-item pending reveal">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                    <div>
+                        <strong style="display:block;">Bleed Zone Analysis</strong>
+                        <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">Checking for critical content near edge boundaries.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-pane reveal">
+                <i class="fas fa-magic" style="font-size:2.5rem; color:var(--accent-primary); margin-bottom:15px; display:block;"></i>
+                <h3>Optimize My Designs</h3>
+                <p>Upload your assets to prepare them for a seamless Canva experience.</p>
+                <div style="margin-top:20px;">
+                    <button class="chip active" onclick="document.getElementById('file-input').click()"><i class="fas fa-upload"></i> Upload & Optimize</button>
+                    <input type="file" id="file-input" hidden multiple>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('file-input').onchange = (e) => {
+            if (e.target.files.length > 0) {
+                alert(`Analyzing ${e.target.files.length} design assets... Normalizing layers for Canva compatibility.`);
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diceware Passphrase Gen - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .passphrase-display {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 16px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin: 30px 0;
+            border: 2px dashed var(--border-color);
+            word-break: break-all;
+        }
+
+        .entropy-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-val { font-size: 1.2rem; font-weight: 800; display: block; }
+        .stat-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        input[type="range"] {
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Advanced Security</span>
+                <h1>Diceware <span class="gradient-text">Passphrase</span></h1>
+                <p>Generate human-memorable, machine-impossible passphrases using high-entropy randomness.</p>
+            </div>
+        </section>
+
+        <div class="tool-container reveal">
+            <div class="entropy-stats">
+                <div class="stat-item">
+                    <span class="stat-val" id="word-count-val">5</span>
+                    <span class="stat-label">Words</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-val" id="bits-val">64 bits</span>
+                    <span class="stat-label">Entropy</span>
+                </div>
+            </div>
+
+            <div class="passphrase-display" id="pass-display">...</div>
+
+            <div class="control-group">
+                <span>Length:</span>
+                <input type="range" id="word-count" min="3" max="10" value="5">
+                <button class="chip active" onclick="generate()"><i class="fas fa-sync"></i> Generate New</button>
+                <button class="chip" onclick="copy()"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // A curated list of easy-to-remember words (subset for demo, usually 7776 for full diceware)
+        const wordlist = ["apple", "river", "mountain", "ocean", "cloud", "sun", "forest", "shield", "dragon", "star", "bridge", "desert", "silent", "brave", "bright", "golden", "shadow", "winter", "summer", "spirit", "planet", "galaxy", "rocket", "comet", "nebula", "portal", "quantum", "matrix", "vector", "binary", "system", "logic", "cipher", "secret", "locked", "secure", "hidden", "private", "access", "global", "carbon", "oxygen", "energy", "plasma", "frozen", "melted", "liquid", "solid", "atomic", "cosmic"];
+
+        const display = document.getElementById('pass-display');
+        const slider = document.getElementById('word-count');
+        const countVal = document.getElementById('word-count-val');
+        const bitsVal = document.getElementById('bits-val');
+
+        function generate() {
+            const count = parseInt(slider.value);
+            countVal.textContent = count;
+            
+            // Calculate entropy: log2(wordlist_length^count)
+            const entropy = Math.round(Math.log2(wordlist.length) * count);
+            bitsVal.textContent = `${entropy} bits`;
+
+            const words = [];
+            const array = new Uint32Array(count);
+            crypto.getRandomValues(array);
+
+            for (let i = 0; i < count; i++) {
+                const index = array[i] % wordlist.length;
+                words.push(wordlist[index]);
+            }
+
+            display.textContent = words.join('-');
+        }
+
+        slider.oninput = generate;
+
+        function copy() {
+            navigator.clipboard.writeText(display.textContent);
+            alert("Passphrase copied!");
+        }
+
+        generate();
+    </script>
+</body>
+</html>

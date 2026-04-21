@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>JS Minifier - Free Online JavaScript Compression Tool | NestHub</title>
+    <meta name="description" content="Minify your JavaScript code for free online. Our JS compressor removes comments and extra spaces to shrink your script size and improve web performance. Fast, secure, and client-side.">
+    <meta name="keywords" content="js minifier, javascript compressor online, shrink js file, remove js comments, faster website script, seo coding tool, free js compressor">
+    <link rel="canonical" href="https://multitool.example.com/tools/js-minifier.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .minifier-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .pane-label { font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; color: var(--text-secondary); display: flex; justify-content: space-between; }
+        textarea {
+            width: 100%;
+            height: 450px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            resize: none;
+            color: var(--text-primary);
+        }
+
+        .tool-bar {
+            background: var(--bg-secondary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stats-badge {
+            margin-left: auto;
+            background: var(--bg-card);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+        }
+        
+        .btn-minify {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Expert JS Minifier</h1>
+            <p>Optimize your scripts for speed. Strip the bloat from your JavaScript and deliver a high-performance experience.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="minifier-container">
+                <div class="tool-bar">
+                    <div style="font-weight:700; font-size:0.9rem;"><i class="fab fa-js-square" style="color:#f7df1e;"></i> JS Compressor (Lite)</div>
+                    <button id="btn-minify" class="btn-minify">Minify JavaScript</button>
+                    <div class="stats-badge" id="stats-area" style="display:none;">
+                        Saved: <span id="saved-pct">0%</span> (<span id="saved-kb">0</span> KB)
+                    </div>
+                </div>
+
+                <div class="main-layout">
+                    <div class="input-pane">
+                        <div class="pane-label">
+                            RAW JAVASCRIPT SOURCE
+                            <span id="label-orig-size">0 B</span>
+                        </div>
+                        <textarea id="js-input" placeholder="Paste your JS code here..."></textarea>
+                    </div>
+                    <div class="output-pane">
+                        <div class="pane-label">
+                            MINIFIED OUTPUT
+                            <span id="label-mini-size">0 B</span>
+                        </div>
+                        <textarea id="js-output" readonly placeholder="Compressed code..."></textarea>
+                        <button id="btn-copy" style="width:100%; margin-top:10px; padding:10px; background:none; border:1px solid var(--border-color); border-radius:6px; cursor:pointer; font-weight:600;">
+                            <i class="fas fa-copy"></i> Copy Minified JS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is JavaScript Minification?</h2>
+            <p>JavaScript Minification is the technical process of optimizing a script file by removing unnecessary characters—such as comments, whitespace, and formatting—to reduce the total number of bytes that need to be transferred over the network. In the professional web development world, scripts are written with human-centric features like clear indentation, descriptive comments, and multi-line structures for maintainability. However, the browser's JavaScript engine only needs the raw tokens and logic. A minifier effectively bridges this gap by creating a production-ready version that loads faster without changing the underlying behavior of the code.</p>
+            
+            <p>The NestHub JS Minifier is a professional, browser-native utility designed for rapid code optimization. By performing all transformations locally on your machine, it ensures that your proprietary logic, API keys, and internal functions are **never uploaded to a central server**. Our tool provides a "non-destructive" minification path, focusing on reducing the literal footprint of the code while maintaining its professional integrity.</p>
+
+            <h2>Why JS Optimization is Vital for Modern SEO</h2>
+            <p>In the age of "Mobile-First" indexing, JavaScript performance is one of the most significant factors in a website's overall search ranking. Large script files delay the browser's main thread, leading to poor scores in Google's Core Web Vitals:</p>
+            
+            <ul>
+                <li><strong>First Input Delay (FID):</strong> Smaller scripts are parsed faster, allowing the browser to respond to user interactions (like clicks or scrolls) much sooner after a page loads.</li>
+                <li><strong>LCP and TBT Optimization:</strong> By reducing the total payload, you decrease the "Total Blocking Time" (TBT), which is a major signal of a high-quality, high-performance website.</li>
+                <li><strong>Crawl Budget Savings:</strong> Efficient files allow search engine crawlers to scan your site more deeply, ensuring that dynamic content is discovered and indexed correctly.</li>
+                <li><strong>Enhanced Mobile Experience:</strong> Users on 3G and 4G networks feel the difference of even a 5KB reduction. Minification ensures your site feels "snappy" even on entry-level smartphones.</li>
+            </ul>
+
+            <h2>How to Use the JS Minifier Tool</h2>
+            <p>Optimization is a seamless three-step process. First, copy your raw JavaScript code and paste it into the **Raw JavaScript Source** pane. Our tool will instantly calculate the file size. Second, click **Minify JavaScript**. The tool will run a series of professional regex-based filters to purge single-line comments (`//`), block comments (`/* ... */`), and all redundant whitespace and newlines.</p>
+            
+            <p>Third, observe the **Statistics Badge** to see your efficiency gains. We have seen reduction rates of up to 40% for comment-heavy architectural scripts. Finally, click "Copy Minified JS" to transfer the code into your final production environment. For maximum performance, we recommend using this tool in conjunction with our "HTML Minifier" and "JSON Formatter" tools to ensure your entire data layer is as lean as possible.</p>
+
+            <h2>Security and Developer Sovereignty</h2>
+            <p>At NestHub, we understand that JavaScript often contains sensitive business logic. That is why our minifier is built to be **100% Client-Side**. No data is stored, and no data is transmitted. You maintain total sovereignty over your source code throughout the entire optimization process. It is a premium, free utility that enables the world's developer community to ship faster, more secure, and more professional code. Optimize your scripts today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Will minifying JS break my code?</strong><br>
+                A: Our "Lite" minifier is designed to be highly safe. It removes comments and whitespace but does not rename variables (mangling). This ensures that your function calls and variable references remain perfectly intact across your entire application.</p>
+                
+                <p><strong>Q: Should I minify node_modules?</strong><br>
+                A: Most third-party libraries come pre-minified (looking for `.min.js` files). You should primarily use this tool for your own custom "hand-written" scripts.</p>
+                
+                <p><strong>Q: How does this differ from "Bundling"?</strong><br>
+                A: Bundling (like Webpack) combines multiple files into one. Minification (this tool) reduces the size of each individual character within those files. For best results, you should do both.</p>
+                
+                <p><strong>Q: Does it support ES6+ features?</strong><br>
+                A: Yes. Since we are only removing non-functional characters (comments/whitespace), modern syntax like arrow functions, template literals, and async/await are fully supported.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/js-minifier.js"></script>
+</body>
+</html>

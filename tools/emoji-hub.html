@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Hub & Search - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .emoji-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .emoji-item:hover {
+            transform: scale(1.15);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .emoji-category {
+            margin-top: 40px;
+        }
+
+        .emoji-category h3 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-feedback {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Engagement Tool</span>
+                <h1>Emoji <span class="gradient-text">Hub</span></h1>
+                <p>Quickly find and copy the perfect emoji for your social media posts.</p>
+                
+                <div class="search-box-premium" style="max-width: 500px; margin-top:30px;">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="emoji-search" placeholder="Search emoji (e.g., 'fire', 'heart')...">
+                </div>
+            </div>
+        </section>
+
+        <div id="emoji-sections"></div>
+        <div id="no-results" class="search-feedback">No emojis found matching your search.</div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const emojiData = {
+            "Smileys & People": ["😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "☺️", "😊", "😇", "🙂", "🙃", "😉", "😌", "😍", "🥰", "😘", "😗", "😙", "😚", "😋", "😛", "😝", "😜", "🤪", "🤨", "🧐", "🤓", "😎", "🤩", "🥳", "😏", "😒", "😞", "😔", "😟", "😕", "🙁", "☹️", "😮", "😯", "😲", "😳", "🥺", "😦", "😧", "😨", "😰", "😥", "😢", "😭", "😱", "😖", "😣", "😞", "😓", "😩", "😫", "🥱", "😤", "😡", "😠", "🤬", "😈", "👿", "💀", "☠️", "💩", "🤡", "👹", "👺", "👻", "👽", "👾", "🤖", "😺", "😸", "😻", "😼", "😽", "😾", "🤲", "👐", "🙌", "👏", "🤝", "👍", "👎", "👊", "✊", "🤛", "🤜", "🤞", "🤟", "🤘", "👌", "🤌", "🤏", "👈", "👉", "👆", "👇", "🤙", "🤚", "🖐", "🖖", "👋", "✍️", "🙏"],
+            "Business & Tech": ["💻", "⌨️", "🖥", "🖱", "🖨", "🖲", "🕹", "🗜", "💽", "💾", "💿", "📀", "📼", "📷", "📸", "📹", "🎥", "📽", "🎞", "📞", "☎️", "📟", "📠", "📺", "📻", "🎙", "🎚", "🎛", "🧭", "⏱", "⏲", "⏰", "🕰", "⌛️", "⏳", "📡", "🔋", "🔌", "💡", "🔦", "🕯", "🪔", "🧯", "🛢", "💸", "💵", "💴", "💶", "💷", "🪙", "💰", "💳", "💎", "⚖️", "🪜", "🧰", "🪛", "🔧", "🔨", "⚒", "🛠", "⛏", "🪚", "🔩", "⚙️", "🪤", "🧱", "⛓", "🪝", "🩹", "🪒", "🧪", "🧫", "🧬", "🔬", "🔭", "📡", "💉", "🩸", "💊", "🩹", "🩺", "🚪", "🛗", "🪞", "🪟", "🛏", "🛋", "🪑", "🚽", "🪠", "🚿", "🛁", "🧼", "🪥", "🪒", "🧺", "🧹", "🧴"],
+            "Social & Symbols": ["🔥", "✨", "🌟", "⭐", "⚡️", "💥", "🌈", "☀️", "🌙", "☁️", "🍎", "🍕", "🚀", "🛸", "🌍", "🗺", "📍", "❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "🤎", "💔", "❣️", "💕", "💞", "💓", "💗", "💖", "💘", "💝", "🎯", "🎨", "🎭", "🎬", "🎤", "🎧", "🎼", "🎹", "🥁", "🎷", "🎺", "🎸", "🪕", "🎻", "🎲", "🧩", "♟", "🎮", "🎰", "🥇", "🥈", "🥉", "🏆", "🎖", "🏅", "🎗", "🎖", "📍", "🚩", "🏁", "🏴‍☠️"]
+        };
+
+        const container = document.getElementById('emoji-sections');
+        const searchInput = document.getElementById('emoji-search');
+        const noResults = document.getElementById('no-results');
+
+        function renderEmojis(filter = '') {
+            container.innerHTML = '';
+            let totalFound = 0;
+
+            for (const [catName, emojis] of Object.entries(emojiData)) {
+                const filtered = emojis.filter(e => {
+                    // Very simple filter: match category or common names if we had a data map
+                    // For now, search matches emoji itself or category
+                    return !filter || catName.toLowerCase().includes(filter.toLowerCase()) || e.includes(filter);
+                });
+
+                if (filtered.length > 0) {
+                    totalFound += filtered.length;
+                    const section = document.createElement('div');
+                    section.className = 'emoji-category reveal';
+                    section.innerHTML = `
+                        <h3>${catName}</h3>
+                        <div class="emoji-grid">
+                            ${filtered.map(e => `<div class="emoji-item" onclick="copyEmoji('${e}')">${e}</div>`).join('')}
+                        </div>
+                    `;
+                    container.appendChild(section);
+                }
+            }
+
+            noResults.style.display = totalFound === 0 ? 'block' : 'none';
+            if (typeof initRevealAnimations === 'function') initRevealAnimations();
+        }
+
+        window.copyEmoji = (emoji) => {
+            const el = document.createElement('textarea');
+            el.value = emoji;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            const notify = document.createElement('div');
+            notify.style.position = 'fixed';
+            notify.style.bottom = '20px';
+            notify.style.right = '20px';
+            notify.style.background = 'var(--accent-primary)';
+            notify.style.color = 'white';
+            notify.style.padding = '10px 20px';
+            notify.style.borderRadius = '30px';
+            notify.style.zIndex = '2000';
+            notify.innerHTML = `${emoji} Copied!`;
+            document.body.appendChild(notify);
+            setTimeout(() => notify.remove(), 2000);
+        };
+
+        searchInput.oninput = (e) => renderEmojis(e.target.value);
+
+        renderEmojis();
+    </script>
+</body>
+</html>

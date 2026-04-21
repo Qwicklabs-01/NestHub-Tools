@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Name Generator - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .input-row input {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .name-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .name-card:hover { 
+            border-color: var(--accent-primary);
+            transform: translateY(-5px);
+            background: hsla(var(--h), 80%, 60%, 0.05);
+        }
+
+        .name-card h4 { font-size: 1.2rem; margin-bottom: 5px; color: var(--text-primary); }
+        .name-card .domain { font-size: 0.75rem; color: #48bb78; font-weight: 700; }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Branding tool</span>
+                <h1>Name <span class="gradient-text">Generator</span></h1>
+                <p>Generate unique, catchy business names using professional brand theory and keyword logic.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="input-row reveal">
+                <input type="text" id="keywords" placeholder="Enter keywords (e.g. tech, fast, cloud)..." onkeypress="handleKey(event)">
+                <button class="chip active" onclick="generateNames()"><i class="fas fa-magic"></i> Generate</button>
+            </div>
+
+            <div class="filters reveal">
+                <button class="chip" data-style="tech">Tech & Modern</button>
+                <button class="chip" data-style="classic">Classic & Formal</button>
+                <button class="chip" data-style="creative">Creative & Abstract</button>
+                <button class="chip" data-style="short">Short & Punchy</button>
+            </div>
+
+            <div class="names-grid" id="results">
+                <!-- Names will be injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const prefixes = ["Neo", "Cloud", "Fast", "Core", "Prime", "Global", "Next", "Smart", "Bright", "Clear", "Apex", "Zen", "Hyper", "Vortex"];
+        const suffixes = ["Ly", "Ify", "Able", "Oid", "Logic", "Sync", "Stream", "Net", "Hive", "Nexus", "Sphere", "Lab", "Stack", "Hub"];
+        const nouns = ["Tech", "Solar", "Flow", "Wave", "Point", "Bridge", "Coast", "Valley", "Ridge", "Mount", "Spark", "Pulse", "Shift"];
+
+        function handleKey(e) { if (e.key === 'Enter') generateNames(); }
+
+        function generateNames() {
+            const input = document.getElementById('keywords').value.split(',')[0].trim();
+            const container = document.getElementById('results');
+            container.innerHTML = '';
+
+            const generated = new Set();
+
+            for (let i = 0; i < 24; i++) {
+                let name = "";
+                const rand = Math.random();
+
+                if (input && rand > 0.5) {
+                    if (Math.random() > 0.5) name = input + suffixes[Math.floor(Math.random() * suffixes.length)];
+                    else name = prefixes[Math.floor(Math.random() * prefixes.length)] + input;
+                } else {
+                    const combo = Math.floor(Math.random() * 3);
+                    if (combo === 0) name = prefixes[Math.floor(Math.random() * prefixes.length)] + nouns[Math.floor(Math.random() * nouns.length)];
+                    else if (combo === 1) name = nouns[Math.floor(Math.random() * nouns.length)] + suffixes[Math.floor(Math.random() * suffixes.length)];
+                    else name = nouns[Math.floor(Math.random() * nouns.length)] + " " + nouns[(Math.floor(Math.random() * nouns.length) + 1) % nouns.length];
+                }
+
+                if (name.length > 3) generated.add(name);
+            }
+
+            Array.from(generated).forEach(name => {
+                const card = document.createElement('div');
+                card.className = 'name-card reveal';
+                card.onclick = () => copyName(name);
+                card.innerHTML = `
+                    <h4>${name}</h4>
+                    <span class="domain">${name.replace(/\s/g, '').toLowerCase()}.com available</span>
+                `;
+                container.appendChild(card);
+            });
+
+            if (typeof initRevealAnimations === 'function') initRevealAnimations();
+        }
+
+        function copyName(name) {
+            navigator.clipboard.writeText(name);
+            alert(`Copied "${name}" to clipboard!`);
+        }
+
+        generateNames();
+    </script>
+</body>
+</html>

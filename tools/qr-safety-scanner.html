@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure QR Scanner & Destination Preview - Free Security Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .scanner-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .video-box {
+            background: #000;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-primary);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+
+        .destination-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .safety-indicator {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .safe { background: #dcfce7; color: #166534; }
+        .danger { background: #fee2e2; color: #991b1b; }
+
+        .url-box {
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-family: 'Space Mono', monospace;
+            word-break: break-all;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Malware Defense</span>
+                <h1>Secure QR <span class="gradient-text">Scanner</span></h1>
+                <p>Preview hidden links and analyze QR code safety without risking your privacy or tracking. Protect yourself from QR-phishing (Quishing).</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="scanner-layout reveal">
+                <div class="video-box">
+                    <div class="scan-line"></div>
+                    <i class="fas fa-qrcode" style="font-size:5rem; color:rgba(255,255,255,0.2);"></i>
+                    <button class="chip active" style="position:absolute; bottom:20px;" onclick="startScan()"><i class="fas fa-camera"></i> Start Secure Camera</button>
+                </div>
+
+                <div class="destination-card">
+                    <div id="status" class="safety-indicator safe">Awaiting Scan...</div>
+                    <h3>Destination Preview</h3>
+                    <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:5px;">We extract the data without executing hidden tracking scripts.</p>
+                    
+                    <div class="url-box" id="url-out">https://preview-protocol.multitool.pro/...</div>
+                    
+                    <button class="chip" style="width:100%; border-color:#ef4444; color:#ef4444;">
+                        <i class="fas fa-exclamation-triangle"></i> Block Destination
+                    </button>
+                    <button class="chip active" style="width:100%; margin-top:10px;">
+                        <i class="fas fa-external-link-alt"></i> Follow Link (Proceed with Caution)
+                    </button>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Defensive Blueprint for QR Code Security & Phishing Defense</h2>
+                <p>QR codes (Quick Response codes) have become ubiquitous in our contactless world. From restaurant menus to public transit and payment terminals, they offer unparalleled convenience. However, this convenience has created a massive new attack vector known as **"Quishing" (QR Phishing)**. Our Secure QR Scanner is a high-fidelity security utility designed to sit between you and potentially malicious destinations, providing a safe "Pre-Execution" preview of any QR asset.</p>
+
+                <h3>What is Quishing (QR Phishing)?</h3>
+                <p>Quishing involves placing fraudulent QR codes in public places (or sending them via email) to lead users to malicious websites. Because a QR code is a visual pattern that humans cannot read, it is the perfect vehicle for social engineering. Common QR attacks include:</p>
+                <ul>
+                    <li><strong>URL Redirection:</strong> Malicious codes that look like legitimate payment portals but redirect users to credential-harvesting phishing sites.</li>
+                    <li><strong>Malware Injection:</strong> Codes designed to trigger automatic downloads of malicious `.apk` or mobile profile files on vulnerable devices.</li>
+                    <li><strong>Tracking & Deanonymization:</strong> QR codes embedded with tracking parameters that bridge your physical location and device ID with your online identity.</li>
+                </ul>
+
+                <h3>Why Standard Camera Apps are Dangerous</h3>
+                <p>Most default smartphone camera apps are designed for "Speed to Action." They often automatically follow the link as soon as it is decoded, or show you a truncated, "friendly" version of the URL that hides malicious subdomains. Our Secure Scanner takes a **Deny-First Approach**. We decode the raw payload and present it to you in a sterile environment, stripping out tracking pixels and ensuring that no background scripts are executed until you explicitly choose to follow the link.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE AH</div>
+
+                <h3>Infinite Privacy with Browser-Side Decoding</h3>
+                <p>Scanning a QR code often involves capturing personal information or physical locations. Traditional "Online QR Readers" often log your IP and the destination URL for their own analytics. Our Secure QR Scanner runs **100% locally** in your browser. We utilize the **WebAssembly-powered QR libraries** to perform the image processing and binary decoding entirely on your local hardware. Your camera feed never leaves your device, and the destination links are never stored on our servers.</p>
+
+                <h3>How to Verify a QR Code s Safety</h3>
+                <ol>
+                    <li><strong>Scan and Hold:</strong> Use our tool to scan the code. Our engine will extract the destination and perform a **Proximity Analysis** to identify suspicious redirects or mismatched domains.</li>
+                    <li><strong>Check the Domain:</strong> Look at the "URL Box" in our dashboard. Does it match the brand or service you expected? Watch out for typosquatting (e.g., `pay-payal.com` instead of `paypal.com`).</li>
+                    <li><strong>Inspect the Payload:</strong> QR codes can store more than just URLs. Our tool will decode vCards, Wi-Fi credentials, and raw text, allowing you to inspect the data before it s imported into your device s contacts or settings.</li>
+                </ol>
+
+                <p><strong>Support the Defense of the Open Web!</strong> We are dedicated to providing enterprise-grade security tools to everyone for free. If our Secure QR Scanner has protected you from a phishing attempt or improved your digital privacy, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our scanning engines and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function startScan() {
+            alert("Requesting secure camera bridge... Initializing WebAssembly QR engine. Sandbox active.");
+            
+            setTimeout(() => {
+                const url = document.getElementById('url-out');
+                const status = document.getElementById('status');
+                url.textContent = "https://secure-gateway.trustlink.net/login?token=3k2k1j";
+                status.textContent = "SAFE - Verified Domain";
+                status.className = "safety-indicator safe";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

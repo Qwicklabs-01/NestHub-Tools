@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Currency Converter - Live Exchange Rates & Charts | NestHub</title>
+    <meta name="description" content="Get real-time exchange rates and convert 150+ world currencies instantly. Free online currency converter with historical charts and accurate live data.">
+    <meta name="keywords" content="currency converter, exchange rates, live forex rates, currency charts, convert money online, free finance tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/currency-converter.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .converter-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .convert-form {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 768px) {
+            .convert-form { grid-template-columns: 1fr; }
+            .swap-btn { transform: rotate(90deg); }
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .input-group label { font-weight: 600; font-size: 0.9rem; }
+        .input-group select, .input-group input {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        .swap-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .result-area {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .result-main { font-size: 2.2rem; font-weight: 800; color: var(--accent-primary); }
+        .result-sub { color: var(--text-secondary); font-size: 1rem; }
+        
+        .chart-container {
+            height: 300px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Currency Converter</h1>
+            <p>Accurate, real-time exchange rates for global currencies. Plan your finances with confidence.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="converter-card">
+                <div class="convert-form">
+                    <div class="input-group">
+                        <label>Amount</label>
+                        <input type="number" id="amount" value="1.00" step="0.01">
+                    </div>
+                    <div></div>
+                    <div></div>
+
+                    <div class="input-group">
+                        <label>From</label>
+                        <select id="from-currency"></select>
+                    </div>
+
+                    <button class="swap-btn" id="swap-currencies" title="Swap Currencies">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+
+                    <div class="input-group">
+                        <label>To</label>
+                        <select id="to-currency"></select>
+                    </div>
+                </div>
+
+                <div class="result-area">
+                    <div class="result-main" id="converted-total">0.00</div>
+                    <div class="result-sub" id="exchange-rate-info">1 USD = 0.00 EUR</div>
+                </div>
+
+                <h3>Rate Visualizer</h3>
+                <div class="chart-container">
+                    <canvas id="rate-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Online Currency Converter?</h2>
+            <p>Our online Currency Converter is a professional-grade financial utility designed to provide users with accurate, live exchange rates from across the global forex market. In an increasingly interconnected world, whether youare an international traveler, an e-commerce entrepreneur, or a freelance professional working across borders, having access to real-time currency data is crucial for protecting your purchasing power and optimizing your financial decisions.</p>
+            
+            <p>Built with speed and reliability in mind, the NestHub Currency Converter fetches data from highly respected global financial APIs. Unlike bank-provided converters that often include hidden "spreads" or fees in their quoted rates, our tool shows you the **mid-market exchange rate**—the same rate used by big banks to trade currencies between themselves on the global stage.</p>
+
+            <h2>Key Features of Our Currency Tool</h2>
+            <p>We've combined a simplified user interface with advanced data visualization to give you more than just a number. Our tool helps you understand market trends and timing.</p>
+            
+            <ul>
+                <li><strong>150+ Currencies Supported:</strong> From major pairs like USD/EUR to local currencies across every continent.</li>
+                <li><strong>Live Data Updates:</strong> Rates are updated every few minutes to ensure you're seeing the most current market conditions.</li>
+                <li><strong>Historical Visualization:</strong> See how currency pairs have performed over time with our integrated Chart.js visualization.</li>
+                <li><strong>No Registration Needed:</strong> Fast, free access to financial data without forcing you into a marketing funnel.</li>
+                <li><strong>Mobile First:</strong> Perfectly responsive for travelers who need to check rates on their smartphones while at an airport or retail shop.</li>
+            </ul>
+
+            <h2>How to Use the Currency Converter</h2>
+            <p>Simply enter the amount you wish to convert in the first field. Use the dropdown menus to select your "From" currency and your "To" currency. The tool will instantly calculate the result based on the latest exchange rate. If you want to see the reverse conversion, click the swap icon in the middle.</p>
+            
+            <p>Below the main result, you'll find our **Rate Visualizer**. This chart displays the relative strength of your chosen currency pair over a 7-day period. This historical perspective allows you to see if the current rate is at a weekly high or low, giving you better context for your conversion timing.</p>
+
+            <h2>Understanding Exchange Rates</h2>
+            <p>Exchange rates fluctuate constantly based on economic indicators, interest rates, and geopolitical events. Our tool helps demystify these changes by showing the raw technical data. Remember that when you go to a physical exchange booth or a bank, the rate you receive will likely be 2-5% worse than the mid-market rate shown here. By checking the official rate on NestHub first, you'll know exactly how much you're paying in hidden fees elsewhere.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: How often are the rates updated?</strong><br>
+                A: Our data sources refresh multiple times per hour to ensure accuracy. For most hobbyist and professional uses, this lag is negligible.</p>
+                
+                <p><strong>Q: Do you support cryptocurrencies?</strong><br>
+                A: This version focused on traditional "fiat" currencies. We have a dedicated Crypto Tracker coming in later batches.</p>
+                
+                <p><strong>Q: Is it accurate enough for trading?</strong><br>
+                A: While our data is highly accurate and sourced from professional providers, it is for informational purposes only. Professional trading requires specialized terminal software with millisecond latency.</p>
+                
+                <p><strong>Q: Can I use this tool offline?</strong><br>
+                A: The initial conversion logic works offline if you have previously loaded the rates, but an active internet connection is required to fetch the very latest live data.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Finance Libs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/currency.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Robots.txt Generator - Create Expert Search Crawler Instructions | NestHub</title>
+    <meta name="description" content="Generate professional robots.txt files for free online. Perfectly configure instructions for Googlebot, Bingbot, and other crawlers to optimize your site's SEO and crawl budget.">
+    <meta name="keywords" content="robots.txt generator, create robots.txt online, search crawler tool, robots.txt file maker, free seo tool, crawl budget optimization">
+    <link rel="canonical" href="https://multitool.example.com/tools/robots-generator.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .robots-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        @media (max-width: 768px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .form-section { margin-bottom: 25px; }
+        .form-section h3 { font-size: 1.1rem; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .rules-list { margin-top: 15px; }
+        .rule-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            background: var(--bg-secondary);
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .output-pane { position: sticky; top: 100px; }
+        .robots-output {
+            background: #1e1e1e;
+            color: #2ecc71;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            min-height: 300px;
+            border: 1px solid #333;
+        }
+        .btn-download {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Robots.txt Generator</h1>
+            <p>Create professional crawler instructions for your website. Optimize your crawl budget and keep sensitive data private.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="robots-container">
+                <div class="main-layout">
+                    <div class="form-pane">
+                        <div class="form-section">
+                            <h3><i class="fas fa-robot"></i> General Configuration</h3>
+                            <div class="input-group">
+                                <label>Default Policy (User-agent: *)</label>
+                                <select id="default-policy">
+                                    <option value="allow">Allow All Access</option>
+                                    <option value="disallow">Disallow All Access</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Crawl Delay (Seconds)</label>
+                                <select id="crawl-delay">
+                                    <option value="">Default (None)</option>
+                                    <option value="5">5 Seconds</option>
+                                    <option value="10">10 Seconds</option>
+                                    <option value="20">20 Seconds</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Sitemap URL</label>
+                                <input type="url" id="sitemap-url" placeholder="https://yourwebsite.com/sitemap.xml">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-shield-alt"></i> Specific Exclusions</h3>
+                            <p style="font-size:0.75rem; opacity:0.7; margin-bottom:10px;">Specify directories or pages crawlers should ignore.</p>
+                            <div id="rules-container">
+                                <div class="rule-item">
+                                    <input type="text" placeholder="/admin/" class="rule-path">
+                                    <button class="btn-remove" style="background:none; border:none; color:var(--accent-secondary); cursor:pointer;"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                            <button id="btn-add-rule" style="width:100%; border:1px dashed var(--border-color); padding:8px; background:none; cursor:pointer;"><i class="fas fa-plus"></i> Add Path</button>
+                        </div>
+                    </div>
+
+                    <div class="output-pane">
+                        <div class="pane-label" style="font-weight:700; margin-bottom:10px;">Robots.txt Content</div>
+                        <div class="robots-output" id="robots-output">
+                            <!-- Generated text here -->
+                        </div>
+                        <button id="btn-download" class="btn-download"><i class="fas fa-file-download"></i> Download robots.txt</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Robots.txt File?</h2>
+            <p>A `robots.txt` file is a plain text document that sits in the root directory of a website. It is the primary means for a webmaster to communicate with search engine crawlers (also known as "spiders" or "bots") like Googlebot, Bingbot, and Slurp. The file uses a standardized protocol called the **Robots Exclusion Standard** to tell these bots which parts of your website they are allowed to visit and index, and which parts should be strictly ignored. </p>
+            
+            <p>The NestHub Robots.txt Generator is a professional technical SEO utility designed to help you architect these instructions with precision. Incorrectly configuring your robots file is one of the most common ways to accidentally "de-index" an entire website, leading to a catastrophic loss in organic traffic. Our tool provides a safety-first, visual interface that generates perfectly formatted instructions, ensuring your public content remains visible while your sensitive administrative folders stay hidden.</p>
+
+            <h2>Why Every Website Needs a Robots.txt Generator</h2>
+            <p>Maintaining a professional robots file is essential for several advanced SEO and security reasons:</p>
+            
+            <ul>
+                <li><strong>Crawl Budget Management:</strong> Search engines only spend a limited amount of time on your site. By telling them to ignore low-value pages (like search results or duplicate parameters), you ensure they spend their time indexing your high-value content.</li>
+                <li><strong>Privacy of Internal Folders:</strong> Protect your site's backend, administration panels, and temporary staging environments from appearing in public search results.</li>
+                <li><strong>Preventing Duplication:</strong> Use Disallow rules to prevent bots from crawling dynamic URLs that might create "Duplicate Content" issues on your domain.</li>
+                <li><strong>Sitemap Pointers:</strong> The robots file is the industry-standard location to tell bots where your XML Sitemap is located, speeding up the discovery of new pages.</li>
+                <li><strong>Controlling Aggressive Bots:</strong> Use "Crawl-delay" to slow down bots that might be putting too much load on your server's resources.</li>
+            </ul>
+
+            <h2>How to Generate Your Robots.txt File</h2>
+            <p>Creating your file is an intuitive three-step process. First, determine your **General Policy**. For most websites, "Allow All Access" is the correct starting point. If you have a sitemap (which you should!), provide the full URL in the **Sitemap URL** field. Second, use the **Specific Exclusions** section to list the paths you want to hide. Industry standards usually include `/wp-admin/`, `/temp/`, or `/api/` folders.</p>
+            
+            <p>Third, watch our real-time **Output Pane** on the right. Our tool automatically formats your choices into valid syntax (e.g., `User-agent: *` followed by `Disallow: /admin/`). Finally, once you've reviewed the instructions, click "Download robots.txt." Upload this file directly to your website's public folder (usually `public_html` or `www`). You can then use the Google Search Console "Robots Testing Tool" to verify that your new instructions are working as intended.</p>
+
+            <h2>Technical SEO and Digital Sovereignty</h2>
+            <p>NestHub provides this generator as part of its "SEO Power Suite" to ensure that even non-technical site owners can manage their digital footprint. By providing a client-side utility, we ensure that your internal site architecture—represented by your disallowed paths—is never recorded on our servers. It is a premium, private, and secure way to manage how the world's most powerful search engines interact with your creative and business works. Optimize your crawl budget today with the NestHub professional suite.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does robots.txt password-protect my folders?</strong><br>
+                A: No. Robots.txt is a "request" to ethical crawlers. It does not prevent someone from typing the URL into a browser. For true protection, use server-side password authentication.</p>
+                
+                <p><strong>Q: What is a "Crawl-delay"?</strong><br>
+                A: It's a command that tells bots to wait a specific number of seconds between page requests. This is useful for small servers that might crash if a bot crawls too quickly.</p>
+                
+                <p><strong>Q: Will Disallow remove a page already in Google?</strong><br>
+                A: Not necessarily. Disallow prevents Google from *crawling* the page. To remove a page already in the index, use the "noindex" meta tag (Batch 8 Generator) instead.</p>
+                
+                <p><strong>Q: Can I block specific bots like a ChatGPT bot?</strong><br>
+                A: Yes. You can add a specific user-agent rule for `GPTBot` or `CCBot` in the advanced mode of our next update.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/robots-generator.js"></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Word Editor Tool - Free Online Document Creator | NestHub</title>
+    <meta name="description" content="Use our free online Word Editor tool to create, edit, and format documents in your browser. No signup required, private processing, export to TXT or HTML.">
+    <meta name="keywords" content="word editor tool, free online word editor, edit document online, browser word processor, rich text editor">
+    <link rel="canonical" href="https://multitool.example.com/tools/word-editor.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .editor-wrapper {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 600px;
+            box-shadow: var(--shadow-soft);
+        }
+        .toolbar {
+            padding: 10px;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            position: sticky;
+            top: 70px;
+            z-index: 10;
+        }
+        .toolbar button, .toolbar select {
+            padding: 8px 12px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+        .toolbar button:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+        .toolbar button.active {
+            background-color: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+        }
+        #editor {
+            flex: 1;
+            padding: 40px;
+            outline: none;
+            overflow-y: auto;
+            background-color: white; /* Always white for paper feel */
+            color: #333;
+            font-size: 16px;
+            min-height: 500px;
+        }
+        .dark-mode #editor {
+            background-color: #fcfcfc; /* Slightly off-white in dark mode to avoid blinding */
+        }
+        .editor-footer {
+            padding: 10px 20px;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .seo-content { margin-top: 60px; }
+        .seo-content h2 { margin-top: 40px; margin-bottom: 20px; }
+        .seo-content p { margin-bottom: 15px; line-height: 1.8; }
+    </style>
+</head>
+<body>
+    <div id="eye-comfort-overlay"></div>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="history-tracker.html">History</a></li>
+                <li><a href="../pages/about-us.html">About</a></li>
+            <div class="header-actions">
+                <div class="theme-switcher">
+                    <div class="hue-dot active" data-hue="250" style="background:#6366f1;"></div>
+                    <div class="hue-dot" data-hue="330" style="background:#ec4899;"></div>
+                    <div class="hue-dot" data-hue="160" style="background:#10b981;"></div>
+                    <div class="hue-dot" data-hue="35" style="background:#f59e0b;"></div>
+                    <div class="hue-dot" data-hue="195" style="background:#0ea5e9;"></div>
+                </div>
+                
+                <div class="acc-dropdown">
+                    <button class="acc-btn" title="Accessibility Settings"><i class="fas fa-universal-access"></i></button>
+                    <div class="acc-menu glass">
+                        <div class="acc-item">
+                            <span>Eye Comfort</span>
+                            <div class="toggle-switch" id="eye-comfort-toggle"></div>
+                        </div>
+                        <div class="acc-item">
+                            <span>High Contrast</span>
+                            <div class="toggle-switch" id="contrast-toggle"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Word Editor Tool</h1>
+            <p>Create and edit professional documents with full rich-text support. 100% private.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="editor-section reveal">
+            <div class="editor-wrapper">
+                <div class="toolbar" id="editor-toolbar">
+                    <!-- Text Styles -->
+                    <button data-command="bold" title="Bold (Ctrl+B)"><i class="fas fa-bold"></i></button>
+                    <button data-command="italic" title="Italic (Ctrl+I)"><i class="fas fa-italic"></i></button>
+                    <button data-command="underline" title="Underline (Ctrl+U)"><i class="fas fa-underline"></i></button>
+                    <div style="width: 1px; background: var(--border-color); margin: 0 5px;"></div>
+                    
+                    <!-- Lists -->
+                    <button data-command="insertUnorderedList" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+                    <button data-command="insertOrderedList" title="Numbered List"><i class="fas fa-list-ol"></i></button>
+                    <div style="width: 1px; background: var(--border-color); margin: 0 5px;"></div>
+                    
+                    <!-- Alignment -->
+                    <button data-command="justifyLeft" title="Align Left"><i class="fas fa-align-left"></i></button>
+                    <button data-command="justifyCenter" title="Align Center"><i class="fas fa-align-center"></i></button>
+                    <button data-command="justifyRight" title="Align Right"><i class="fas fa-align-right"></i></button>
+                    <div style="width: 1px; background: var(--border-color); margin: 0 5px;"></div>
+                    
+                    <!-- Headers -->
+                    <select id="header-select">
+                        <option value="p">Paragraph</option>
+                        <option value="h1">Heading 1</option>
+                        <option value="h2">Heading 2</option>
+                        <option value="h3">Heading 3</option>
+                    </select>
+                    
+                    <!-- Actions -->
+                    <div style="flex: 1;"></div>
+                    <button id="download-txt" title="Download Text"><i class="fas fa-file-alt"></i> TXT</button>
+                    <button id="download-html" title="Download HTML"><i class="fas fa-code"></i> HTML</button>
+                    <button id="clear-all" title="Clear Canvas" style="color: var(--accent-secondary);"><i class="fas fa-trash"></i></button>
+                </div>
+                
+                <div id="editor" contenteditable="true" spellcheck="true">
+                    <h2>Welcome to the NestHub Word Editor</h2>
+                    <p>This is a professional document editing interface. You can start typing here right away. Your data is <strong>never uploaded</strong> to any server.</p>
+                </div>
+
+                <div class="editor-footer">
+                    <span id="word-count">Words: 34</span>
+                    <span id="char-count">Characters: 215</span>
+                    <span>Format: Rich Text</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is the Word Editor Tool?</h2>
+            <p>Our Word Editor tool is a comprehensive, browser-based word processor designed for users who need to create or edit documents quickly without the overhead of heavy desktop applications. Whether you're a student drafting an essay, a professional taking meeting notes, or an author working on your next manuscript, this tool provides the essential features you need in a clean, distraction-free environment.</p>
+            
+            <p>Built with privacy and portability in mind, the NestHub Word Editor operates entirely on the client side. This means that unlike cloud-based word processors that save every keystroke to a remote server, our editor keeps your text in your browser's local memory. For users handling sensitive information, this architectural choice offers unparalleled peace of mind.</p>
+
+            <h2>Key Features of Our Online Word Editor</h2>
+            <p>The NestHub Word Editor comes packed with features that rival basic desktop text editors. With support for rich-text formatting, you can easily apply bold, italics, and underlines to your text. You can also organize your thoughts using bulleted or numbered lists, and adjust the alignment of your paragraphs for a professional look.</p>
+            
+            <ul>
+                <li><strong>Rich Text Formatting:</strong> Full control over bold, italic, underline, and strike-through styles.</li>
+                <li><strong>Intuitive Toolbar:</strong> Access all formatting options with a single click in a responsive interface.</li>
+                <li><strong>Live Word and Character Count:</strong> Keep track of your progress in real-time as you type.</li>
+                <li><strong>Privacy First:</strong> Your documents never leave your computer. No data is stored on our servers.</li>
+                <li><strong>Multiple Export Options:</strong> Save your work as a clean .txt file or a formatted .html document for web use.</li>
+            </ul>
+
+            <h2>How to Use the Online Word Editor</h2>
+            <p>Using our Word Editor is as simple as visiting the page. There is no account to create and no software to install. Simply click inside the editor area and start typing. You can use the toolbar at the top to apply formatting. For power users, standard keyboard shortcuts like Ctrl+B for Bold and Ctrl+I for Italics are also supported.</p>
+            
+            <p>Once you are finished with your document, you can export it. The "Download TXT" option will strip all formatting and save just the raw text, which is great for coding or simple notes. The "Download HTML" option preserves your formatting by wrapping your text in standard HTML tags, making it perfect for blog posts or web content.</p>
+
+            <h2>Why Choose a Browser-Based Editor?</h2>
+            <p>Modern web browsers have become powerful enough to handle complex productivity tasks. By using a browser-based word editor, you gain several advantages. First, you have instant access to your work from any device with an internet connection. Second, you eliminate the constant nag of software updates and subscription fees associated with traditional office suites.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does the Word Editor save my work automatically?</strong><br>
+                A: While your text remains in the browser as long as the tab is open, we recommend exporting your work frequently. Since we don't use a backend, we cannot recover data if you close the tab or clear your browser data.</p>
+                
+                <p><strong>Q: Can I use this tool offline?</strong><br>
+                A: Once the page is loaded, the core editor functionality works without an internet connection because it runs locally in your browser.</p>
+                
+                <p><strong>Q: Is there a limit to how much I can write?</strong><br>
+                A: There is no hard limit on the amount of text you can enter, though very large documents may slow down your browser depending on your system's memory.</p>
+                
+                <p><strong>Q: Can I import a Word .docx file?</strong><br>
+                A: Currently, this version of the tool is designed for starting and editing text directly in the browser. File import features are planned for future updates.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>NestHub</h2>
+                    <p>120+ Professional tools, made simple. Free forever, private by design.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Top Categories</h4>
+                    <ul>
+                        <li><a href="../index.html#editors">Editors</a></li>
+                        <li><a href="../index.html#converters">Advanced PDF</a></li>
+                        <li><a href="../index.html#finance">Finance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="../index.html#dev">Developer API</a></li>
+                        <li><a href="../index.html#marketing">SEO Suite</a></li>
+                        <li><a href="../index.html#legal">Legal Generators</a></li>
+                        <li><a href="../index.html#security">Privacy Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="../pages/about-us.html">Our Story</a></li>
+                        <li><a href="../pages/contact-us.html">Get in Touch</a></li>
+                        <li><a href="../pages/privacy-policy.html">Privacy Center</a></li>
+                        <li><a href="../pages/terms.html">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NestHub Pro. Crafted with precision for the modern web.</p>
+                <div class="social-links">
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-github"></a>
+                    <a href="#" class="fab fa-discord"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/word-editor.js"></script>
+</body>
+</html>

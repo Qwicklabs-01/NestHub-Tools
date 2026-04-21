@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Travel Cost Estimator - Predict Your Trip Budget Online | NestHub</title>
+    <meta name="description" content="Calculate the total cost of your next vacation or business trip. Estimate flights, lodging, food, and activities. Secure and private travel budgeting tool.">
+    <meta name="keywords" content="travel cost estimator, trip budget planner, vacation cost calculator, flight lodging estimator, travel expense tracker, free travel budget tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/travel-cost-est.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .est-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+        }
+        @media (max-width: 800px) { .est-container { grid-template-columns: 1fr; } }
+        
+        .form-section h3 { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; margin-bottom: 20px; opacity: 0.6; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+        
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 800; margin-bottom: 8px; }
+        .input-row { display: flex; gap: 10px; }
+        .input-row input { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); }
+        .input-row select { width: 80px; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); }
+
+        .summary-pane { 
+            background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; height: fit-content; sticky; top: 100px;
+        }
+        .summary-pane h2 { font-size: 2.2rem; color: var(--accent-primary); margin: 15px 0; }
+        .summary-item { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 10px; opacity: 0.8; }
+        .divider { height: 1px; background: var(--border-color); margin: 20px 0; }
+
+        .chart-box { height: 150px; display: flex; align-items: flex-end; gap: 5px; margin-top: 20px; }
+        .chart-bar { flex: 1; background: var(--accent-primary); border-radius: 4px 4px 0 0; transition: 0.5s; position: relative; }
+        .chart-bar::after { content: ''; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.6rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Travel Cost Estimator</h1>
+            <p>Budget for discovery. Estimate Every aspect of your journey, from transatlantic flights to daily street food, and visualize your total expenditure in real-time.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="est-container">
+                <div class="form-section">
+                    <h3>Base Logistics</h3>
+                    <div class="input-group">
+                        <label>Trip Duration (Days)</label>
+                        <input type="number" id="days" value="7" style="width:100%; padding:10px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-secondary);">
+                    </div>
+                    <div class="input-group">
+                        <label>Total Flights / Transport to Destination</label>
+                        <div class="input-row">
+                            <input type="number" id="flights" value="800" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <h3>Daily Expenses</h3>
+                    <div class="input-group">
+                        <label>Lodging (Per Night)</label>
+                        <div class="input-row">
+                            <input type="number" id="lodging" value="150" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Food & Drink (Per Day)</label>
+                        <div class="input-row">
+                            <input type="number" id="food" value="60" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Local Transport (Per Day)</label>
+                        <div class="input-row">
+                            <input type="number" id="local-trans" value="20" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <h3>One-Time Costs</h3>
+                    <div class="input-group">
+                        <label>Activities & Tours (Total)</label>
+                        <div class="input-row">
+                            <input type="number" id="activities" value="300" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Miscellaneous (Gear, Insurance, etc.)</label>
+                        <div class="input-row">
+                            <input type="number" id="misc" value="100" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="summary-pane">
+                    <p style="font-size:0.7rem; font-weight:800; opacity:0.6; text-transform:uppercase;">Estimated Total Trip Cost</p>
+                    <h2 id="total-cost">$0.00</h2>
+                    <div class="divider"></div>
+                    <div class="summary-item"><span>Fixed Costs (Flights+Misc)</span> <span id="sum-fixed">$0</span></div>
+                    <div class="summary-item"><span>Accommodation Total</span> <span id="sum-lodging">$0</span></div>
+                    <div class="summary-item"><span>Daily Living Total</span> <span id="sum-daily">$0</span></div>
+                    
+                    <div class="chart-box">
+                        <div class="chart-bar" id="bar-fixed" title="Fixed"></div>
+                        <div class="chart-bar" id="bar-lodging" title="Lodging"></div>
+                        <div class="chart-bar" id="bar-daily" title="Living"></div>
+                    </div>
+
+                    <p style="font-size:0.65rem; margin-top:20px; opacity:0.5; font-style:italic;">*Calculations are estimates. Always carry a secondary emergency fund.</p>
+                </aside>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Financial Framework of Modern Travel</h2>
+            <p>One of the most significant barriers to international exploration is not the distance or the documentation, but the ambiguity of the cost. "How much money do I actually need?" is the question that haunts every traveler during the planning phase. Most people focus exclusively on the cost of the flight or the hotel room, neglecting the "invisible expenditures"—the local subway tickets, the unexpected service charges, or the cumulative price of three meals a day over a ten-day period. This lack of visibility leads to "Budget Shock," where travelers find themselves financially stressed mid-trip, potentially compromising their safety or their enjoyment of the experience.</p>
+            
+            <p>The NestHub Travel Cost Estimator is a professional-grade financial utility designed to bring absolute clarity to your trip planning. It allows you to model your entire journey's financial footprint on a single screen. Because our tool utilizes **Local Browser Logic**, your specific travel budgets, personal spending habits, and destination costs remain 100% confidential. No data is ever transmitted to a server, providing a secure sanctuary for your financial forecasting.</p>
+
+            <h2>The Three Pillars of Trip Budgeting</h2>
+            <p>To estimate your costs like a professional travel agent or logistics officer, you should categorize your spending into three logical tiers visualized by our tool:</p>
+            
+            <ul>
+                <li><strong>Fixed "Sunk" Costs:</strong> These are expenses that are paid before you leave your home. This includes international flights, travel insurance, visa fees, and any specialized gear (suitcases, hiking boots) purchased specifically for the trip. These are static and do not change regardless of how long you stay.</li>
+                <li><strong>Dynamic Living Expenses:</strong> Costs that accrue per day. This involves your lodging (hotels/hostels), food, and local transportation. These categories are the primary levers of your budget; reducing your nightly hotel cost or eating at local markets can significantly lower the total project cost.</li>
+                <li><strong>Discretionary Activity Funds:</strong> This covers the "Why" of your trip—museum entries, guide fees, theater tickets, and souvenirs. While these are technically one-time costs, they should be budgeted separately from your logistical needs.</li>
+            </ul>
+
+            <h2>How to Forecast Your Journey</h2>
+            <p>Modelling your budget is a seamless process. First, enter your **Trip Duration**. This is the multiplier for all daily categories. Second, populate the **Fixed Costs** like flights and miscellaneous prep. Third, enter your **Daily Estimates**. Third, adjust the **Activities** fund based on your itinerary's intensity. Finally, observe the **Summary Pane**. Our tool instantly calculates the total and provides a visual breakdown of where your money is actually going.</p>
+            
+            <p>Observe the **Budget Visualization Bar Chart**. It shows the relative weight of your spending. If your "Lodging" bar is significantly higher than your "Living" bar, it might be a signal to look for more competitive accommodation to balance your budget. Because NestHub is a "Zero-Knowledge" platform, your financial projections are never tracked or saved. It is a premium, free utility that transforms mathematical complexity into logistical confidence. Forecast your future adventure today with NestHub.</p>
+
+            <h2>Strategic Finance for Your Next Horizon</h2>
+            <p>NestHub provides this utility as part of its "Travel & Logistics" suite to help the global community travel with responsibility and awareness. We believe that professional-grade financial tools should be fast, visual, and altamente secure. It is a premium, free utility that simplifies the visualization of Every single dollar on your trip. Audit your ambition today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Does this account for different currencies?</strong><br>
+                A: To maintain simplicity and privacy, our tool allows you to enter numbers in your primary currency. We suggest using our "Currency Converter" tool alongside this estimator to get accurate local pricing.</p>
+                
+                <p><strong>Q: Should I include a buffer?</strong><br>
+                A: Absolutely. Professional travelers always include a 10-15% "Miscellaneous" buffer to account for currency fluctuations and unplanned emergencies.</p>
+                
+                <p><strong>Q: How do items like "Tours" scale?</strong><br>
+                A: Activities are typically "Lump Sum" estimates. We suggest totaling your planned entries and tours and entering them as a single figure in the one-time costs section.</p>
+                
+                <p><strong>Q: can I save my budget?</strong><br>
+                A: Yes. The tool saves your current inputs automatically in your browser's "LocalStorage," allowing you to refine your budget over several planning sessions.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/travel-cost-est.js"></script>
+</body>
+</html>

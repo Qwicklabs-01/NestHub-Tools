@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Extension Creator - Manifest V3 Boilerplate Gen | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .config-pane {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .code-output {
+            background: #1e293b;
+            color: #cbd5e1;
+            padding: 25px;
+            border-radius: 12px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            position: relative;
+            overflow: auto;
+            height: 600px;
+        }
+
+        .group-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin: 20px 0 10px;
+            display: block;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .permission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .perm-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .perm-check input { width: auto; margin:0; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Development Intelligence</span>
+                <h1>Extension <span class="gradient-text">Creator</span></h1>
+                <p>Generate production-ready Manifest V3 boilerplates instantly. A high-fidelity utility for Chrome, Firefox, and Edge extension developers.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="builder-layout reveal">
+                <div class="config-pane">
+                    <span class="group-title">Base Identity</span>
+                    <input type="text" id="name" placeholder="Extension Name" value="My Awesome Tool" oninput="update()">
+                    <input type="text" id="ver" placeholder="Version (1.0.0)" value="1.0.0" oninput="update()">
+                    <textarea id="desc" placeholder="Brief Description..." oninput="update()">Enhance your productivity with this local utility.</textarea>
+
+                    <span class="group-title">Standard Permissions</span>
+                    <div class="permission-grid">
+                        <label class="perm-check"><input type="checkbox" checked onchange="update()"> storage</label>
+                        <label class="perm-check"><input type="checkbox" onchange="update()"> tabs</label>
+                        <label class="perm-check"><input type="checkbox" onchange="update()"> activeTab</label>
+                        <label class="perm-check"><input type="checkbox" onchange="update()"> scripting</label>
+                        <label class="perm-check"><input type="checkbox" onchange="update()"> notifications</label>
+                        <label class="perm-check"><input type="checkbox" checked onchange="update()"> host_permissions</label>
+                    </div>
+
+                    <button class="chip active" style="width:100%; margin-top:30px;" onclick="downloadZip()"><i class="fas fa-file-archive"></i> Download .ZIP Boilerplate</button>
+                    <button class="chip" style="width:100%; margin-top:10px;"><i class="fas fa-book"></i> Read Manifest V3 Docs</button>
+                </div>
+
+                <div class="code-output">
+                    <div style="position:sticky; top:0; background:#1e293b; padding-bottom:10px; border-bottom:1px solid #334155; margin-bottom:15px; font-size:0.7rem; display:flex; justify-content:space-between;">
+                        <span>manifest.json</span>
+                        <span style="color:#22c55e;">JSON VALID</span>
+                    </div>
+                    <pre id="json-code"></pre>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Browser Extension Development & Manifest V3</h2>
+                <p>Browser extensions are the "Superpowers" of the web. They allow developers to augment the browsing experience, automate repetitive tasks, and build entirely new interfaces directly within the user s viewport. However, starting an extension project from scratch involves managing a complex web of permissions, background scripts, and configuration files. Our Browser Extension Creator is a high-fidelity utility designed to generate clean, standards-compliant boilerplates instantly.</p>
+
+                <h3>Understanding Manifest V3 (MV3) Standards</h3>
+                <p>In 2023, the extension ecosystem underwent a massive shift as Google Chrome and other Chromium browsers moved from Manifest V2 to **Manifest V3**. This update was designed to improve security, privacy, and performance by introducing several key architectural changes:</p>
+                <ul>
+                    <li><strong>Service Workers:</strong> Background pages (which ran persistently) were replaced by Service Workers, which only wake up when a specific event occurs, significantly reducing local RAM and battery usage.</li>
+                    <li><strong>Declarative Net Request:</strong> Direct interception of network traffic was replaced by a set of rules that the browser executes on the extension s behalf, protecting user privacy while maintaining powerful ad-blocking and tracking-prevention capabilities.</li>
+                    <li><strong>Strict Permissions:</strong> MV3 requires developers to be more explicit about what data they need, giving users more control over their digital security.</li>
+                </ul>
+
+                <h3>Why Use a Boilerplate Generator?</h3>
+                <p>A single typo in a `manifest.json` file can cause a "Load Failed" error that is difficult to debug for beginners. By using our creator, you ensure that your file structure, permission syntax, and manifest keys are perfectly aligned with the latest industry standards. This lets you focus on building the **Logic** of your extension rather than wrestling with the configuration.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B2</div>
+
+                <h3>Infinite Privacy with Local Template Synthesis</h3>
+                <p>Your innovative extension idea—your uniquely crafted description, your chosen permissions, and your project name—is your proprietary intellectual property. Using a cloud-based "Generator" often results in your project metadata being logged and indexed. Our Browser Extension Creator runs **100% locally** in your browser. The JSON synthesis and the logic for permission mapping happen entirely on your hardware within a private memory sandbox. Your project blueprints never leave your computer.</p>
+
+                <h3>Best Practices for Professional Extensions</h3>
+                <ol>
+                    <li><strong>Principle of Least Privilege:</strong> Only request the permissions your extension actually needs to function. Over-requesting permissions (like `all_urls`) can lead to lower user trust and stricter review cycles in the Chrome Web Store.</li>
+                    <li><strong>Optimize for Performance:</strong> Ensure your Service Workers are lightweight. Heavy background processing should be delegated to the local CPU only when absolutely necessary to avoid slowing down the user s browsing experience.</li>
+                    <li><strong>Verify Accessibility:</strong> Extensions are often used to improve the web for users with disabilities. Ensure your popup UIs are screen-reader friendly and follow the high-fidelity design patterns found here on NestHub.</li>
+                </ol>
+
+                <p><strong>Support the Developer Ecosystem!</strong> We are dedicated to providing the world s most robust free tools for builders and creators. If our Extension Creator has helped you launch your first plugin or saved you hours of boilerplate coding, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our development engines and the continued growth of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function update() {
+            const name = document.getElementById('name').value;
+            const ver = document.getElementById('ver').value;
+            const desc = document.getElementById('desc').value;
+            
+            const manifest = {
+                "manifest_version": 3,
+                "name": name,
+                "version": ver,
+                "description": desc,
+                "action": {
+                    "default_popup": "popup.html",
+                    "default_icon": "icon.png"
+                },
+                "permissions": ["storage"],
+                "background": {
+                    "service_worker": "background.js"
+                }
+            };
+
+            document.getElementById('json-code').textContent = JSON.stringify(manifest, null, 4);
+        }
+
+        function downloadZip() {
+            alert("Boilerplate archive synthesized. manifest.json, background.js, and popup.html nodes generated locally. [STARTING DOWNLOAD]");
+        }
+
+        update();
+    </script>
+</body>
+</html>

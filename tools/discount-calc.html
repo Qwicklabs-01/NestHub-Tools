@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Discount Calculator - Calculate Sale Price and Savings | NestHub</title>
+    <meta name="description" content="Free online discount calculator. Calculate final price, total savings, and percentage off instantly. Support for stacked discounts and fixed amount coupons.">
+    <meta name="keywords" content="discount calculator online, sale price calculator, savings calculator, percentage off tool, stacked discount calculator, e-commerce shopping tool, free retail tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/discount-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .discount-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 600px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .input-box {
+            background: var(--bg-secondary); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 20px;
+        }
+        .input-box label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; }
+        .input-field { display: flex; align-items: center; gap: 10px; }
+        .input-field input {
+            flex: 1; background: transparent; border: none; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); outline: none;
+        }
+
+        .result-panel {
+            background: var(--bg-secondary); padding: 30px; border-radius: 15px; border: 2px solid var(--accent-primary); text-align: center;
+        }
+        .final-price { font-size: 3rem; font-weight: 800; color: var(--accent-primary); margin: 15px 0; }
+        .savings-badge { display: inline-block; padding: 6px 15px; background: #2ecc71; color: white; border-radius: 20px; font-weight: 700; font-size: 0.8rem; margin-bottom: 20px; }
+
+        .steps-list { list-style: none; padding: 0; margin-top: 20px; text-align: left; border-top: 1px solid var(--border-color); padding-top: 20px; }
+        .step-item { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.85rem; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Dynamic Discount Calculator</h1>
+            <p>Don't miss the deal. Calculate your final price including stacked percentage discounts and flat coupons to see your true savings in seconds.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="discount-container">
+                <div class="main-grid">
+                    <div class="input-panel">
+                        <div class="input-box">
+                            <label>Original Price</label>
+                            <div class="input-field">
+                                <i class="fas fa-tag"></i>
+                                <input type="number" id="price" placeholder="0.00" step="0.01">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <label>Primary Discount (%)</label>
+                            <div class="input-field">
+                                <i class="fas fa-percent"></i>
+                                <input type="number" id="disc-1" placeholder="0" value="0">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <label>Extra Discount (Fixed $)</label>
+                            <div class="input-field">
+                                <i class="fas fa-ticket-alt"></i>
+                                <input type="number" id="disc-2" placeholder="0.00" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-panel">
+                        <div class="savings-badge" id="savings-pct">SAVE 0%</div>
+                        <div style="font-size:0.8rem; font-weight:700; opacity:0.6; text-transform:uppercase;">FINAL SALE PRICE</div>
+                        <div class="final-price" id="res-total">$0.00</div>
+                        <div style="font-size:0.9rem; font-weight:700; color:#2ecc71;">Total Savings: <span id="res-save">$0.00</span></div>
+                        
+                        <ul class="steps-list">
+                            <li class="step-item"><span>Price after % discount:</span> <span id="step-1">$0.00</span></li>
+                            <li class="step-item"><span>Price after coupon:</span> <span id="step-2">$0.00</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>The Art side of Discount Shopping</h2>
+            <p>Discounting is one of the most powerful psychological triggers in modern commerce. Retailers use sales, flash deals, and coupon codes not just to move inventory, but to drive consumer urgency and create a sense of reward. However, for a savvy shopper or a business owner analyzing their margins, "Stacked Discounts" can make the math surprisingly complex. Does the 10% coupon apply to the original price or the sale price? How much are you *actually* saving when you combine a percentage off with a fixed dollar discount? Understanding these mechanics is the key to mastering your personal or business finances.</p>
+            
+            <p>The NestHub Dynamic Discount Calculator is a professional-grade retail utility that brings absolute clarity to your shopping cart. It allows you to model multi-stage discounting scenarios instantly, from simple "20% Off" seasonal sales to complex "Extra 10% After Member Coupons" loyalty programs. Because our tool runs **entirely in your local browser**, your budget and shopping intent remain 100% private. Secure your savings today with NestHub.</p>
+
+            <h2>Understanding Stacked and Successive Discounts</h2>
+            <p>To use this tool effectively, it is important to distinguish between how discounts are applied by various e-commerce platforms:</p>
+            
+            <ul>
+                <li><strong>Successive Discounts:</strong> This is when a second discount is applied to the *already reduced* price. For example, if a $100 item is 50% off and you have an extra 10% coupon, the 10% applies to the $50 sale price, resulting in a $45 final price (a total saving of 55%, not 60%).</li>
+                <li><strong>Additive Discounts:</strong> Less common, where percentages are added together before applying to the total. Our tool defaults to the industry-standard Successive model to ensure you have a realistic expectation of your final bill.</li>
+                <li><strong>Fixed Amount Coupons:</strong> Often applied *after* percentage discounts. These are "Flat" savings (e.g., $10 off) that directly subtract from your subtotal.</li>
+            </ul>
+
+            <h2>How to Forecast Your Total Savings</h2>
+            <p>Calculating your deal is a seamless process. First, enter the **Original Price** of the item. This should be the "MSRP" (Manufacturer Suggested Retail Price) before any reductions. Second, enter the **Primary Discount** (usually the store-wide percentage). Third, enter any **Extra Discount** symbols—such as a fixed $5 coupon from a newsletter sign-up. Finally, observe the **Result Panel**. Our engine provides a real-time visualization of your final price and your total percentage saved.</p>
+            
+            <p>Notice the **Savings Badge** at the top. This provides an aggregated look at your total efficiency across all combined discounts. We also provide a "Step-by-Step" breakdown below the total, allowing you to see how each discount impact your intermediate price. This level of granularity is vital for auditing your online checkout processes and ensuring you are getting the deal promised by the marketing copy. Because NestHub is a "Zero-Knowledge" platform, your shopping plans are never tracked or sold to advertisers. It is a premium, free sanctuary for the smart consumer. Shop smarter today with NestHub.</p>
+
+            <h2>Professional Tools for Strategic Spending</h2>
+            <p>NestHub provides this utility as part of its "E-commerce Utilities" suite to help the global community of shoppers and sellers maintain financial control. We believe that professional-grade commercial tools should be fast, visual, and highly secure. It is a premium, free utility that transforms the confusion of sales math into a clear, actionable total. Claim your discounts today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Why is my 20% + 20% discount not 40%?</strong><br>
+                A: In most professional retail software, the second 20% is taken from the *reduced* price (80% of original), not the original price itself. This results in a total 36% discount.</p>
+                
+                <p><strong>Q: Does this include sales tax?</strong><br>
+                A: To keep results focused on the "Deal Efficiency," this calculator deals with the pre-tax sales price. You can use our "Sales Tax Calculator" to find your final "Out-the-Door" cost after applying these discounts.</p>
+                
+                <p><strong>Q: What if my coupon is larger than the price?</strong><br>
+                A: Most retailers stop at $0 or dont allow "Cash Back" on coupons. Our tool will display a $0.00 total to reflect common checkout logic.</p>
+                
+                <p><strong>Q: Can I use this for bulk pricing?</strong><br>
+                A: Yes. Simply enter the total original cost of the bulk order as the price to see how the quantity discount impacts your overall order value.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/discount-calc.js"></script>
+</body>
+</html>

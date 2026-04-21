@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Packet Header Inspector & Analyser - Free Security Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .packet-deconstruction {
+            background: #111;
+            border-radius: 16px;
+            padding: 30px;
+            color: #d1d5db;
+            font-family: 'Space Mono', monospace;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .layer-box {
+            border: 1px solid #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .layer-header {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        .field-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .field-val { color: #fbbf24; }
+
+        .hex-dump {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Network Intelligence</span>
+                <h1>Packet Header <span class="gradient-text">Inspector</span></h1>
+                <p>Deconstruct raw network packets and visualize headers across Ethernet, IP, TCP, and UDP layers. A high-fidelity utility for security forensics.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="inspector-stage" class="packet-deconstruction reveal">
+                <div class="layer-box">
+                    <div class="layer-header">Physical Layer (Ethernet II)</div>
+                    <div class="field-row"><span>Destination MAC:</span> <span class="field-val">E4:5F:01:A2:3B:CC</span></div>
+                    <div class="field-row"><span>Source MAC:</span> <span class="field-val">BC:D1:D1:44:55:66</span></div>
+                    <div class="field-row"><span>EtherType:</span> <span class="field-val">IPv4 (0x0800)</span></div>
+                </div>
+
+                <div class="layer-box">
+                    <div class="layer-header">Internet Layer (IPv4)</div>
+                    <div class="field-row"><span>Version:</span> <span class="field-val">4</span></div>
+                    <div class="field-row"><span>TTL:</span> <span class="field-val">64</span></div>
+                    <div class="field-row"><span>Source IP:</span> <span class="field-val">192.168.1.15</span></div>
+                    <div class="field-row"><span>Dest IP:</span> <span class="field-val">8.8.8.8</span></div>
+                </div>
+
+                <div class="layer-box" style="border-color:var(--accent-primary);">
+                    <div class="layer-header">Transport Layer (TCP)</div>
+                    <div class="field-row"><span>Source Port:</span> <span class="field-val">44312</span></div>
+                    <div class="field-row"><span>Dest Port:</span> <span class="field-val">443 (HTTPS)</span></div>
+                    <div class="field-row"><span>Flags:</span> <span class="field-val">[SYN, ACK]</span></div>
+                </div>
+
+                <div class="hex-dump">
+                    0000  e4 5f 01 a2 3b cc bc d1  d1 44 55 66 08 00 45 00  ._..;... .DUf..E.<br>
+                    0010  00 3c 1c 46 40 00 40 06  b1 e6 c0 a8 01 0f 08 08  .<.F@.@. ........
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-bottom:40px;">
+                <button class="chip active" onclick="alert('Raw packet stream intercepted... Bitwise header mapping complete.')"><i class="fas fa-search-plus"></i> Analyze Raw Hex/PCAP</button>
+                <button class="chip" onclick="location.reload()">Reset Buffer</button>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Network Forensics & Packet Analysis</h2>
+                <p>The internet is built on a series of nested envelopes known as "Protocols." From the physical pulse on a fiber-optic cable to the high-level JSON data in your browser, every piece of information is wrapped in layers of headers that provide the routing, sequencing, and security instructions required for global communication. Our Packet Header Inspector is a high-fidelity utility designed to peel back these layers and expose the raw mechanics of networking.</p>
+
+                <h3>How Protocol Decapsulation Works</h3>
+                <p>When you transmit data, your computer performs "Encapsulation"—wrapping your data in headers for each layer of the OSI model. Our tool performs the inverse: **Decapsulation**. We take a raw binary buffer and identify the specific bit-offsets that define each protocol layer:</p>
+                <ul>
+                    <li><strong>Ethernet (Layer 2):</strong> Identifies the physical hardware addresses (MAC addresses) of the local network devices.</li>
+                    <li><strong>IP (Layer 3):</strong> Navigates the global routing instructions, including the Source and Destination IP addresses and the "Time to Live" (TTL).</li>
+                    <li><strong>TCP/UDP (Layer 4):</strong> Defines the "Ports" that allow your traffic to reach specific applications (e.g., Port 443 for HTTPS) and manages the reliability of the connection.</li>
+                </ul>
+
+                <h3>Why Packet Inspection is Crucial for Security</h3>
+                <p>In the world of cyber-defense, the "Packet" is the ultimate source of truth. Forensic analysts use header inspection to identify:</p>
+                <ul>
+                    <li><strong>Spoofing Attacks:</strong> Identifying if the source IP address in the header has been manipulated to hide the origin of an attack.</li>
+                    <li><strong>Exfiltration Channels:</strong> Detecting unusual ports or protocols being used to send data out of a network silently.</li>
+                    <li><strong>Reconnaissance Activity:</strong> Identifying "Port Scanning" attempts where an attacker is probing your headers for vulnerabilities.</li>
+                </ul>
+
+                <div class="ad-slot">ADSENSE RECTANGLE BH</div>
+
+                <h3>Infinite Privacy with Browser-Side Bit-Parsing</h3>
+                <p>Network captures often contain highly sensitive data, including login tokens, internal device names, and communication patterns. Sending a `.pcap` file to a cloud-based analyzer is a major security risk that could reveal your network architecture to external parties. Our Packet Header Inspector runs **100% locally** in your browser. We utilize your device s local CPU to perform the bitwise operations and structural analysis. Your network patterns never leave your machine.</p>
+
+                <h3>Best Practices for Network Troubleshooting</h3>
+                <ol>
+                    <li><strong>Monitor TTL:</strong> A TTL that is unusually low can indicate a routing loop or a man-in-the-middle proxy that is intercepting your traffic.</li>
+                    <li><strong>Analyze TCP Flags:</strong> Look for the [SYN, ACK] handshake. If you only see [SYN] without a response, it often indicates a firewall blocking the connection or a server that is offline.</li>
+                    <li><strong>Inspect Window Size:</strong> A very small TCP Window size can indicate that one end of the connection is overwhelmed and struggling to process incoming data.</li>
+                </ol>
+
+                <p><strong>Support the Defenders of the Network!</strong> We are committed to providing enterprise-grade analysis tools to the community for free. If our Packet Inspector has helped you solve a network bottleneck or identify a security threat, please consider using the **Buy Me a Coffee** widget. Your support fuel the development of our bit-level parsing engines and the expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

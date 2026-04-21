@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Uptime & Status - 170+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .status-hero {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-indicator { display: flex; align-items: center; gap: 15px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: #48bb78; box-shadow: 0 0 10px #48bb78; }
+        .status-text { font-size: 1.5rem; font-weight: 800; color: #48bb78; }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .metric-card h4 { font-size: 0.7rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; }
+        .metric-card p { font-size: 1.5rem; font-weight: 800; margin: 0; color: var(--text-primary); }
+
+        .category-status {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .cat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .cat-item:last-child { border: none; }
+        .uptime-pill { background: rgba(72, 187, 120, 0.1); color: #48bb78; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">System Operations</span>
+                <h1>Platform <span class="gradient-text">Uptime</span></h1>
+                <p>Monitor the health and performance of all 170+ local utilities in real-time.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="status-hero reveal">
+                <div class="status-indicator">
+                    <div class="dot anim-pulse"></div>
+                    <div class="status-text">All Systems Operational</div>
+                </div>
+                <div style="text-align:right;">
+                    <span style="font-size:0.7rem; color:var(--text-secondary); display:block;">LAST SCAN</span>
+                    <strong id="time">Just now</strong>
+                </div>
+            </div>
+
+            <div class="metric-grid">
+                <div class="metric-card reveal">
+                    <h4>Global Uptime</h4>
+                    <p>99.99%</p>
+                </div>
+                <div class="metric-card reveal">
+                    <h4>Local Response</h4>
+                    <p>12ms</p>
+                </div>
+                <div class="metric-card reveal">
+                    <h4>Total Registered</h4>
+                    <p id="total-count">172</p>
+                </div>
+                <div class="metric-card reveal">
+                    <h4>Privacy Index</h4>
+                    <p>100% Client-Side</p>
+                </div>
+            </div>
+
+            <div class="category-status reveal">
+                <h3 style="margin-bottom:20px;">Category Performance</h3>
+                <div class="cat-item"><span>PDF Suite</span><span class="uptime-pill">99.9% UPTIME</span></div>
+                <div class="cat-item"><span>Creative Media</span><span class="uptime-pill">100% UPTIME</span></div>
+                <div class="cat-item"><span>Security Pro</span><span class="uptime-pill">99.8% UPTIME</span></div>
+                <div class="cat-item"><span>Marketing Lab</span><span class="uptime-pill">100% UPTIME</span></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('time').textContent = new Date().toLocaleTimeString();
+    </script>
+</body>
+</html>

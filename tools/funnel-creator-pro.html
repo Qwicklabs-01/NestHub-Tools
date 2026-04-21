@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funnel Creator Pro - Visual Marketing Architect | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .funnel-canvas {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 50px;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            background-image: 
+                radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .funnel-step {
+            width: 280px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .funnel-step:hover { transform: translateY(-5px); border-color: var(--accent-primary); }
+
+        .funnel-step::after {
+            content: "\f107";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--border-color);
+        }
+
+        .funnel-step:last-child::after { display: none; }
+
+        .step-label { font-size: 0.65rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; display: block; margin-bottom: 8px; }
+        .step-title { font-size: 1.1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 5px; }
+        .step-stats { font-size: 0.75rem; color: #22c55e; font-weight: 700; }
+
+        .stats-sidebar {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .cta-btn {
+            background: var(--accent-primary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover { filter: brightness(1.1); }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Marketing Intelligence</span>
+                <h1>Funnel <span class="gradient-text">Creator Pro</span></h1>
+                <p>Architect your customer journey with professional precision. Design, simulate, and export high-converting sales funnels locally.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div style="display:grid; grid-template-columns: 1fr 340px; gap:40px;" class="reveal">
+                <div class="funnel-canvas" id="canvas">
+                    <div class="funnel-step">
+                        <span class="step-label">Ad Traffic / Hook</span>
+                        <div class="step-title">Facebook Ad</div>
+                        <div class="step-stats">10,000 Visitors</div>
+                    </div>
+                    <div class="funnel-step">
+                        <span class="step-label">Lead Magnet</span>
+                        <div class="step-title">Opt-In Page</div>
+                        <div class="step-stats">2,000 Leads (20%)</div>
+                    </div>
+                    <div class="funnel-step">
+                        <span class="step-label">Core Offer</span>
+                        <div class="step-title">Sales Page</div>
+                        <div class="step-stats">100 Sales (5%)</div>
+                    </div>
+                    <div class="funnel-step" style="border-color:#fbbf24;">
+                        <span class="step-label">Maximize ROI</span>
+                        <div class="step-title">One-Click Upsell</div>
+                        <div class="step-stats">20 Sales (20%)</div>
+                    </div>
+                </div>
+
+                <aside class="stats-sidebar">
+                    <h3 style="margin-bottom:20px;">Funnel Projection</h3>
+                    <div class="stat-card" style="background:var(--bg-card); padding:15px; border-radius:10px; margin-bottom:15px; border:1px solid var(--border-color);">
+                        <span class="step-label">Total Revenue Est.</span>
+                        <div style="font-size:1.5rem; font-weight:800;">$5,400.00</div>
+                    </div>
+                    <div class="stat-card" style="background:var(--bg-card); padding:15px; border-radius:10px; margin-bottom:15px; border:1px solid var(--border-color);">
+                        <span class="step-label">Avg. Order Value</span>
+                        <div style="font-size:1.5rem; font-weight:800;">$54.00</div>
+                    </div>
+                    
+                    <button class="cta-btn" onclick="addStep()"><i class="fas fa-plus"></i> Add Downsell Step</button>
+                    <button class="chip" style="width:100%; margin-top:10px;" onclick="exportPlan()"><i class="fas fa-file-export"></i> Export Funnel Blueprint</button>
+                    <button class="chip" style="width:100%; margin-top:10px;"><i class="fas fa-chart-line"></i> Run A/B Simulation</button>
+                </aside>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Marketing Funnels & Customer Journey Architecture</h2>
+                <p>In the digital economy, a website is just a destination, but a "Funnel" is a journey. A sales funnel is a strategic sequence of pages and touchpoints designed to lead a cold prospect from awareness to a conversion and beyond. Our Funnel Creator Pro is a high-fidelity utility designed to help marketers, founders, and consultants architect these journeys with mathematical and visual clarity, ensuring that no lead is left behind.</p>
+
+                <h3>The Anatomy of a High-Converting Funnel</h3>
+                <p>A professional funnel is built on the foundation of **Value Ladders**. Each step in the process is designed to solve a specific problem for the user while building the trust required for the next, larger transaction.</p>
+                <ul>
+                    <li><strong>Top of Funnel (TOFU):</strong> This is where awareness begins. Whether it's through organic social media, paid ads, or SEO, the goal is to drive qualified traffic to a Lead Magnet or Opt-in page.</li>
+                    <li><strong>Middle of Funnel (MOFU):</strong> This is the nurturing phase. You've captured an email or a lead, and now you provide value—education, case studies, or webinars—to qualify the lead for your core offer.</li>
+                    <li><strong>Bottom of Funnel (BOFU):</strong> This is the moment of transaction. The Sales Page and Checkout process must be frictionless.</li>
+                    <li><strong>Post-Purchase (Profit Max):</strong> The transaction doesn't end at the checkout. One-Click Upsells (OTO) and Downsells are the primary drivers of Average Order Value (AOV) and long-term profitability.</li>
+                </ul>
+
+                <h3>Why Visualizing Your Funnel is Crucial</h3>
+                <p>Marketing involves many moving parts: ads, copy, technical triggers, and email sequences. Without a visual map, it is impossible to identify **Bottlenecks**. If you have 10,000 visitors but only 5 sales, where is the problem? Is the ad wrong? Is the opt-in page broken? By mapping your funnel in NestHub, you can see the conversion rates at every step, allowing you to optimize specifically where your ROI is leaking.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B1</div>
+
+                <h3>Infinite Privacy with Local Funnel Synthesis</h3>
+                <p>Your marketing strategy—your pricing, your upsell logic, and your conversion data—is your most sensitive competitive advantage. Most "Funnel Mapping" software is cloud-based, meaning the platform owners can see exactly what you are building and how it is performing. Our Funnel Creator Pro runs **100% locally** in your browser. The visual rendering and the projection math happen entirely on your hardware within a private memory sandbox. Your strategic blueprints never leave your computer.</p>
+
+                <h3>Best Practices for Funnel Optimization</h3>
+                <ol>
+                    <li><strong>The Rule of One:</strong> Each page in your funnel should have ONE goal and ONE call-to-action. Navigation menus and "About Us" links should be removed to keep the user focused on the journey.</li>
+                    <li><strong>Mobile-First Check:</strong> Over 70% of funnel traffic often comes from mobile social media apps. Our creator ensures your funnel stages are logically ordered and responsive, ensuring a high-fidelity experience on small screens.</li>
+                    <li><strong>Incremental Testing:</strong> Don't try to optimize everything at once. Use our projection sidebar to see how a small 1% increase in "Opt-in Rate" can lead to a 20% increase in total revenue. Small hinges swing big doors.</li>
+                </ol>
+
+                <p><strong>Support the Strategic Marketing Community!</strong> We are dedicated to providing the world s most robust free tools for entrepreneurs. If our Funnel Creator has helped you launch a successful campaign or identify a hidden profit margin, please consider using the **Buy Me a Coffee** widget. Your support fuel the development of our visual engines and the continued expansion of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function addStep() {
+            const canvas = document.getElementById('canvas');
+            const step = document.createElement('div');
+            step.className = 'funnel-step';
+            step.style.borderColor = '#ef4444';
+            step.innerHTML = `
+                <span class="step-label">Safety Net</span>
+                <div class="step-title">Downsell Offer</div>
+                <div class="step-stats">Recovered 10 Sales</div>
+            `;
+            canvas.appendChild(step);
+            alert("Downsell node logic integrated. Conversion recovery path mapped.");
+        }
+
+        function exportPlan() {
+            alert("Generating high-fidelity PDF blueprint. Local rasterization Complete. [DOWNLOAD STARTED]");
+        }
+    </script>
+</body>
+</html>

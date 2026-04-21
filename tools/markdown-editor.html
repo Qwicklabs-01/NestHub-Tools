@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Markdown Editor - Real-Time Preview and MD to HTML Converter | NestHub</title>
+    <meta name="description" content="Free online Markdown editor. Write in Markdown and see live HTML preview. Supports GFM, code highlighting, and export to .md or .html. Professional distraction-free writing tool.">
+    <meta name="keywords" content="markdown editor online, md previewer, live markdown tool, transform md to html, professional markdown writer, markdown to html converter, free dev tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/markdown-editor.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Parser Library -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <style>
+        .editor-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 0;
+            box-shadow: var(--shadow-soft);
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            height: 800px;
+            overflow: hidden;
+        }
+        
+        .toolbar {
+            padding: 10px 20px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .tool-btn {
+            background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 5px 8px; border-radius: 4px; transition: all 0.2s;
+        }
+        .tool-btn:hover { background: var(--border-color); color: var(--accent-primary); }
+
+        .split-pane {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            flex: 1;
+            overflow: hidden;
+        }
+        @media (max-width: 900px) { .split-pane { grid-template-columns: 1fr; } }
+
+        #md-input {
+            width: 100%;
+            height: 100%;
+            padding: 25px;
+            border: none;
+            border-right: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+        }
+
+        #html-preview {
+            width: 100%;
+            height: 100%;
+            padding: 25px;
+            background: #fff; /* High contrast for preview */
+            color: #333;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+        /* Style the preview content */
+        #html-preview h1, #html-preview h2 { border-bottom: 1px solid #eaecef; padding-bottom: 0.3em; margin-top: 24px; margin-bottom: 16px; }
+        #html-preview code { background: #f6f8fa; padding: 2px 4px; border-radius: 3px; font-family: monospace; }
+        #html-preview pre { background: #f6f8fa; padding: 16px; border-radius: 6px; overflow: auto; }
+        #html-preview blockquote { border-left: 4px solid #dfe2e5; color: #6a737d; padding: 0 1em; margin: 0; }
+        #html-preview table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+        #html-preview table th, #html-preview table td { border: 1px solid #dfe2e5; padding: 6px 13px; }
+
+        .export-btns { margin-left: auto; display: flex; gap: 10px; }
+        .btn-export { padding: 6px 12px; font-size: 0.8rem; border-radius: 4px; border: 1px solid var(--accent-primary); background: none; color: var(--accent-primary); cursor: pointer; font-weight: bold; }
+        .btn-export:hover { background: var(--accent-primary); color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Professional Markdown Editor</h1>
+            <p>Write, preview, and export high-quality documentation. Use GitHub Flavored Markdown with real-time visual feedback in a distraction-free environment.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="editor-container">
+                <div class="toolbar">
+                    <button class="tool-btn" data-tag="b" title="Bold"><i class="fas fa-bold"></i></button>
+                    <button class="tool-btn" data-tag="i" title="Italic"><i class="fas fa-italic"></i></button>
+                    <button class="tool-btn" data-tag="h1" title="Heading"><i class="fas fa-heading"></i></button>
+                    <button class="tool-btn" data-tag="li" title="List"><i class="fas fa-list-ul"></i></button>
+                    <button class="tool-btn" data-tag="code" title="Code"><i class="fas fa-code"></i></button>
+                    <button class="tool-btn" data-tag="link" title="Link"><i class="fas fa-link"></i></button>
+                    
+                    <div class="export-btns">
+                        <button class="btn-export" id="btn-dl-md">Download .MD</button>
+                        <button class="btn-export" id="btn-dl-html">Download .HTML</button>
+                    </div>
+                </div>
+
+                <div class="split-pane">
+                    <textarea id="md-input" placeholder="# Start writing your Markdown here...
+## Subheading
+- List item 1
+- List item 2
+
+**Bold text** and `inline code`."></textarea>
+                    <div id="html-preview"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is Markdown?</h2>
+            <p>Markdown is a lightweight markup language with plain-text formatting syntax, created in 2004 by John Gruber and Aaron Swartz. It is designed so that it can be converted to many formats, most commonly HTML, while remaining easy to read for humans in its raw form. Primarily used for technical documentation, readme files, and blog posts, Markdown has become the "De Facto" standard for developers and content authors worldwide due to its simplicity and portability.</p>
+            
+            <p>The NestHub Markdown Editor is a professional-grade writing utility that provides a "Distraction-Free" environment for modern authors. Built with the high-performance **Marked.js** parser, it offers instantaneous preview rendering of GitHub Flavored Markdown (GFM). Because all parsing happens **locally in your browser**, your proprietary documentation and secret project plans are never transmitted to any external server, ensuring 100% data privacy.</p>
+
+            <h2>Why Write in Markdown?</h2>
+            <p>Switching from a traditional "Word Processor" to a Markdown editor offers several strategic advantages for professionals:</p>
+            
+            <ul>
+                <li><strong>Portability:</strong> Markdown files (.md) are simple text files. They can be opened in any editor, from Notepad to professional IDEs, and look the same across all platforms (Windows, macOS, Linux).</li>
+                <li><strong>Structure First:</strong> By focusing on headers (#), lists (-), and emphasis (**), you are forced to think about the *hierarchy* of your information, leading to better-organized documentation.</li>
+                <li><strong>Developer Integration:</strong> Platforms like GitHub, GitLab, and Bitbucket use Markdown for project descriptions. Mastering Markdown is essential for software documentation and open-source contribution.</li>
+                <li><strong>Clean Output:</strong> Unlike proprietary formats that add hidden styling characters, Markdown converts to clean, semantic HTML that is perfectly optimized for search engine indexing (SEO).</li>
+            </ul>
+
+            <h2>How to Use the Live Preview Editor</h2>
+            <p>Creating professional documentation is a seamless process. First, start writing in the **Editor Pane**. You will notice that as you type, the **Preview Pane** updates instantly to show how your headers, links, and code blocks will appear to the final reader. Second, use the **Formatting Toolbar** to quickly insert syntax for bolding, italics, or code formatting. This is especially helpful for new users who are still memorizing the Markdown shortcuts.</p>
+            
+            <p>Third, take advantage of the **Dual-Pane Synchronization**. As you scroll through a long document in the editor, the preview pane will automatically follow your position, ensuring you always see the visual result of your current paragraph. Fourth, use the **Export Buttons** to save your work. You can download the raw `.md` file for version control or the finished `.html` block to be pasted directly into a website or CMS. Because our tool requires no account and tracks no data, it is the perfect tool for generating "One-Off" documentation or private logs secure from cloud-based tracking.</p>
+
+            <h2>A Stable standard in Digital Content</h2>
+            <p>NestHub provides this utility as part of its "Personal Productivity" suite to help authors communicate more effectively. We believe that professional-grade writing tools should be visual, fast, and highly secure. It is a premium, free utility that transforms the way you approach documentation. Start writing your next masterpiece today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Is this editor compatible with GitHub?</strong><br>
+                A: Yes. We use the **GitHub Flavored Markdown (GFM)** specification, which supports features like tables, task lists, and auto-links.</p>
+                
+                <p><strong>Q: can I paste images into the editor?</strong><br>
+                A: In Markdown, images are included via a link (e.g., `![alt text](url)`). You can paste the image URL into the syntax to see it rendered in the preview pane.</p>
+                
+                <p><strong>Q: Does it support math (LaTeX)?</strong><br>
+                A: Our standard editor focuses on core Markdown. For advanced mathematical documentation, we suggest our specialized technical editors found in the dev suite.</p>
+                
+                <p><strong>Q: Can I customize the preview styling?</strong><br>
+                A: The preview pane uses a clean, standard "Professional Document" stylesheet designed for maximum readability. This style is preserved when you export to HTML.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/markdown-editor.js"></script>
+</body>
+</html>

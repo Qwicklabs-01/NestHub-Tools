@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Favicon Generator - Free Online Website Icon Creator | NestHub</title>
+    <meta name="description" content="Generate professional favicons for your website for free online. Convert any image to .ico, PNG, and Apple Touch icons instantly with our easy favicon creator.">
+    <meta name="keywords" content="favicon generator, create favicon online, ico converter, apple touch icon generator, website icon maker, free developer tool">
+    <link rel="canonical" href="https://multitool.example.com/tools/favicon-generator.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        .favicon-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-soft);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .generator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        @media (max-width: 768px) { .generator-grid { grid-template-columns: 1fr; } }
+
+        .upload-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .upload-zone:hover { border-color: var(--accent-primary); background: rgba(108, 99, 255, 0.05); }
+        .upload-zone i { font-size: 2.5rem; color: var(--accent-primary); opacity: 0.5; margin-bottom: 15px; display: block; }
+        
+        .output-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .icon-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+        .icon-preview {
+            width: 48px;
+            height: 48px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .icon-preview img { max-width: 100%; max-height: 100%; }
+        .icon-info { flex: 1; }
+        .icon-info .name { font-weight: 700; font-size: 0.85rem; }
+        .icon-info .size { font-size: 0.75rem; color: var(--text-secondary); }
+
+        .btn-zip {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-zip:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Favicon Generator</h1>
+            <p>Convert any image into professional website icons. Generate ICO, PNG, and Apple Touch assets instantly.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="favicon-card">
+                <div class="generator-grid">
+                    <div class="input-pane">
+                        <div class="upload-zone" id="drop-zone">
+                            <input type="file" id="image-input" accept="image/*" style="display:none;">
+                            <i class="fas fa-image"></i>
+                            <h3>Select Source Image</h3>
+                            <p>Square PNG or JPG (min 512x512) recommended</p>
+                        </div>
+                        <div id="source-preview-wrap" style="margin-top:20px; text-align:center; display:none;">
+                            <img id="source-preview" style="max-width:150px; border-radius:8px; box-shadow:var(--shadow-soft);">
+                        </div>
+                    </div>
+
+                    <div class="output-pane">
+                        <h4 style="margin-bottom:15px;">Generated Assets</h4>
+                        <div class="output-list" id="output-list">
+                            <!-- Fallback/Empty -->
+                            <p style="opacity:0.5; font-size:0.85rem;">Upload an image to generate icons.</p>
+                        </div>
+                        <button id="btn-download-all" class="btn-zip" style="display:none;"><i class="fas fa-file-archive"></i> Download All as ZIP</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is a Favicon Generator?</h2>
+            <p>A Favicon (short for "Favorite Icon") is a small but essential graphic associated with a website. It appears in several key locations in the modern web experience: browser tabs, bookmarks, mobile device home screens, and even search engine results pages (SERPs). A Favicon Generator is a specialized utility that takes a standard source image—usually a brand logo or icon—and transforms it into a bundle of specific file formats and dimensions required for universal compatibility.</p>
+            
+            <p>The NestHub Favicon Generator simplifies the technical barrier of website branding. Traditionally, creating a high-quality `.ico` file (which contains multiple image sizes in a single binary) required specialized professional software. Our tool handles this complex resizing and formatting logic entirely in your browser, providing a **high-fidelity bundle** of assets that comply with modern web standards, including Apple's specialized touch icon requirements.</p>
+
+            <h2>Key Features of Our Icon Tool</h2>
+            <p>We've focused on the technical requirements of modern frontend developers and UI designers to ensure your site looks professional on every device.</p>
+            
+            <ul>
+                <li><strong>ICO Generation:</strong> Create a standard `favicon.ico` that contains 16x16 and 32x32 dimensions—the classic requirement for legacy desktop browsers.</li>
+                <li><strong>Apple Touch Icons:</strong> Automatically generate a 180x180 PNG specifically formatted for iPhones and iPads, ensuring your site looks like a native app when saved to a home screen.</li>
+                <li><strong>Android/Chrome Manifest Icons:</strong> Provides high-resolution PNGs (192x192 and 512x512) for Progressive Web App (PWA) support.</li>
+                <li><strong>ZIP Bundle Download:</strong> Instead of downloading files one by one, get your entire branding kit in a single, organized archive.</li>
+                <li><strong>Instant Preview:</strong> See every generated icon size before you download, ensuring your logo remains legible at tiny 16px scales.</li>
+                <li><strong>Privacy centric:</strong> Your brand assets are processed locally and never leave your computer. We provide a safe, secure environment for proprietary creative work.</li>
+            </ul>
+
+            <h2>How to Create the Perfect Favicon</h2>
+            <p>To get started, we recommend using a square image (aspect ratio 1:1) with a minimum resolution of **512x512 pixels**. This provides our engine with enough data to scale down to small sizes while maintaining sharp edges. Drag your file into the "Upload Zone," and our tool will instantly generate a battery of icons. You'll see the 16x16, 32x32, and 180x180 versions appear in the output list.</p>
+            
+            <p>Once generated, click "Download All as ZIP." Inside the archive, you'll find the required files. To implement them on your site, upload the files to your root directory and add the corresponding `<link rel="icon">` and `<link rel="apple-touch-icon">` tags to your HTML `<head>`. Our tool provides the perfect, standard-compliant assets for this vital branding step.</p>
+
+            <h2>Favicons and SEO Performance</h2>
+            <p>While favicons don't directly influence search algorithms, they have a massive impact on **Brand Recognition and Click-Through Rate (CTR)**. Google and Bing now display favicons next to URLs in search results. A clear, colorful, and distinct favicon can significantly increase the likelihood of a user clicking your link over a competitor's. Furthermore, proper favicon implementation prevents the annoying "404 Not Found" errors in your server logs when browsers automatically look for `/favicon.ico`. NestHub empowers you to build this professional polish for free.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Why is my favicon blurry?</strong><br>
+                A: This usually happens if the source image is too small or contains too much fine detail. We recommend simple, bold shapes for favicons, as high-detail photos lose clarity at 16x16 pixels.</p>
+                
+                <p><strong>Q: What is the .ico format used for?</strong><br>
+                A: The ICO format is a legacy container specifically for Windows and older browsers. It allows the browser to choose the most efficient size (16px or 32px) from a single file.</p>
+                
+                <p><strong>Q: Do I need a manifest.json file?</strong><br>
+                A: For modern progressive web apps (PWAs), a manifest is recommended. Our ZIP bundle includes the basic icons needed to link into your manifest.</p>
+                
+                <p><strong>Q: Can I use a transparent background?</strong><br>
+                A: Yes! Our generator maintains original alpha transparency, ensuring your icon looks perfect on any browser tab color or mobile wallpaper.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Libs for ZIP and Icon manipulation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/favicon-generator.js"></script>
+</body>
+</html>

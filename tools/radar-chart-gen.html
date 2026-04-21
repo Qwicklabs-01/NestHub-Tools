@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar Chart Generator - Online Spider Chart Creator | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .data-input-pane {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-preview-pane {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            border: 1px solid var(--border-color);
+        }
+
+        .data-row {
+            display: grid;
+            grid-template-columns: 1fr 80px 40px;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 8px;
+            color: var(--text-primary);
+        }
+
+        canvas {
+            max-width: 100%;
+            max-height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Data Intelligence</span>
+                <h1>Radar Chart <span class="gradient-text">Generator</span></h1>
+                <p>Visualize multivariable performance. Create high-fidelity Spider charts to compare assets, teams, or products over multiple dimensions.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="chart-layout reveal">
+                <div class="data-input-pane">
+                    <span class="badge" style="margin-bottom:15px;">Dataset Attributes</span>
+                    <div id="data-rows">
+                        <div class="data-row">
+                            <input type="text" value="Speed" oninput="updateChart()">
+                            <input type="number" value="80" oninput="updateChart()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+                        </div>
+                        <div class="data-row">
+                            <input type="text" value="Reliability" oninput="updateChart()">
+                            <input type="number" value="95" oninput="updateChart()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+                        </div>
+                        <div class="data-row">
+                            <input type="text" value="Security" oninput="updateChart()">
+                            <input type="number" value="70" oninput="updateChart()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+                        </div>
+                        <div class="data-row">
+                            <input type="text" value="UX Design" oninput="updateChart()">
+                            <input type="number" value="90" oninput="updateChart()">
+                            <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+                        </div>
+                    </div>
+
+                    <button class="chip active" style="width:100%; margin-top:20px;" onclick="addRow()"><i class="fas fa-plus"></i> Add Dimension</button>
+                    
+                    <div style="margin-top:30px;">
+                        <label class="badge" style="margin-bottom:10px;">Chart Appearance</label>
+                        <input type="color" id="chart-color" value="#6366f1" oninput="updateChart()" style="width:100%; height:40px; border-radius:8px;">
+                    </div>
+
+                    <button class="chip active" style="width:100%; margin-top:30px;" onclick="download()"><i class="fas fa-file-export"></i> Download High-Res Chart</button>
+                </div>
+
+                <div class="chart-preview-pane">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to Radar Charts & Multivariable Data Visualization</h2>
+                <p>In the complex environment of project management and competitive analysis, a simple bar chart often fails to capture the full picture. When you need to compare two or more entities across multiple independent dimensions—such as comparing the strengths of different developers, the features of competing software, or the performance of various marketing campaigns—the **Radar Chart** (also known as a Spider Chart or Web Chart) is the most powerful tool in your arsenal. Our Radar Chart Generator is a high-fidelity utility that transforms raw performance metrics into immersive geometric visualizations.</p>
+
+                <h3>Anatomy of a Spider Chart: The Web Principle</h3>
+                <p>A radar chart consists of a central point with multiple axes radiating outward, like the spokes of a wheel or a spider s web. Each axis represents a specific variable or dimension. Data points are plotted along these axes and connected to form a closed polygon. The resulting "Shape" of the data provides instant psychological insight into the strengths and weaknesses of the entity being visualized.</p>
+
+                <h3>Why Radar Charts are Essential for Competitive Analysis</h3>
+                <p>Radar charts are most effective when viewing "Trade-offs." For example, if you are evaluating two web servers, one might have extremely high speed but lower security, while another is perfectly secure but slower. A radar chart visualizes this as two distinct shapes, allowing decision-makers to "See" where one server excels and where the other falters at a single glance. This is significantly more effective than auditing a table of numbers, which requires the brain to perform sequential comparisons.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B2</div>
+
+                <h3>Infinite Privacy with Local Data Visualization</h3>
+                <p>Your performance data—whether it is internal team audits, sensitive product roadmaps, or proprietary competitive intel—is private data. Using a "Cloud Charting Platform" requires you to push your data to their servers for processing. Our Radar Chart Generator runs **100% locally** in your browser. The data mapping, the geometric processing, and the visual rendering (using the industry-leading **Chart.js** library) happen entirely on your hardware within a private memory sandbox. Your data never leaves your computer.</p>
+
+                <h3>Best Practices for Effective Radar Chart Design</h3>
+                <ol>
+                    <li><strong>Normalize Your Scales:</strong> Ensure that every axis uses the same scale (e.g., 1-100). If one axis is 0-10 and another is 0-10,000, the resulting shape will be skewed and misleading. Our generator automatically helps you maintain scale consistency.</li>
+                    <li><strong>Limit Your Dimensions:</strong> While radar charts can handle many variables, they are most readable with 5 to 8 dimensions. Too few axes create a simple triangle or square; too many create a "Blur" that is difficult for the eye to distinguish.</li>
+                    <li><strong>Color Contrast:</strong> When comparing multiple entities on the same chart, use high-contrast colors and semi-transparent fills. This allow the shapes to "Overlap," making it easy to identify shared strengths and unique divergences.</li>
+                </ol>
+
+                <p><strong>Support the Data Science community!</strong> We are dedicated to providing the world s most robust free tools for the analysts of tomorrow. If our Radar Chart Generator has helped you win a proposal or clarify a complex dataset, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-fidelity visualization engines and the continued growth of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let myChart = null;
+
+        function addRow() {
+            const container = document.getElementById('data-rows');
+            const row = document.createElement('div');
+            row.className = 'data-row';
+            row.innerHTML = `
+                <input type="text" value="New Dim" oninput="updateChart()">
+                <input type="number" value="50" oninput="updateChart()">
+                <button class="chip" style="background:#ef4444; color:white; border:none;" onclick="this.parentElement.remove(); updateChart();">×</button>
+            `;
+            container.appendChild(row);
+            updateChart();
+        }
+
+        function updateChart() {
+            const rows = document.querySelectorAll('.data-row');
+            const labels = [];
+            const values = [];
+            const color = document.getElementById('chart-color').value;
+
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                labels.push(inputs[0].value);
+                values.push(parseFloat(inputs[1].value) || 0);
+            });
+
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            
+            if (myChart) myChart.destroy();
+
+            myChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Performance Data',
+                        data: values,
+                        fill: true,
+                        backgroundColor: color + '44',
+                        borderColor: color,
+                        pointBackgroundColor: color,
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: color
+                    }]
+                },
+                options: {
+                    elements: { line: { borderWidth: 3 } },
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255,255,255,0.1)' },
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            pointLabels: { color: '#94a3b8', font: { size: 12 } },
+                            ticks: { display: false },
+                            suggestedMin: 0
+                        }
+                    }
+                }
+            });
+        }
+
+        function download() {
+            const link = document.createElement('a');
+            link.download = 'radar-chart.png';
+            link.href = document.getElementById('radarChart').toDataURL();
+            link.click();
+            alert("High-fidelity chart serialized and exported. [DOWNLOAD STARTED]");
+        }
+
+        updateChart();
+    </script>
+</body>
+</html>

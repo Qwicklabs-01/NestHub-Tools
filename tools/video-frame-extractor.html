@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Frame Extractor - Capture High-Res Stills from Video | NestHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .extractor-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .video-viewport {
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            position: relative;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        video { width: 100%; height: 100%; }
+
+        .sidebar-controls {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .capture-list {
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .capture-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .capture-thumb {
+            width: 80px;
+            height: 45px;
+            background: #000;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        @keyframes slideIn { from {opacity:0; transform:translateX(20px);} to {opacity:1; transform:translateX(0);} }
+
+        .drop-zone {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--border-color);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-home"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Multimedia Extraction</span>
+                <h1>Video Frame <span class="gradient-text">Extractor</span></h1>
+                <p>Capture the perfect moment. Extract high-fidelity high-res still images from your videos locally with zero quality degredation.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="extractor-grid reveal">
+                <div class="video-viewport">
+                    <div class="drop-zone" id="drop-zone" onclick="document.getElementById('video-input').click()">
+                        <i class="fas fa-camera" style="font-size: 3rem; color: var(--accent-primary); margin-bottom: 20px;"></i>
+                        <h3>Drop Video to Start</h3>
+                        <input type="file" id="video-input" style="display:none" accept="video/*" onchange="handleVideo(this.files[0])">
+                    </div>
+                    <video id="player" controls></video>
+                </div>
+
+                <aside class="sidebar-controls">
+                    <button class="chip active" style="width:100%; padding:20px; font-size:1rem;" onclick="capture()"><i class="fas fa-camera"></i> CAPTURE FRAME</button>
+                    
+                    <div class="stat-card" style="margin-top:20px; background:var(--bg-card); padding:15px; border-radius:12px; border:1px solid var(--border-color);">
+                        <label class="badge" style="margin-bottom:10px;">Format</label>
+                        <select id="format" style="width:100%; padding:10px; border-radius:8px; background:var(--bg-secondary); border:1px solid var(--border-color); color:var(--text-primary);">
+                            <option value="image/png">High-Res PNG</option>
+                            <option value="image/jpeg">Optimized JPG</option>
+                        </select>
+                    </div>
+
+                    <div class="capture-list" id="capture-list">
+                        <!-- Captures appear here -->
+                    </div>
+                </aside>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Professional Guide to High-Resolution Video Frame Extraction</h2>
+                <p>In the digital content cycle, the thumbnail is often more important than the video itself. A high-quality, expressive still image is the "Visual Hook" that drives click-through rates on platforms like YouTube, Facebook, and Instagram. However, taking a standard screenshot while playing a video often results in motion blur, compression artifacts, and lower resolution. Our Video Frame Extractor is a high-fidelity utility designed to bypass the operating system's screenshot tools and extract raw pixel data directly from the video's hardware-accelerated decode stream.</p>
+
+                <h3>How Direct Frame Capture Works</h3>
+                <p>When you play a video in a modern browser, the hardware (GPU) is decoding thousands of individual images every minute. Our tool uses the **HTML5 Canvas API** to "Draw" the exact state of the video element onto a high-performance memory buffer at the precise millisecond you choose. This allows for:</p>
+                <ul>
+                    <li><strong>Pixel-Perfect Accuracy:</strong> We capture the raw decoded frame at the video's native resolution (e.g., 4K or 1080p), regardless of how large the video appears on your physical screen.</li>
+                    <li><strong>Zero Artifacts:</strong> Unlike screen grabbing, which captures the browser's UI and potential overlay blurs, direct extraction only touches the video data.</li>
+                    <li><strong>Timestamp Synchronization:</strong> Every capture is logged with its exact timestamp, allowing you to return to the same moment for fine adjustments or secondary takes.</li>
+                </ul>
+
+                <h3>Why This Tool is Every Social Media Manager's Secret Weapon</h3>
+                <p>Generating promotional material from long-form content is usually a tedious process. You have to open a video editor, find the moment, export a still, and save it. With the NestHub Frame Extractor, you can simply "Scroll and Click." You can watch your video at 120% speed, hitting the "Capture" button every time you see a great visual moment. At the end, you have a gallery of high-fidelity assets ready for your social media thumbnails, blog headers, or email banners.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE B3</div>
+
+                <h3>Infinite Privacy with Local Video Extraction</h3>
+                <p>The video assets you are working with—whether they are unreleased product demos, confidential interview takes, or personal creative projects—are sensitive data. Using a "Fast Online Frame Grabber" often means your video is uploaded to a remote server. Our Video Frame Extractor runs **100% locally** in your browser. The video decoding and the canvas capture happen entirely on your hardware within a private memory sandbox. Your models, content, and thumbnails never leave your computer.</p>
+
+                <h3>Best Practices for Video Thumbnail Design</h3>
+                <ol>
+                    <li><strong>Seek High Contrast:</strong> Look for frames where the subject has high contrast against the background. This ensures the thumbnail remains "Readable" even at the small sizes used on mobile feeds.</li>
+                    <li><strong>Prefer PNG for Graphics:</strong> If the video contains text or sharp graphic overlays, extract as **PNG**. This prevents "Ringing" artifacts around the edges of the text that can occur with JPG compression.</li>
+                    <li><strong>Expression over Perfection:</strong> When capturing faces, the most effective thumbnails often feature a "Micro-Expression"—a slightly exaggerated or emotive state that occurs for only 2-3 frames. use the browser's native frame-seeking (arrow keys on most systems) to find that perfect split-second.</li>
+                </ol>
+
+                <p><strong>Support the Content Creation community!</strong> We are dedicated to providing the world s most robust free tools for everyone who builds for the web. If our Frame Extractor has helped you launch a better thumbnail or simplified your creative workflow, please consider using the **Buy Me a Coffee** widget. Your support fuel the maintenance of our high-fidelity multimedia engines and the continued growth of the NestHub platform.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const player = document.getElementById('player');
+        
+        function handleVideo(file) {
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            player.src = url;
+            document.getElementById('drop-zone').style.display = 'none';
+        }
+
+        function capture() {
+            if (!player.src) return;
+
+            const format = document.getElementById('format').value;
+            const canvas = document.createElement('canvas');
+            canvas.width = player.videoWidth;
+            canvas.height = player.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(player, 0, 0, canvas.width, canvas.height);
+
+            const dataUrl = canvas.toDataURL(format);
+            const time = player.currentTime.toFixed(2);
+            
+            addToList(dataUrl, time);
+        }
+
+        function addToList(url, time) {
+            const list = document.getElementById('capture-list');
+            const item = document.createElement('div');
+            item.className = 'capture-item';
+            item.innerHTML = `
+                <img src="${url}" class="capture-thumb">
+                <div style="flex:1">
+                    <div style="font-weight:800; font-size:0.7rem;">TIMESTAMP ${time}s</div>
+                    <button class="chip" style="margin-top:5px; padding:4px 8px;" onclick="downloadSingle('${url}', '${time}')"><i class="fas fa-download"></i></button>
+                    <button class="chip" style="margin-top:5px; padding:4px 8px; background:#ef4444; color:white; border:none;" onclick="this.parentElement.parentElement.remove()"><i class="fas fa-trash"></i></button>
+                </div>
+            `;
+            list.prepend(item);
+        }
+
+        function downloadSingle(url, time) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `frame_at_${time}s.png`;
+            a.click();
+        }
+    </script>
+</body>
+</html>

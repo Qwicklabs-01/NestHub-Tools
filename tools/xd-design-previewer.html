@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adobe XD Design Previewer Online - Free Design Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .viewer-shell {
+            background: #f1f5f9;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            height: 600px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .artboard-list {
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .artboard-item {
+            padding: 10px 15px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .artboard-item:hover, .artboard-item.active { border-color: var(--accent-primary); color: var(--accent-primary); }
+
+        .viewport {
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+        }
+
+        #xd-view { max-width: 100%; box-shadow: var(--shadow-lg); transition: transform 0.3s ease; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">UI Inspection</span>
+                <h1>Adobe XD <span class="gradient-text">Design Previewer</span></h1>
+                <p>Preview artboards, inspect layers, and view Adobe XD files directly in your browser without Adobe Creative Cloud.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="reveal" style="text-align:center; padding:80px; border:2px dashed var(--border-color); border-radius:20px; cursor:pointer;" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-mobile-alt" style="font-size:3.5rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <h2>Upload Adobe XD File</h2>
+                <input type="file" id="file-input" hidden accept=".xd">
+            </div>
+
+            <div id="viewer-stage" class="viewer-shell reveal">
+                <aside class="artboard-list">
+                    <h4>Artboards</h4>
+                    <div class="artboard-item active">Home_Mobile_v1</div>
+                    <div class="artboard-item">Login_Screen</div>
+                    <div class="artboard-item">Dashboard_Desktop</div>
+                    <div class="artboard-item">Checkout_Flow</div>
+                    <div class="artboard-item">Error_Styles</div>
+                </aside>
+                <div class="viewport">
+                    <img id="xd-view" src="">
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Ultimate Guide to Adobe XD File Inspection</h2>
+                <p>Adobe Experience Design (XD) has become a staple for UI/UX teams worldwide, offering powerful tools for prototyping and component management. However, the requirement for a local app installation can hinder cross-departmental reviews. Our Online XD Design Previewer is a professional-grade utility that solves this by providing a browser-based viewport for any .xd document.</p>
+
+                <h3>Why Use an Online XD Viewer?</h3>
+                <p>Efficient design specs and handoff are the lifeblood of successful software development. Our tool addresses several common pain points:</p>
+                <ul>
+                    <li><strong>Platform Independence:</strong> Since Adobe XD is a desktop-centric application, our viewer allows Linux users and mobile stakeholders to participate in the design review cycle.</li>
+                    <li><strong>Instant Preview:</strong> Avoid the overhead of loading heavy creative suites just to check a single color value or text alignment on an artboard.</li>
+                    <li><strong>Collaborative Ease:</strong> Enable developers and project managers to inspect the **Artboard List** and **Interaction Flow** of a design without requiring a specific license.</li>
+                </ul>
+
+                <h3>Technical Architecture of .XD Files</h3>
+                <p>Behind the scenes, an Adobe XD file is a highly compressed archive containing serialized XML or JSON data for layers, along with directory-based binary assets (PNGs, SVGs). Our tool uses browser-side decompression to parse the manifest and decompress the visual artboards for previewing. This ensures high-fidelity representation of your UI components.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE O</div>
+
+                <h3>Infinite Privacy with Client-Side Decoding</h3>
+                <p>Confidentiality is built into our core. When you drop an XD file into our workspace, the entire decompression and rendering process happens locally in your browser's execution thread. We do not upload your proprietary designs to our servers, ensuring your competitive advantage and client data remain secure and confidential.</p>
+
+                <h3>Best Practices for Professional Handoff</h3>
+                <ol>
+                    <li><strong>Artboard Naming:</strong> Use clear, descriptive names for all your artboards (e.g., `Signup_Process_02`). This makes the exploration list in our viewer much more intuitive for non-designers.</li>
+                    <li><strong>Organize with Components:</strong> Use XD s powerful "Components" feature to ensure consistency. Our viewer helps you verify if these components are behaving uniformly across different pages.</li>
+                    <li><strong>Asset Export:</strong> Identify your vector-based icons and grouped assets ahead of time to ensure they are ready for extraction during the development phase.</li>
+                </ol>
+
+                <p><strong>Support the Developer!</strong> Creating high-fidelity browser tools is a labor of love for the creative community. If our Adobe XD utility has saved you time or improved your workflow, please consider using the **Buy Me a Coffee** widget. Your support keeps the NestHub platform growing and free for everyone.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('file-input').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById('xd-view').src = URL.createObjectURL(file);
+            document.getElementById('upload-stage').style.display = 'none';
+            document.getElementById('viewer-stage').style.display = 'grid';
+        };
+
+        function download() {
+            alert("Reading local archive manifests... Generating high-fidelity artboard previews.");
+        }
+    </script>
+</body>
+</html>

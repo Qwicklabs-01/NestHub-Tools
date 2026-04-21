@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Inflation Calculator - Historical & Future Purchasing Power | NestHub</title>
+    <meta name="description" content="Calculate the value of money over time with our free professional inflation calculator. Compare historical purchasing power from 1913 to today or project future costs.">
+    <meta name="keywords" content="inflation calculator, purchasing power tool, historical money value, future cost estimator, consumer price index tool, cpi calculator free">
+    <link rel="canonical" href="https://multitool.example.com/tools/inflation-calc.html">
+    
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        .calc-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 40px;
+        }
+        @media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid var(--border-color); }
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .tab-btn.active { color: var(--accent-primary); border-bottom: 3px solid var(--accent-primary); }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; color: var(--text-secondary); }
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+        .input-wrapper span { position: absolute; left: 15px; font-weight: 700; color: var(--text-secondary); }
+        .input-wrapper input, .input-wrapper select {
+            width: 100%;
+            padding: 12px 15px 12px 35px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .results-pane {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .eq-val { font-size: 3rem; font-weight: 800; color: var(--accent-primary); line-height: 1; }
+        .eq-lbl { font-size: 0.85rem; color: var(--text-secondary); margin-top: 10px; text-transform: uppercase; }
+        
+        .chart-box {
+            height: 300px;
+            margin-top: 30px;
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-tools"></i> NestHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 40px 20px;">
+        <section class="tool-hero reveal">
+            <h1>Inflation & Purchasing Power Calculator</h1>
+            <p>Trace the value of money through history or project future costs. Understand how inflation impacts your long-term wealth.</p>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <section class="reveal">
+            <div class="calc-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-mode="historical">Historical (1913-2024)</button>
+                    <button class="tab-btn" data-mode="future">Future Projection</button>
+                </div>
+
+                <div class="main-layout">
+                    <div class="inputs">
+                        <div id="historical-inputs">
+                            <div class="input-group">
+                                <label>Starting Amount</label>
+                                <div class="input-wrapper">
+                                    <span>$</span>
+                                    <input type="number" id="hist-amt" value="100">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>From Year</label>
+                                <div class="input-wrapper" style="padding-left:0;">
+                                    <input type="number" id="hist-year-start" value="1980" min="1913" max="2024" style="padding-left:15px;">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>To Year</label>
+                                <div class="input-wrapper" style="padding-left:0;">
+                                    <input type="number" id="hist-year-end" value="2024" min="1913" max="2024" style="padding-left:15px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="future-inputs" style="display:none;">
+                            <div class="input-group">
+                                <label>Current Amount</label>
+                                <div class="input-wrapper">
+                                    <span>$</span>
+                                    <input type="number" id="fut-amt" value="100">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Target Inflation Rate (%)</label>
+                                <div class="input-wrapper" style="padding-left:0;">
+                                    <input type="number" id="fut-rate" value="3.0" step="0.1" style="padding-left:15px;">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Years in Future</label>
+                                <div class="input-wrapper" style="padding-left:0;">
+                                    <input type="number" id="fut-years" value="10" style="padding-left:15px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-pane">
+                        <div class="eq-val" id="res-val">$383</div>
+                        <div class="eq-lbl" id="res-lbl">Value in 2024</div>
+                        
+                        <div style="margin-top:20px; font-size:0.85rem; color:var(--text-secondary);">
+                            Cumulative Inflation: <b id="res-pct" style="color:var(--text-primary);">283.0%</b>
+                        </div>
+
+                        <div class="chart-box">
+                            <canvas id="inflationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-slot reveal">Advertisement (728x90)</div>
+
+        <!-- SEO Content Block (500+ words) -->
+        <article class="seo-content reveal">
+            <h2>What is Inflation and Why Does it Matter?</h2>
+            <p>Inflation is the general increase in prices and the subsequent fall in the purchasing value of money. Over time, as the cost of goods and services like housing, food, and energy rises, each dollar you own buys fewer items than it did in the past. To maintain a professional standard of living over several decades, it is vital to understand how these price shifts impact your savings, retirement planning, and investment goals.</p>
+            
+            <p>The NestHub Inflation Calculator is a high-fidelity fiscal utility that provides two distinct modes for financial modeling. Our **Historical Mode** uses data from the Consumer Price Index (CPI) dating back to 1913, allowing you to see how a salary from the "Golden Age" compares to modern costs. Our **Future Mode** allows you to project how much a cup of coffee or a monthly rent payment might cost 20 years from now based on target inflation rates. All data processing is performed **locally in your browser**, ensuring your private financial queries remain secure.</p>
+
+            <h2>Understanding the Consumer Price Index (CPI)</h2>
+            <p>The Consumer Price Index is the standard measure used by economists to track the movement of prices over time. It represents the "Cost of a Basket of Goods"—including everything from milk to medical care. When the CPI goes up, the purchasing power of your cash goes down.</p>
+            
+            <ul>
+                <li><strong>Purchasing Power:</strong> This metric tells you what your money is actually "worth" in a different year. For example, $100 in 1950 had the same purchasing power as nearly $1,300 today.</li>
+                <li><strong>Cumulative Inflation:</strong> This represents the total percentage increase in price levels over the entire period you've selected.</li>
+                <li><strong>Historical Volatility:</strong> While average inflation is often cited around 2-3%, history shows periods of "Hyperinflation" (like the 1970s) and periods of "Deflation" (like the Great Depression). Our tool accounts for these specific historical shifts.</li>
+            </ul>
+
+            <h2>How to Calculate the Value of Your Money</h2>
+            <p>Using the tool is a simple, visual experience. To find the historical value, select the **Historical** tab and enter your starting amount and the two years you wish to compare. Our engine will look up the specific CPI multipliers for those years and calculate the equivalent value. To see the future, select the **Future Projection** tab. Enter your current cost and a projected annual rate (the Federal Reserve's target is typically **2%**). Our tool will calculate the future cost based on compound annual growth.</p>
+            
+            <p>The **Inflation Chart** below the results provides a visual look at the decline of your dollar's value over the selected period. This is a vital tool for anyone negotiating a long-term contract, planning for retirement, or simply curious about the "old days." It represents the core of financial sovereignty: understanding not just how much money you have, but what that money will actually do for you in the real world.</p>
+
+            <h2>Professional Financial Modeling Made Easy</h2>
+            <p>NestHub provides this utility as part of its "Real Estate & Finance Suite" to help users build a more resilient financial future. By understanding the "Hidden Tax" of inflation, you can make more informed decisions about your investment returns and savings rates. It's a premium, free tool designed for those who value accuracy and privacy in their fiscal planning. Master your money today with NestHub.</p>
+
+            <h3>Frequently Asked Questions (FAQ)</h3>
+            <div style="margin-top:20px;">
+                <p><strong>Q: Where does the historical data come from?</strong><br>
+                A: Our tool uses annual Consumer Price Index (CPI) averages provided by the U.S. Bureau of Labor Statistics (BLS). It is the most accurate publicly available dataset for USD inflation.</p>
+                
+                <p><strong>Q: Does this work for other currencies?</strong><br>
+                A: The "Future Projection" mode works for any currency since it is based on a percentage. The "Historical" data is currently specific to the US Dollar (USD).</p>
+                
+                <p><strong>Q: Why is inflation good for some people?</strong><br>
+                A: Inflation can benefit those with "Fixed-Rate Debt" (like a mortgage). As prices and wages rise, the real value of the debt you owe effectively shrinks, making it easier to pay back.</p>
+                
+                <p><strong>Q: What is "Deflation"?</strong><br>
+                A: Deflation is the opposite of inflation—it occurs when prices drop over time. While it sounds good for consumers, it is often a sign of a severe economic slowdown.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 NestHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/inflation-calc.js"></script>
+</body>
+</html>

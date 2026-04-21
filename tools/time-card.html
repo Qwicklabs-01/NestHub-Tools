@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Card Pro - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .timer-hero {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        #timer-val {
+            font-size: 5rem;
+            font-weight: 800;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--accent-primary);
+            margin: 20px 0;
+            display: block;
+        }
+
+        .log-table {
+            width: 100%;
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            border-collapse: collapse;
+            overflow: hidden;
+        }
+
+        .log-table th {
+            text-align: left;
+            background: var(--bg-secondary);
+            padding: 15px 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .log-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        .delete-btn {
+            color: var(--accent-secondary);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .export-btn {
+            margin-top: 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Freelance Tool</span>
+                <h1>Time Card <span class="gradient-text">Pro</span></h1>
+                <p>Track your project hours and generate professional logs for clients.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div class="timer-hero reveal">
+                <input type="text" id="project-name" placeholder="Project Name..." style="background:var(--bg-secondary); border:none; text-align:center; padding:15px; width:300px; font-size:1.1rem; border-radius:10px; margin-bottom:10px; outline:none; color:var(--text-primary);">
+                <div id="timer-val">00:00:00</div>
+                <div style="display:flex; justify-content:center; gap:20px;">
+                    <button class="chip active" id="timer-btn" onclick="toggleTimer()" style="padding:15px 40px; font-size:1.1rem;">
+                        <i class="fas fa-play"></i> Start Tracking
+                    </button>
+                    <button class="chip" onclick="resetTimer()">Reset</button>
+                </div>
+            </div>
+
+            <table class="log-table reveal">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Project</th>
+                        <th>Duration</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="log-tbody">
+                    <!-- Logs injected here -->
+                </tbody>
+            </table>
+
+            <div class="export-btn reveal">
+                <button class="chip" onclick="clearLogs()"><i class="fas fa-trash-alt"></i> Clear All</button>
+                <button class="chip active" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let logs = JSON.parse(localStorage.getItem('timecard_logs') || '[]');
+        let running = false;
+        let time = 0;
+        let interval = null;
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-btn');
+            const projectInput = document.getElementById('project-name');
+
+            if (running) {
+                clearInterval(interval);
+                btn.innerHTML = '<i class="fas fa-play"></i> Start Tracking';
+                if (time > 0) {
+                    saveLog(projectInput.value || 'Untitled Project', formatTime(time));
+                }
+                time = 0;
+                updateDisplay();
+            } else {
+                interval = setInterval(() => {
+                    time++;
+                    updateDisplay();
+                }, 1000);
+                btn.innerHTML = '<i class="fas fa-stop"></i> Stop & Save';
+            }
+            running = !running;
+        }
+
+        function resetTimer() {
+            clearInterval(interval);
+            running = false;
+            time = 0;
+            updateDisplay();
+            document.getElementById('timer-btn').innerHTML = '<i class="fas fa-play"></i> Start Tracking';
+        }
+
+        function updateDisplay() {
+            document.getElementById('timer-val').textContent = formatTime(time);
+        }
+
+        function formatTime(s) {
+            const hrs = Math.floor(s / 3600);
+            const min = Math.floor((s % 3600) / 60);
+            const sec = s % 60;
+            return `${hrs.toString().padStart(2, '0')}:${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+        }
+
+        function saveLog(project, duration) {
+            const log = {
+                date: new Date().toLocaleDateString(),
+                project,
+                duration
+            };
+            logs.unshift(log);
+            localStorage.setItem('timecard_logs', JSON.stringify(logs));
+            renderLogs();
+        }
+
+        function renderLogs() {
+            const tbody = document.getElementById('log-tbody');
+            tbody.innerHTML = logs.map((l, idx) => `
+                <tr>
+                    <td>${l.date}</td>
+                    <td>${l.project}</td>
+                    <td>${l.duration}</td>
+                    <td><i class="fas fa-times delete-btn" onclick="deleteLog(${idx})"></i></td>
+                </tr>
+            `).join('');
+        }
+
+        window.deleteLog = (idx) => {
+            logs.splice(idx, 1);
+            localStorage.setItem('timecard_logs', JSON.stringify(logs));
+            renderLogs();
+        };
+
+        window.clearLogs = () => {
+            if (confirm("Delete all time logs?")) {
+                logs = [];
+                localStorage.removeItem('timecard_logs');
+                renderLogs();
+            }
+        };
+
+        window.exportCSV = () => {
+            let csv = "Date,Project,Duration\n";
+            logs.forEach(l => {
+                csv += `"${l.date}","${l.project}","${l.duration}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `timecard_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        };
+
+        renderLogs();
+    </script>
+</body>
+</html>

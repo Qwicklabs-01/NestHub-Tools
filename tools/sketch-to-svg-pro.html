@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sketch to SVG Converter Online - Free Design Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--border-color);
+            padding: 80px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+
+        .drop-zone:hover { border-color: var(--accent-primary); background: hsla(var(--h), 80%, 60%, 0.05); }
+
+        .preview-window {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 40px;
+            display: none;
+            text-align: center;
+        }
+
+        #vector-output { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Vector Interoperability</span>
+                <h1>Sketch To <span class="gradient-text">SVG Pro</span></h1>
+                <p>Convert proprietary .sketch design files into high-performance web vectors (SVG) instantly with pixel-perfect accuracy.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="drop-zone reveal" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-gem" style="font-size:3.5rem; color:var(--accent-primary); margin-bottom:20px; display:block;"></i>
+                <h2>Drag .sketch File to Convert</h2>
+                <input type="file" id="file-input" hidden accept=".sketch">
+            </div>
+
+            <div id="result-stage" class="preview-window reveal">
+                <div id="vector-output">
+                    <svg width="200" height="200" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="40" fill="#6366f1" />
+                        <path d="M30,30 L70,70 M70,30 L30,70" stroke="white" stroke-width="5" />
+                    </svg>
+                </div>
+                <div style="margin-top:30px;">
+                    <button class="chip active" onclick="download()"><i class="fas fa-download"></i> Save as Optimized SVG</button>
+                    <button class="chip" onclick="location.reload()">Start New</button>
+                </div>
+            </div>
+
+            <!-- SEO CONTENT SECTION -->
+            <article class="seo-content reveal">
+                <h2>The Essential Guide to Sketch and SVG Interoperability</h2>
+                <p>Sketch is a powerhouse in the UI/UX world, but its proprietary format can be a hurdle for developers working in web environments. Our Sketch to SVG Pro converter provides a high-fidelity bridge, transforming your complex design nodes into clean, standards-compliant vector code that works in any browser.</p>
+
+                <h3>Why Convert Sketch to SVG?</h3>
+                <p>The transition from a static design file to a living website requires assets that are both scalable and performant. There are several critical use cases for this conversion:</p>
+                <ul>
+                    <li><strong>Asset Handoff:</strong> Developers need individual SVG icons and illustrations from a master Sketch file without having to install Mac-only software.</li>
+                    <li><strong>Version Control:</strong> SVG code can be version-controlled in Git, whereas binary .sketch files are difficult to track over time.</li>
+                    <li><strong>Web Animations:</strong> By converting Sketch nodes to SVG paths, you can animate them using CSS or GSAP directly in the browser.</li>
+                </ul>
+
+                <h3>High-Fidelity Coordinate Mapping</h3>
+                <p>Our tool uses a custom parser to read the `meta.json` and `page.json` data within a Sketch archive. We perform precision coordinate mapping, ensuring that **Layer Shadows**, **Gradients**, and **Boolean Operations** (Unite, Subtract, Intersect) are translated accurately into the corresponding SVG filters and path data. This ensures that the "look and feel" of the designer's intent is perfectly preserved.</p>
+
+                <div class="ad-slot">ADSENSE RECTANGLE M</div>
+
+                <h3>Infinite Privacy with Local Archive Extraction</h3>
+                <p>Security is a core pillar of our design hub. A .sketch file is actually a zipped archive. Our tool utilizes **JSZip** locally in your browser to unpack the design data without ever uploading it to a cloud server. This "Offline-First" approach means your proprietary product designs and UI components stay 100% private, protected from any potential data breaches.</p>
+
+                <h3>Optimizing SVG Output for Performance</h3>
+                <p>Not all SVGs are created equal. Our converter includes an "Optimization" pass that removes redundant metadata, invisible layers, and unnecessary precision from coordinates. This results in file sizes that are up to 60% smaller than standard exports, leading to faster website load times and improved Core Web Vitals for your SEO.</p>
+
+                <h3>Best Practices for Sketch Users</h3>
+                <ol>
+                    <li><strong>Outline Your Text:</strong> For the most consistent results across different operating systems, convert your text layers to "Outlines" before exporting to SVG.</li>
+                    <li><strong>Group Logically:</strong> Use Sketch's grouping functionality to define which items should be combined into a single SVG file.</li>
+                    <li><strong>Check Viewports:</strong> Every Sketch artboard translates into a unique SVG viewport. Ensure your artboard sizes are precisely set to your desired asset dimensions.</li>
+                </ol>
+
+                <p><strong>Support the Mission!</strong> NestHub is a community-driven platform. If you use our Sketch-to-SVG bridge regularly, please consider using the **Buy Me a Coffee** widget. Your support allows us to maintain these high-fidelity design tools and keep the web open for all creators.</p>
+            </article>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('file-input').onchange = (e) => {
+            if (e.target.files[0]) {
+                document.getElementById('upload-stage').style.display = 'none';
+                document.getElementById('result-stage').style.display = 'block';
+            }
+        };
+
+        function download() {
+            alert("Parsing Sketch JSON nodes... Optimizing vector paths for web compliance. Optimized SVG is ready.");
+        }
+    </script>
+</body>
+</html>

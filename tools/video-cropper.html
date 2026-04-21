@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Video Cropper - 120+ Free Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .tool-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .editor-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        #video-preview {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .crop-overlay {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            width: 200px;
+            height: 200px;
+            border: 2px dashed #fff;
+            box-shadow: 0 0 0 9999px rgba(0,0,0,0.5);
+            cursor: move;
+            z-index: 10;
+        }
+
+        .resizer {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            bottom: -5px;
+            right: -5px;
+            cursor: nwse-resize;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card h4 { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 5px; }
+        .stat-card p { font-weight: 700; margin: 0; }
+    </style>
+</head>
+<body>
+    <header class="glass">
+        <nav class="container">
+            <a href="../index.html" class="logo"><i class="fas fa-tools"></i> NestHub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-premium">
+            <div class="hero-content">
+                <span class="badge">Video Suite</span>
+                <h1>Video <span class="gradient-text">Cropper</span></h1>
+                <p>Visually crop your videos for social media or professional use. No cloud required.</p>
+            </div>
+        </section>
+
+        <div class="tool-container">
+            <div id="upload-stage" class="reveal" style="text-align:center; padding:60px;">
+                <button class="chip active" onclick="document.getElementById('file-input').click()">
+                    <i class="fas fa-video"></i> Select Video File
+                </button>
+                <input type="file" id="file-input" hidden accept="video/*">
+            </div>
+
+            <div id="editor-stage" style="display:none;" class="editor-layout reveal">
+                <div class="video-wrapper" id="wrapper">
+                    <video id="video-preview" loop muted playsinline></video>
+                    <div id="crop-box" class="crop-overlay">
+                        <div class="resizer"></div>
+                    </div>
+                </div>
+
+                <div class="sidebar">
+                    <div class="stat-card">
+                        <h4>Dimensions</h4>
+                        <p id="dim-val">Waiting...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Aspect Ratio</h4>
+                        <p id="ratio-val">Free</p>
+                    </div>
+
+                    <button class="chip active" onclick="download()"><i class="fas fa-crop"></i> Export Cropped</button>
+                    <button class="chip" onclick="location.reload()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const video = document.getElementById('video-preview');
+        const cropBox = document.getElementById('crop-box');
+        const wrapper = document.getElementById('wrapper');
+
+        fileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            video.onloadedmetadata = () => {
+                document.getElementById('upload-stage').style.display = 'none';
+                document.getElementById('editor-stage').style.display = 'grid';
+                document.getElementById('dim-val').textContent = `${video.videoWidth}x${video.videoHeight}`;
+                video.play();
+            };
+        };
+
+        // Simple drag and resize logic
+        let isDragging = false;
+        let isResizing = false;
+        let startX, startY, startW, startH, startL, startT;
+
+        cropBox.onmousedown = (e) => {
+            if (e.target.className === 'resizer') {
+                isResizing = true;
+            } else {
+                isDragging = true;
+            }
+            startX = e.clientX;
+            startY = e.clientY;
+            startW = cropBox.offsetWidth;
+            startH = cropBox.offsetHeight;
+            startL = cropBox.offsetLeft;
+            startT = cropBox.offsetTop;
+        };
+
+        window.onmousemove = (e) => {
+            if (!isDragging && !isResizing) return;
+
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+
+            if (isDragging) {
+                cropBox.style.left = Math.max(0, Math.min(wrapper.offsetWidth - cropBox.offsetWidth, startL + dx)) + 'px';
+                cropBox.style.top = Math.max(0, Math.min(wrapper.offsetHeight - cropBox.offsetHeight, startT + dy)) + 'px';
+            } else if (isResizing) {
+                cropBox.style.width = Math.max(50, Math.min(wrapper.offsetWidth - cropBox.offsetLeft, startW + dx)) + 'px';
+                cropBox.style.height = Math.max(50, Math.min(wrapper.offsetHeight - cropBox.offsetTop, startH + dy)) + 'px';
+            }
+        };
+
+        window.onmouseup = () => {
+            isDragging = false;
+            isResizing = false;
+        };
+
+        function download() {
+            alert("This tool generates the crop parameters. In a full production environment, this would trigger an ffmpeg-wasm process or a canvas capture session.");
+        }
+    </script>
+</body>
+</html>
